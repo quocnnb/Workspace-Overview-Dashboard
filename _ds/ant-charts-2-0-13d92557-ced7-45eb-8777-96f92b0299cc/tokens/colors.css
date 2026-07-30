@@ -1,0 +1,48 @@
+/* ── Semantic color aliases ───────────────────────────────────────
+   Base palettes live in ../components/fig-tokens.css (materialized
+   Figma Variables, theme modes: Classic / Classic Dark / Academic).
+   This file names them for use in chart components. */
+:root {
+  /* Categorical series palette — the primary 10-color chart palette.
+     palette-1 (#1783FF) is the brand/first-series color. */
+  --chart-cat-1: var(--palette-1);
+  --chart-cat-2: var(--palette-2);
+  --chart-cat-3: var(--palette-3);
+  --chart-cat-4: var(--palette-4);
+  --chart-cat-5: var(--palette-5);
+  --chart-cat-6: var(--palette-6);
+  --chart-cat-7: var(--palette-7);
+  --chart-cat-8: var(--palette-8);
+  --chart-cat-9: var(--palette-9);
+  --chart-cat-10: var(--palette-10);
+
+  /* Sequential / diverging scale (Spectral, 11 stops) —
+     for heatmaps, choropleths, gauges, continuous encodings. */
+  --chart-spectral-1: var(--spectral-1);
+  --chart-spectral-2: var(--spectral-2);
+  --chart-spectral-3: var(--spectral-3);
+  --chart-spectral-4: var(--spectral-4);
+  --chart-spectral-5: var(--spectral-5);
+  --chart-spectral-6: var(--spectral-6);
+  --chart-spectral-7: var(--spectral-7);
+  --chart-spectral-8: var(--spectral-8);
+  --chart-spectral-9: var(--spectral-9);
+  --chart-spectral-10: var(--spectral-10);
+  --chart-spectral-11: var(--spectral-11);
+
+  /* Chart chrome */
+  --chart-brand: var(--palette-1);            /* #1783FF */
+  --chart-bg: var(--base-containerbg);        /* plot background */
+  --chart-title: var(--base-title);           /* #000 chart title */
+  --chart-value: var(--base-value);           /* #8C8C8C axis labels / values */
+  --chart-tick: var(--base-tick-line);        /* #777 tick marks */
+  --chart-grid: var(--base-line);             /* rgba(0,0,0,.15) gridlines */
+  --chart-axis: var(--base-colorstroke);      /* #416180 axis stroke */
+  --chart-ink: var(--base-colorblack);        /* #1D2129 primary ink */
+
+  /* Tooltip surface */
+  --chart-tooltip-bg: rgb(255,255,255);
+  --chart-tooltip-fg: rgb(29,33,41);
+  --chart-tooltip-shadow: 0 6px 16px 0 rgba(0,0,0,0.08), 0 3px 6px -4px rgba(0,0,0,0.12), 0 9px 28px 8px rgba(0,0,0,0.05);
+  --chart-tooltip-radius: 6px;
+}

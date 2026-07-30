@@ -1,0 +1,30 @@
+/* design-sync global stylesheet.
+   The DS is CSS-in-JS (styled-components + antd cssinjs) — component styles
+   ship in the JS bundle. Two static globals matter:
+   1. The Inter body font: host apps load it from Google Fonts in their
+      index.html — reproduced here the same way.
+   2. The base document rules from AppStyle (src/styles/global.ts), mirrored
+      statically so plain-HTML layout around the components inherits the same
+      typography and box model. */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+
+html {
+  word-break: break-word;
+  box-sizing: border-box;
+  font-size: 14px;
+}
+
+*,
+*:before,
+*:after {
+  box-sizing: inherit;
+}
+
+img {
+  user-select: none;
+  object-fit: cover;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+}

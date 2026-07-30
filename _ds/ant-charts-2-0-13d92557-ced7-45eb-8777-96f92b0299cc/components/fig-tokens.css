@@ -1,0 +1,117 @@
+/* Generated from Figma Variables. First mode = :root default.
+   FLOAT tokens are unitless — multiply by 1px in calc() where a length is needed. */
+
+:root {
+  --alpha-alpha10: 10; /* @kind other */
+  --alpha-alpha25: 25; /* @kind other */
+  --alpha-alpha45: 45; /* @kind other */
+  --alpha-alpha65: 65; /* @kind other */
+  --alpha-alpha90: 90; /* @kind other */
+  --base-colorbackground: rgba(255,255,255,0); /* @kind color */
+  --base-colorblack: rgb(29,33,41); /* @kind color */
+  --base-colorstroke: rgb(65,97,128); /* @kind color */
+  --base-colorwhite: rgb(255,255,255); /* @kind color */
+  --base-containerbg: rgb(255,255,255); /* @kind color */
+  --base-line: rgba(0,0,0,0.15); /* @kind color */
+  --base-tick-line: rgb(119,119,119); /* @kind color */
+  --base-title: rgb(0,0,0); /* @kind color */
+  --base-value: rgb(140,140,140); /* @kind color */
+  --font-family: "Inter";
+  --palette-10: rgb(23,199,111); /* @kind color */
+  --palette-1: rgb(23,131,255); /* @kind color */
+  --palette-2: rgb(0,201,201); /* @kind color */
+  --palette-3: rgb(240,136,77); /* @kind color */
+  --palette-4: rgb(213,128,255); /* @kind color */
+  --palette-5: rgb(120,99,255); /* @kind color */
+  --palette-6: rgb(96,196,45); /* @kind color */
+  --palette-7: rgb(189,143,36); /* @kind color */
+  --palette-8: rgb(255,128,202); /* @kind color */
+  --palette-9: rgb(36,145,179); /* @kind color */
+  --spectral-10: rgb(50,136,189); /* @kind color */
+  --spectral-11: rgb(94,79,162); /* @kind color */
+  --spectral-1: rgb(158,1,66); /* @kind color */
+  --spectral-2: rgb(213,62,79); /* @kind color */
+  --spectral-3: rgb(244,109,67); /* @kind color */
+  --spectral-4: rgb(253,174,97); /* @kind color */
+  --spectral-5: rgb(254,224,139); /* @kind color */
+  --spectral-6: rgb(255,255,191); /* @kind color */
+  --spectral-7: rgb(230,245,152); /* @kind color */
+  --spectral-8: rgb(171,221,164); /* @kind color */
+  --spectral-9: rgb(102,194,165); /* @kind color */
+}
+
+:root[data-theme="dark"], .dark {
+  --alpha-alpha10: 25; /* @kind other */
+  --alpha-alpha25: 25; /* @kind other */
+  --alpha-alpha45: 45; /* @kind other */
+  --alpha-alpha65: 65; /* @kind other */
+  --alpha-alpha90: 90; /* @kind other */
+  --base-colorbackground: rgba(255,255,255,0); /* @kind color */
+  --base-colorblack: rgb(255,255,255); /* @kind color */
+  --base-colorstroke: rgb(65,97,128); /* @kind color */
+  --base-colorwhite: rgb(255,255,255); /* @kind color */
+  --base-containerbg: rgb(20,20,20); /* @kind color */
+  --base-line: rgba(0,0,0,0.15); /* @kind color */
+  --base-tick-line: rgb(119,119,119); /* @kind color */
+  --base-title: rgb(0,0,0); /* @kind color */
+  --base-value: rgb(140,140,140); /* @kind color */
+  --palette-10: rgb(23,199,111); /* @kind color */
+  --palette-1: rgb(23,131,255); /* @kind color */
+  --palette-2: rgb(0,201,201); /* @kind color */
+  --palette-3: rgb(240,136,77); /* @kind color */
+  --palette-4: rgb(213,128,255); /* @kind color */
+  --palette-5: rgb(120,99,255); /* @kind color */
+  --palette-6: rgb(96,196,45); /* @kind color */
+  --palette-7: rgb(189,143,36); /* @kind color */
+  --palette-8: rgb(255,128,202); /* @kind color */
+  --palette-9: rgb(36,145,179); /* @kind color */
+  --spectral-10: rgb(50,136,189); /* @kind color */
+  --spectral-11: rgb(94,79,162); /* @kind color */
+  --spectral-1: rgb(158,1,66); /* @kind color */
+  --spectral-2: rgb(213,62,79); /* @kind color */
+  --spectral-3: rgb(244,109,67); /* @kind color */
+  --spectral-4: rgb(253,174,97); /* @kind color */
+  --spectral-5: rgb(254,224,139); /* @kind color */
+  --spectral-6: rgb(255,255,191); /* @kind color */
+  --spectral-7: rgb(230,245,152); /* @kind color */
+  --spectral-8: rgb(171,221,164); /* @kind color */
+  --spectral-9: rgb(102,194,165); /* @kind color */
+}
+
+:root[data-mode="academic"] {
+  --alpha-alpha10: 10; /* @kind other */
+  --alpha-alpha25: 25; /* @kind other */
+  --alpha-alpha45: 45; /* @kind other */
+  --alpha-alpha65: 65; /* @kind other */
+  --alpha-alpha90: 90; /* @kind other */
+  --base-colorbackground: rgba(255,255,255,0); /* @kind color */
+  --base-colorblack: rgb(0,0,0); /* @kind color */
+  --base-colorstroke: rgb(136,136,136); /* @kind color */
+  --base-colorwhite: rgb(255,255,255); /* @kind color */
+  --base-containerbg: rgb(255,255,255); /* @kind color */
+  --base-line: rgba(0,0,0,0.15); /* @kind color */
+  --base-tick-line: rgb(119,119,119); /* @kind color */
+  --base-title: rgb(0,0,0); /* @kind color */
+  --base-value: rgb(140,140,140); /* @kind color */
+  --palette-10: rgb(186,176,171); /* @kind color */
+  --palette-1: rgb(78,121,167); /* @kind color */
+  --palette-2: rgb(242,142,44); /* @kind color */
+  --palette-3: rgb(225,87,89); /* @kind color */
+  --palette-4: rgb(118,183,178); /* @kind color */
+  --palette-5: rgb(89,161,79); /* @kind color */
+  --palette-6: rgb(237,201,73); /* @kind color */
+  --palette-7: rgb(175,122,161); /* @kind color */
+  --palette-8: rgb(255,157,167); /* @kind color */
+  --palette-9: rgb(156,117,95); /* @kind color */
+  --spectral-10: rgb(50,136,189); /* @kind color */
+  --spectral-11: rgb(94,79,162); /* @kind color */
+  --spectral-1: rgb(158,1,66); /* @kind color */
+  --spectral-2: rgb(213,62,79); /* @kind color */
+  --spectral-3: rgb(244,109,67); /* @kind color */
+  --spectral-4: rgb(253,174,97); /* @kind color */
+  --spectral-5: rgb(254,224,139); /* @kind color */
+  --spectral-6: rgb(255,255,191); /* @kind color */
+  --spectral-7: rgb(230,245,152); /* @kind color */
+  --spectral-8: rgb(171,221,164); /* @kind color */
+  --spectral-9: rgb(102,194,165); /* @kind color */
+}

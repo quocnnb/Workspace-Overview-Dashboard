@@ -1,0 +1,894 @@
+{
+  "plugins": [
+    "react",
+    "import"
+  ],
+  "rules": {
+    "react/forbid-elements": [
+      "warn",
+      {
+        "forbid": []
+      }
+    ],
+    "no-restricted-imports": [
+      "warn",
+      {
+        "patterns": [
+          {
+            "group": [
+              "components/charts/**",
+              "ui_kits/analytics-dashboard/**"
+            ],
+            "message": "Import design-system components from 'index.js', not component internals."
+          }
+        ]
+      }
+    ],
+    "no-restricted-syntax": [
+      "warn",
+      {
+        "selector": "Literal[value=/#[0-9a-fA-F]{3,8}\\b/]",
+        "message": "Raw hex color — use a design-system color token via var()."
+      },
+      {
+        "selector": "Literal[value=/font-family\\s*:\\s*(?!['\\\"]?(?:Inter|Roboto))/i]",
+        "message": "Font not provided by the design system. Available: Inter, Roboto."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='AreaChart'] > JSXAttribute > JSXIdentifier[name!=/^(?:data|xField|yField|seriesField|width|height|title|subtitle|smooth|stacked|gradient|legend|colors|key|ref|className|style|children)$/]",
+        "message": "<AreaChart> doesn't accept that prop. Declared props: data, xField, yField, seriesField, width, height, title, subtitle, smooth, stacked, gradient, legend, colors."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='BarChart'] > JSXAttribute > JSXIdentifier[name!=/^(?:data|xField|yField|seriesField|width|height|title|subtitle|mode|radius|showLabel|legend|colors|key|ref|className|style|children)$/]",
+        "message": "<BarChart> doesn't accept that prop. Declared props: data, xField, yField, seriesField, width, height, title, subtitle, mode, radius, showLabel, legend, colors."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='BarChart'] > JSXAttribute[name.name='mode'] > Literal[value!=/^(?:single|grouped|stacked|percent)$/]",
+        "message": "<BarChart> mode must be one of 'single' | 'grouped' | 'stacked' | 'percent'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='BidirectionalBarChart'] > JSXAttribute > JSXIdentifier[name!=/^(?:data|xField|leftField|rightField|leftName|rightName|width|height|title|subtitle|legend|colors|key|ref|className|style|children)$/]",
+        "message": "<BidirectionalBarChart> doesn't accept that prop. Declared props: data, xField, leftField, rightField, leftName, rightName, width, height, title, subtitle, legend, colors."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='BoxChart'] > JSXAttribute > JSXIdentifier[name!=/^(?:data|xField|seriesField|fields|width|height|title|subtitle|legend|colors|key|ref|className|style|children)$/]",
+        "message": "<BoxChart> doesn't accept that prop. Declared props: data, xField, seriesField, fields, width, height, title, subtitle, legend, colors."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='BulletChart'] > JSXAttribute > JSXIdentifier[name!=/^(?:data|width|height|title|subtitle|orientation|measureColor|rangeColors|targetColor|key|ref|className|style|children)$/]",
+        "message": "<BulletChart> doesn't accept that prop. Declared props: data, width, height, title, subtitle, orientation, measureColor, rangeColors, targetColor."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='BulletChart'] > JSXAttribute[name.name='orientation'] > Literal[value!=/^(?:horizontal|vertical)$/]",
+        "message": "<BulletChart> orientation must be one of 'horizontal' | 'vertical'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='CandlestickChart'] > JSXAttribute > JSXIdentifier[name!=/^(?:data|xField|fields|width|height|title|subtitle|upColor|downColor|key|ref|className|style|children)$/]",
+        "message": "<CandlestickChart> doesn't accept that prop. Declared props: data, xField, fields, width, height, title, subtitle, upColor, downColor."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='ChartFrame'] > JSXAttribute > JSXIdentifier[name!=/^(?:title|subtitle|legend|legendShape|legendAlign|width|height|children|footer|style|key|ref|className|style|children)$/]",
+        "message": "<ChartFrame> doesn't accept that prop. Declared props: title, subtitle, legend, legendShape, legendAlign, width, height, children, footer, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='ChartFrame'] > JSXAttribute[name.name='legendShape'] > Literal[value!=/^(?:line|square|circle)$/]",
+        "message": "<ChartFrame> legendShape must be one of 'line' | 'square' | 'circle'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='ChartFrame'] > JSXAttribute[name.name='legendAlign'] > Literal[value!=/^(?:left|center|right)$/]",
+        "message": "<ChartFrame> legendAlign must be one of 'left' | 'center' | 'right'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='ColumnChart'] > JSXAttribute > JSXIdentifier[name!=/^(?:data|xField|yField|seriesField|width|height|title|subtitle|mode|radius|showLabel|legend|colors|key|ref|className|style|children)$/]",
+        "message": "<ColumnChart> doesn't accept that prop. Declared props: data, xField, yField, seriesField, width, height, title, subtitle, mode, radius, showLabel, legend, colors."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='ColumnChart'] > JSXAttribute[name.name='mode'] > Literal[value!=/^(?:single|grouped|stacked|percent)$/]",
+        "message": "<ColumnChart> mode must be one of 'single' | 'grouped' | 'stacked' | 'percent'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='DualAxesChart'] > JSXAttribute > JSXIdentifier[name!=/^(?:data|xField|columnField|lineField|columnName|lineName|width|height|title|subtitle|smooth|legend|colors|key|ref|className|style|children)$/]",
+        "message": "<DualAxesChart> doesn't accept that prop. Declared props: data, xField, columnField, lineField, columnName, lineName, width, height, title, subtitle, smooth, legend, colors."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='FunnelChart'] > JSXAttribute > JSXIdentifier[name!=/^(?:data|xField|yField|width|height|title|subtitle|mode|showConversion|colors|key|ref|className|style|children)$/]",
+        "message": "<FunnelChart> doesn't accept that prop. Declared props: data, xField, yField, width, height, title, subtitle, mode, showConversion, colors."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='FunnelChart'] > JSXAttribute[name.name='mode'] > Literal[value!=/^(?:symmetric|pyramid)$/]",
+        "message": "<FunnelChart> mode must be one of 'symmetric' | 'pyramid'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='GaugeChart'] > JSXAttribute > JSXIdentifier[name!=/^(?:percent|width|height|title|subtitle|type|label|thresholds|color|trackColor|showValue|key|ref|className|style|children)$/]",
+        "message": "<GaugeChart> doesn't accept that prop. Declared props: percent, width, height, title, subtitle, type, label, thresholds, color, trackColor, showValue."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='GaugeChart'] > JSXAttribute[name.name='type'] > Literal[value!=/^(?:meter|half)$/]",
+        "message": "<GaugeChart> type must be one of 'meter' | 'half'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='HeatmapChart'] > JSXAttribute > JSXIdentifier[name!=/^(?:data|xField|yField|colorField|width|height|title|subtitle|scheme|showValue|cellGap|radius|key|ref|className|style|children)$/]",
+        "message": "<HeatmapChart> doesn't accept that prop. Declared props: data, xField, yField, colorField, width, height, title, subtitle, scheme, showValue, cellGap, radius."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='HeatmapChart'] > JSXAttribute[name.name='scheme'] > Literal[value!=/^(?:sequential|spectral)$/]",
+        "message": "<HeatmapChart> scheme must be one of 'sequential' | 'spectral'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Histogram'] > JSXAttribute > JSXIdentifier[name!=/^(?:data|field|binCount|bins|width|height|title|subtitle|color|key|ref|className|style|children)$/]",
+        "message": "<Histogram> doesn't accept that prop. Declared props: data, field, binCount, bins, width, height, title, subtitle, color."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='LegendItem'] > JSXAttribute > JSXIdentifier[name!=/^(?:items|shape|align|style|key|ref|className|style|children)$/]",
+        "message": "<LegendItem> doesn't accept that prop. Declared props: items, shape, align, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='LegendItem'] > JSXAttribute[name.name='shape'] > Literal[value!=/^(?:line|square|circle)$/]",
+        "message": "<LegendItem> shape must be one of 'line' | 'square' | 'circle'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='LegendItem'] > JSXAttribute[name.name='align'] > Literal[value!=/^(?:left|center|right)$/]",
+        "message": "<LegendItem> align must be one of 'left' | 'center' | 'right'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='LineChart'] > JSXAttribute > JSXIdentifier[name!=/^(?:data|xField|yField|seriesField|width|height|title|subtitle|smooth|showPoints|showArea|legend|colors|key|ref|className|style|children)$/]",
+        "message": "<LineChart> doesn't accept that prop. Declared props: data, xField, yField, seriesField, width, height, title, subtitle, smooth, showPoints, showArea, legend, colors."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='LiquidChart'] > JSXAttribute > JSXIdentifier[name!=/^(?:percent|width|height|title|subtitle|color|shape|label|key|ref|className|style|children)$/]",
+        "message": "<LiquidChart> doesn't accept that prop. Declared props: percent, width, height, title, subtitle, color, shape, label."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='LiquidChart'] > JSXAttribute[name.name='shape'] > Literal[value!=/^(?:circle|rect)$/]",
+        "message": "<LiquidChart> shape must be one of 'circle' | 'rect'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='PieChart'] > JSXAttribute > JSXIdentifier[name!=/^(?:data|angleField|colorField|width|height|title|subtitle|innerRadius|showLabel|centerTitle|centerValue|quarter|legend|colors|startAngle|key|ref|className|style|children)$/]",
+        "message": "<PieChart> doesn't accept that prop. Declared props: data, angleField, colorField, width, height, title, subtitle, innerRadius, showLabel, centerTitle, centerValue, quarter, legend, colors, startAngle."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='RadarChart'] > JSXAttribute > JSXIdentifier[name!=/^(?:data|angleField|radiusField|seriesField|width|height|title|subtitle|shape|levels|legend|colors|key|ref|className|style|children)$/]",
+        "message": "<RadarChart> doesn't accept that prop. Declared props: data, angleField, radiusField, seriesField, width, height, title, subtitle, shape, levels, legend, colors."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='RadarChart'] > JSXAttribute[name.name='shape'] > Literal[value!=/^(?:polygon|circle)$/]",
+        "message": "<RadarChart> shape must be one of 'polygon' | 'circle'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='RadialBarChart'] > JSXAttribute > JSXIdentifier[name!=/^(?:data|xField|yField|width|height|title|subtitle|maxAngle|barWidth|gap|showLabel|colors|key|ref|className|style|children)$/]",
+        "message": "<RadialBarChart> doesn't accept that prop. Declared props: data, xField, yField, width, height, title, subtitle, maxAngle, barWidth, gap, showLabel, colors."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='RingProgress'] > JSXAttribute > JSXIdentifier[name!=/^(?:percent|size|strokeWidth|color|trackColor|showLabel|label|key|ref|className|style|children)$/]",
+        "message": "<RingProgress> doesn't accept that prop. Declared props: percent, size, strokeWidth, color, trackColor, showLabel, label."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='ScatterChart'] > JSXAttribute > JSXIdentifier[name!=/^(?:data|xField|yField|sizeField|colorField|width|height|title|subtitle|pointRadius|legend|colors|key|ref|className|style|children)$/]",
+        "message": "<ScatterChart> doesn't accept that prop. Declared props: data, xField, yField, sizeField, colorField, width, height, title, subtitle, pointRadius, legend, colors."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Tag'] > JSXAttribute > JSXIdentifier[name!=/^(?:children|tone|dot|style|key|ref|className|style|children)$/]",
+        "message": "<Tag> doesn't accept that prop. Declared props: children, tone, dot, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='TinyChart'] > JSXAttribute > JSXIdentifier[name!=/^(?:data|type|width|height|color|smooth|percent|strokeWidth|key|ref|className|style|children)$/]",
+        "message": "<TinyChart> doesn't accept that prop. Declared props: data, type, width, height, color, smooth, percent, strokeWidth."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='TinyChart'] > JSXAttribute[name.name='type'] > Literal[value!=/^(?:line|area|column|progress)$/]",
+        "message": "<TinyChart> type must be one of 'line' | 'area' | 'column' | 'progress'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Tooltip'] > JSXAttribute > JSXIdentifier[name!=/^(?:title|items|style|key|ref|className|style|children)$/]",
+        "message": "<Tooltip> doesn't accept that prop. Declared props: title, items, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='TreemapChart'] > JSXAttribute > JSXIdentifier[name!=/^(?:data|width|height|title|subtitle|showValue|colors|key|ref|className|style|children)$/]",
+        "message": "<TreemapChart> doesn't accept that prop. Declared props: data, width, height, title, subtitle, showValue, colors."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='VennChart'] > JSXAttribute > JSXIdentifier[name!=/^(?:data|width|height|title|subtitle|legend|colors|key|ref|className|style|children)$/]",
+        "message": "<VennChart> doesn't accept that prop. Declared props: data, width, height, title, subtitle, legend, colors."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='ViolinChart'] > JSXAttribute > JSXIdentifier[name!=/^(?:data|xField|densityField|samplesField|width|height|title|subtitle|bins|colors|key|ref|className|style|children)$/]",
+        "message": "<ViolinChart> doesn't accept that prop. Declared props: data, xField, densityField, samplesField, width, height, title, subtitle, bins, colors."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='WaterfallChart'] > JSXAttribute > JSXIdentifier[name!=/^(?:data|xField|yField|totalField|width|height|title|subtitle|riseColor|fallColor|totalColor|showLabel|showConnector|key|ref|className|style|children)$/]",
+        "message": "<WaterfallChart> doesn't accept that prop. Declared props: data, xField, yField, totalField, width, height, title, subtitle, riseColor, fallColor, totalColor, showLabel, showConnector."
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": [
+        "**/index.js"
+      ],
+      "rules": {
+        "no-restricted-imports": "off"
+      }
+    }
+  ],
+  "x-omelette": {
+    "components": {
+      "AreaChart": {
+        "replaces": []
+      },
+      "Bar": {
+        "replaces": []
+      },
+      "BarChart": {
+        "replaces": []
+      },
+      "BasicCandlestickPlot": {
+        "replaces": []
+      },
+      "BasicDonutChart": {
+        "replaces": []
+      },
+      "BasicLineChart": {
+        "replaces": []
+      },
+      "BasicRadar": {
+        "replaces": []
+      },
+      "BasicTinyRingProgress": {
+        "replaces": []
+      },
+      "BidirectionalBar": {
+        "replaces": []
+      },
+      "BidirectionalBarChart": {
+        "replaces": []
+      },
+      "Box": {
+        "replaces": []
+      },
+      "BoxChart": {
+        "replaces": []
+      },
+      "BoxplotOneDimension": {
+        "replaces": []
+      },
+      "Bullet": {
+        "replaces": []
+      },
+      "BulletChart": {
+        "replaces": []
+      },
+      "BulletGroup": {
+        "replaces": []
+      },
+      "BulletVertical": {
+        "replaces": []
+      },
+      "CandlestickChart": {
+        "replaces": []
+      },
+      "Canvas": {
+        "replaces": []
+      },
+      "CanvasAreaChart": {
+        "replaces": []
+      },
+      "CanvasBar": {
+        "replaces": []
+      },
+      "CanvasBarChart2": {
+        "replaces": []
+      },
+      "CanvasBarChart2Left": {
+        "replaces": []
+      },
+      "CanvasBasicCandlestickPlot": {
+        "replaces": []
+      },
+      "CanvasBasicDonutChart": {
+        "replaces": []
+      },
+      "CanvasBasicLineChart": {
+        "replaces": []
+      },
+      "CanvasBasicRadar": {
+        "replaces": []
+      },
+      "CanvasBidirectionalBar": {
+        "replaces": []
+      },
+      "CanvasBox": {
+        "replaces": []
+      },
+      "CanvasBullet": {
+        "replaces": []
+      },
+      "CanvasBulletVertical": {
+        "replaces": []
+      },
+      "CanvasColumn": {
+        "replaces": []
+      },
+      "CanvasColumnPlotColor": {
+        "replaces": []
+      },
+      "CanvasColumnPlotWithSlider": {
+        "replaces": []
+      },
+      "CanvasDensityHeatmap": {
+        "replaces": []
+      },
+      "CanvasDodgedBarChart": {
+        "replaces": []
+      },
+      "CanvasDonutChart": {
+        "replaces": []
+      },
+      "CanvasDotPlot": {
+        "replaces": []
+      },
+      "CanvasDualAxesColumn": {
+        "replaces": []
+      },
+      "CanvasDualAxesLine": {
+        "replaces": []
+      },
+      "CanvasEmpty": {
+        "replaces": []
+      },
+      "CanvasFunnel": {
+        "replaces": []
+      },
+      "CanvasGaugeChart": {
+        "replaces": []
+      },
+      "CanvasGradientAreaChart": {
+        "replaces": []
+      },
+      "CanvasGroupedBoxplot": {
+        "replaces": []
+      },
+      "CanvasHeatmapPlot": {
+        "replaces": []
+      },
+      "CanvasHistogram": {
+        "replaces": []
+      },
+      "CanvasLineChart": {
+        "replaces": []
+      },
+      "CanvasLinePlot": {
+        "replaces": []
+      },
+      "CanvasNormalizedBarChart": {
+        "replaces": []
+      },
+      "CanvasOneDimensionScatterplot": {
+        "replaces": []
+      },
+      "CanvasPercentColumnPlot": {
+        "replaces": []
+      },
+      "CanvasPieChart": {
+        "replaces": []
+      },
+      "CanvasPolarViolinPlot": {
+        "replaces": []
+      },
+      "CanvasQuarterCirclePie": {
+        "replaces": []
+      },
+      "CanvasRadarChart": {
+        "replaces": []
+      },
+      "CanvasRadarCoordinatePolar": {
+        "replaces": []
+      },
+      "CanvasRadarCoordinateRadar": {
+        "replaces": []
+      },
+      "CanvasRadial": {
+        "replaces": []
+      },
+      "CanvasScatter": {
+        "replaces": []
+      },
+      "CanvasScatterplot": {
+        "replaces": []
+      },
+      "CanvasSegmentChart": {
+        "replaces": []
+      },
+      "CanvasShowTotalLabel": {
+        "replaces": []
+      },
+      "CanvasSingleColumnChart180": {
+        "replaces": []
+      },
+      "CanvasStackedBarChart": {
+        "replaces": []
+      },
+      "CanvasStackedColumnChart": {
+        "replaces": []
+      },
+      "CanvasStackedColumnPlot": {
+        "replaces": []
+      },
+      "CanvasTreemapChart": {
+        "replaces": []
+      },
+      "CanvasVenn": {
+        "replaces": []
+      },
+      "CanvasWaterfall": {
+        "replaces": []
+      },
+      "CanvasWrapper": {
+        "replaces": []
+      },
+      "ChartBase": {
+        "replaces": []
+      },
+      "ChartFrame": {
+        "replaces": []
+      },
+      "Circle": {
+        "replaces": []
+      },
+      "Column": {
+        "replaces": []
+      },
+      "ColumnChart": {
+        "replaces": []
+      },
+      "ColumnPlotColor": {
+        "replaces": []
+      },
+      "ColumnPlotItem": {
+        "replaces": []
+      },
+      "ColumnPlotWithSlider": {
+        "replaces": []
+      },
+      "DensityHeatmap": {
+        "replaces": []
+      },
+      "Docs": {
+        "replaces": []
+      },
+      "DocsPageFooter": {
+        "replaces": []
+      },
+      "DocsPageHeader": {
+        "replaces": []
+      },
+      "DocsVariableItem": {
+        "replaces": []
+      },
+      "DocsVariableItemNumber": {
+        "replaces": []
+      },
+      "DodgedBarChart": {
+        "replaces": []
+      },
+      "DotPlot": {
+        "replaces": []
+      },
+      "DualAxesChart": {
+        "replaces": []
+      },
+      "DualAxesColumn": {
+        "replaces": []
+      },
+      "DualAxesLine": {
+        "replaces": []
+      },
+      "FillBarChart": {
+        "replaces": []
+      },
+      "FillBasicCandlestickPlot": {
+        "replaces": []
+      },
+      "FillPercentStackedBar": {
+        "replaces": []
+      },
+      "FillStackedBar": {
+        "replaces": []
+      },
+      "FillWaterfallChart": {
+        "replaces": []
+      },
+      "Funnel": {
+        "replaces": []
+      },
+      "FunnelChart": {
+        "replaces": []
+      },
+      "GaugeChart": {
+        "replaces": []
+      },
+      "GradientAreaChart": {
+        "replaces": []
+      },
+      "GroupedBoxplot": {
+        "replaces": []
+      },
+      "Header": {
+        "replaces": []
+      },
+      "HeatmapChart": {
+        "replaces": []
+      },
+      "HeatmapItem": {
+        "replaces": []
+      },
+      "HeatmapPlot": {
+        "replaces": []
+      },
+      "Histogram": {
+        "replaces": []
+      },
+      "LegendItem": {
+        "replaces": []
+      },
+      "LineChart": {
+        "replaces": []
+      },
+      "LinePlot": {
+        "replaces": []
+      },
+      "Liquid": {
+        "replaces": []
+      },
+      "LiquidChart": {
+        "replaces": []
+      },
+      "MatrixItem": {
+        "replaces": []
+      },
+      "NormalizedBarChart": {
+        "replaces": []
+      },
+      "OLD": {
+        "replaces": []
+      },
+      "OneDimensionScatterplot": {
+        "replaces": []
+      },
+      "PercentColumnPlot": {
+        "replaces": []
+      },
+      "PercentStackedBar": {
+        "replaces": []
+      },
+      "PieChart": {
+        "replaces": []
+      },
+      "PieChartBase": {
+        "replaces": []
+      },
+      "PolarViolinPlot": {
+        "replaces": []
+      },
+      "QuarterCirclePie": {
+        "replaces": []
+      },
+      "RadarChart": {
+        "replaces": []
+      },
+      "RadarChartBaseCircle": {
+        "replaces": []
+      },
+      "RadarChartBaseHexagon": {
+        "replaces": []
+      },
+      "RadarCoordinatePolar": {
+        "replaces": []
+      },
+      "RadarCoordinateRadar": {
+        "replaces": []
+      },
+      "Radial": {
+        "replaces": []
+      },
+      "RadialBarChart": {
+        "replaces": []
+      },
+      "RingProgress": {
+        "replaces": []
+      },
+      "Scatter": {
+        "replaces": []
+      },
+      "ScatterChart": {
+        "replaces": []
+      },
+      "ScatterItem": {
+        "replaces": []
+      },
+      "Scatterplot": {
+        "replaces": []
+      },
+      "SegmentChart": {
+        "replaces": []
+      },
+      "ShapeDiamond": {
+        "replaces": []
+      },
+      "ShapePlus": {
+        "replaces": []
+      },
+      "ShapePoint": {
+        "replaces": []
+      },
+      "ShowTotalLabel": {
+        "replaces": []
+      },
+      "SingleColumnChart180": {
+        "replaces": []
+      },
+      "StackedBarChart": {
+        "replaces": []
+      },
+      "StackedColumnChart": {
+        "replaces": []
+      },
+      "StackedColumnPlot": {
+        "replaces": []
+      },
+      "Tag": {
+        "replaces": []
+      },
+      "TinyCanvasEmpty": {
+        "replaces": []
+      },
+      "TinyCanvasTinyCharts": {
+        "replaces": []
+      },
+      "TinyCanvasTinyLine": {
+        "replaces": []
+      },
+      "TinyCanvasTinyProgressPlot": {
+        "replaces": []
+      },
+      "TinyCanvasWrapper": {
+        "replaces": []
+      },
+      "TinyChart": {
+        "replaces": []
+      },
+      "TinyChartBase": {
+        "replaces": []
+      },
+      "TinyCharts": {
+        "replaces": []
+      },
+      "TinyLine": {
+        "replaces": []
+      },
+      "TinyProgressPlot": {
+        "replaces": []
+      },
+      "Tooltip": {
+        "replaces": []
+      },
+      "TreemapChart": {
+        "replaces": []
+      },
+      "Venn": {
+        "replaces": []
+      },
+      "VennChart": {
+        "replaces": []
+      },
+      "Violin": {
+        "replaces": []
+      },
+      "ViolinChart": {
+        "replaces": []
+      },
+      "Waterfall": {
+        "replaces": []
+      },
+      "WaterfallChart": {
+        "replaces": []
+      },
+      "XAxisItemCenterLabelDown": {
+        "replaces": []
+      },
+      "XAxisItemCenterLabelUp": {
+        "replaces": []
+      },
+      "XAxisItemLeft": {
+        "replaces": []
+      },
+      "YAxisItemLabelLeft": {
+        "replaces": []
+      },
+      "YAxisItemLabelRight": {
+        "replaces": []
+      }
+    },
+    "tokens": [
+      "--alpha-alpha10",
+      "--alpha-alpha25",
+      "--alpha-alpha45",
+      "--alpha-alpha65",
+      "--alpha-alpha90",
+      "--base-colorbackground",
+      "--base-colorblack",
+      "--base-colorstroke",
+      "--base-colorwhite",
+      "--base-containerbg",
+      "--base-line",
+      "--base-tick-line",
+      "--base-title",
+      "--base-value",
+      "--chart-axis",
+      "--chart-bg",
+      "--chart-brand",
+      "--chart-cat-1",
+      "--chart-cat-10",
+      "--chart-cat-2",
+      "--chart-cat-3",
+      "--chart-cat-4",
+      "--chart-cat-5",
+      "--chart-cat-6",
+      "--chart-cat-7",
+      "--chart-cat-8",
+      "--chart-cat-9",
+      "--chart-grid",
+      "--chart-ink",
+      "--chart-spectral-1",
+      "--chart-spectral-10",
+      "--chart-spectral-11",
+      "--chart-spectral-2",
+      "--chart-spectral-3",
+      "--chart-spectral-4",
+      "--chart-spectral-5",
+      "--chart-spectral-6",
+      "--chart-spectral-7",
+      "--chart-spectral-8",
+      "--chart-spectral-9",
+      "--chart-tick",
+      "--chart-title",
+      "--chart-tooltip-bg",
+      "--chart-tooltip-fg",
+      "--chart-tooltip-radius",
+      "--chart-tooltip-shadow",
+      "--chart-value",
+      "--font-chart",
+      "--font-family",
+      "--font-ui",
+      "--palette-1",
+      "--palette-10",
+      "--palette-2",
+      "--palette-3",
+      "--palette-4",
+      "--palette-5",
+      "--palette-6",
+      "--palette-7",
+      "--palette-8",
+      "--palette-9",
+      "--spectral-1",
+      "--spectral-10",
+      "--spectral-11",
+      "--spectral-2",
+      "--spectral-3",
+      "--spectral-4",
+      "--spectral-5",
+      "--spectral-6",
+      "--spectral-7",
+      "--spectral-8",
+      "--spectral-9",
+      "--type-axis-size",
+      "--type-axis-weight",
+      "--type-legend-size",
+      "--type-legend-weight",
+      "--type-stat-size",
+      "--type-stat-weight",
+      "--type-subtitle-line",
+      "--type-subtitle-size",
+      "--type-subtitle-weight",
+      "--type-title-line",
+      "--type-title-size",
+      "--type-title-weight",
+      "--type-tooltip-item-size",
+      "--type-tooltip-title-size",
+      "--type-value-size",
+      "--type-value-weight"
+    ],
+    "tokenKinds": {
+      "--alpha-alpha10": "other",
+      "--alpha-alpha25": "other",
+      "--alpha-alpha45": "other",
+      "--alpha-alpha65": "other",
+      "--alpha-alpha90": "other",
+      "--base-colorbackground": "color",
+      "--base-colorblack": "color",
+      "--base-colorstroke": "color",
+      "--base-colorwhite": "color",
+      "--base-containerbg": "color",
+      "--base-line": "color",
+      "--base-tick-line": "color",
+      "--base-title": "color",
+      "--base-value": "color",
+      "--font-family": "font",
+      "--palette-10": "color",
+      "--palette-1": "color",
+      "--palette-2": "color",
+      "--palette-3": "color",
+      "--palette-4": "color",
+      "--palette-5": "color",
+      "--palette-6": "color",
+      "--palette-7": "color",
+      "--palette-8": "color",
+      "--palette-9": "color",
+      "--spectral-10": "color",
+      "--spectral-11": "color",
+      "--spectral-1": "color",
+      "--spectral-2": "color",
+      "--spectral-3": "color",
+      "--spectral-4": "color",
+      "--spectral-5": "color",
+      "--spectral-6": "color",
+      "--spectral-7": "color",
+      "--spectral-8": "color",
+      "--spectral-9": "color",
+      "--chart-cat-1": "color",
+      "--chart-cat-2": "color",
+      "--chart-cat-3": "color",
+      "--chart-cat-4": "color",
+      "--chart-cat-5": "color",
+      "--chart-cat-6": "color",
+      "--chart-cat-7": "color",
+      "--chart-cat-8": "color",
+      "--chart-cat-9": "color",
+      "--chart-cat-10": "color",
+      "--chart-spectral-1": "color",
+      "--chart-spectral-2": "color",
+      "--chart-spectral-3": "color",
+      "--chart-spectral-4": "color",
+      "--chart-spectral-5": "color",
+      "--chart-spectral-6": "color",
+      "--chart-spectral-7": "color",
+      "--chart-spectral-8": "color",
+      "--chart-spectral-9": "color",
+      "--chart-spectral-10": "color",
+      "--chart-spectral-11": "color",
+      "--chart-brand": "color",
+      "--chart-bg": "color",
+      "--chart-title": "color",
+      "--chart-value": "color",
+      "--chart-tick": "color",
+      "--chart-grid": "color",
+      "--chart-axis": "color",
+      "--chart-ink": "color",
+      "--chart-tooltip-bg": "color",
+      "--chart-tooltip-fg": "color",
+      "--chart-tooltip-shadow": "shadow",
+      "--chart-tooltip-radius": "radius",
+      "--font-ui": "font",
+      "--font-chart": "font",
+      "--type-title-size": "font",
+      "--type-title-weight": "font",
+      "--type-title-line": "font",
+      "--type-subtitle-size": "font",
+      "--type-subtitle-weight": "font",
+      "--type-subtitle-line": "font",
+      "--type-legend-size": "font",
+      "--type-legend-weight": "font",
+      "--type-axis-size": "font",
+      "--type-axis-weight": "font",
+      "--type-value-size": "font",
+      "--type-value-weight": "font",
+      "--type-tooltip-title-size": "font",
+      "--type-tooltip-item-size": "font",
+      "--type-stat-size": "font",
+      "--type-stat-weight": "font"
+    },
+    "fontFamilies": [
+      "Inter",
+      "Roboto"
+    ]
+  }
+}

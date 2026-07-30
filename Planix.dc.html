@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="_ds/hplix-cc531fc5-2944-4ce4-b7ac-a515e90556ba/_ds_bundle.css">
+  <link rel="stylesheet" href="_ds/hplix-cc531fc5-2944-4ce4-b7ac-a515e90556ba/styles.css">
+  <script src="_ds/hplix-cc531fc5-2944-4ce4-b7ac-a515e90556ba/_ds_bundle.js"></script>
+  <style>
+    @keyframes plx-spin { to { transform: rotate(360deg); } }
+    @keyframes plx-in { from{opacity:0;transform:translateY(6px)} to{opacity:1;transform:none} }
+  </style>
+</helmet>
+<dc-import name="AppShell" page-title="Planix" active-nav="Planix" show-ask-pulse="{{ false }}" hint-size="100%,100%">
+
+  <div style="padding:24px;display:flex;flex-direction:column;gap:24px;min-height:100%;box-sizing:border-box;font-size:14px;color:rgb(2,3,3)">
+
+    <!-- ===== HEADER ROW ===== -->
+    <div style="display:flex;gap:8px;align-items:flex-start">
+      <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px">
+        <span style="font-weight:600;font-size:20px;line-height:1.5;color:rgb(2,3,3)">All Projects</span>
+        <span style="font-weight:400;font-size:14px;line-height:1.5;color:rgb(107,114,128)">View and manage all Planix projects across the workspace.</span>
+      </div>
+      <div style="position:relative;flex-shrink:0">
+        <div role="button" onClick="{{ toggleImportMenu }}" style="display:flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:8px;background:rgb(2,3,3);color:#fff;cursor:pointer;font-size:13px;font-weight:500" style-hover="filter:brightness(1.25)">
+          <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"><path d="M8 3.5v9M3.5 8h9"></path></svg>
+          <span>Import</span>
+          <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"></path></svg>
+        </div>
+        <sc-if value="{{ importMenuOpen }}" hint-placeholder-val="{{ false }}">
+          <div style="position:absolute;right:0;top:38px;z-index:30;min-width:210px;background:#fff;border:1px solid rgb(218,222,227);border-radius:10px;box-shadow:0 12px 32px rgba(2,3,3,.14);padding:6px;display:flex;flex-direction:column;gap:2px">
+            <div role="button" onClick="{{ closeImportMenu }}" style="display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:7px;cursor:pointer;font-size:14px;color:rgb(2,3,3)" style-hover="background:rgb(244,245,246)">
+              <img src="assets/brand/jira-colored.svg" width="22" height="22" alt="" style="flex-shrink:0;border-radius:5px">
+              <span>Import from Jira</span>
+            </div>
+            <div role="button" onClick="{{ openTrello }}" style="display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:7px;cursor:pointer;font-size:14px;color:rgb(2,3,3)" style-hover="background:rgb(244,245,246)">
+              <img src="assets/brand/trello-colored.svg" width="22" height="22" alt="" style="flex-shrink:0;border-radius:5px">
+              <span>Import from Trello</span>
+            </div>
+          </div>
+        </sc-if>
+      </div>
+    </div>
+
+    <div style="height:1px;background:rgb(239,240,242);align-self:stretch"></div>
+
+    <!-- ===== TOOLBAR ===== -->
+    <div style="display:flex;flex-direction:row;gap:20px;align-items:center;height:32px">
+      <div style="display:flex;flex-direction:row;gap:8px;align-items:center;justify-content:center;align-self:stretch;flex-shrink:0;padding:0 16px;border-radius:8px;background:rgb(239,240,242)">
+        <span style="font-weight:500;font-size:14px;line-height:1.5;color:rgb(67,77,87);white-space:nowrap">Total</span>
+        <span style="font-weight:700;font-size:16px;line-height:1.5;color:rgb(2,3,3);white-space:nowrap;font-variant-numeric:tabular-nums">{{ totalCount }}</span>
+      </div>
+      <div style="display:flex;flex-direction:row;gap:20px;align-items:center;align-self:stretch;flex-grow:1;min-width:0;box-sizing:border-box">
+        <div style="display:flex;flex-direction:row;gap:8px;align-items:center;flex-grow:1;min-width:0;height:32px;padding:6px 12px;border-radius:6px;background:#fff;box-shadow:inset 0 0 0 1px rgb(218,222,227);box-sizing:border-box">
+          <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="rgb(153,164,176)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><circle cx="7" cy="7" r="4.5"></circle><path d="M11 11l3 3"></path></svg>
+          <span style="flex-grow:1;min-width:0;font-weight:400;font-size:14px;line-height:1.5;color:rgb(153,164,176);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Search by project name</span>
+        </div>
+        <div style="position:relative;width:200px;flex-shrink:0;align-self:stretch">
+          <div role="button" onClick="{{ toggleStatusFilter }}" style="display:flex;flex-direction:row;gap:8px;align-items:center;width:200px;height:32px;padding:6px 12px;border-radius:6px;background:#fff;box-shadow:inset 0 0 0 1px rgb(218,222,227);cursor:pointer;box-sizing:border-box" style-hover="box-shadow:inset 0 0 0 1px rgb(153,164,176)">
+            <span style="flex-grow:1;min-width:0;font-weight:400;font-size:14px;line-height:1.5;color:rgb(2,3,3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ statusLabel }}</span>
+            <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="rgb(153,164,176)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M4 6l4 4 4-4"></path></svg>
+          </div>
+          <sc-if value="{{ statusFilterOpen }}" hint-placeholder-val="{{ false }}">
+            <div style="position:absolute;left:0;top:38px;z-index:20;width:200px;background:#fff;border:1px solid rgb(218,222,227);border-radius:8px;box-shadow:0 8px 24px rgba(2,3,3,.12);padding:4px;display:flex;flex-direction:column;gap:2px">
+              <sc-for list="{{ statusOptions }}" as="opt" hint-placeholder-count="2">
+                <div role="button" onClick="{{ opt.onSelect }}" style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:6px;font-size:14px;color:rgb(2,3,3);cursor:pointer" style-hover="background:rgb(244,245,246)">
+                  <span>{{ opt.label }}</span>
+                  <sc-if value="{{ opt.active }}" hint-placeholder-val="{{ false }}">
+                    <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="rgb(2,3,3)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-6.5"></path></svg>
+                  </sc-if>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== TABLE ===== -->
+    <div style="border-radius:8px;border:1px solid rgb(239,240,242);overflow:hidden;display:flex;flex-direction:column">
+      <div style="display:flex;align-items:center;height:50px;background:rgb(251,251,252);border-bottom:1px solid rgb(239,240,242)">
+        <div style="flex:1;min-width:260px;padding:0 16px;font-size:12px;font-weight:600;color:rgb(153,164,176)">Name</div>
+        <div style="flex:1;min-width:120px;padding:0 16px;font-size:12px;font-weight:600;color:rgb(153,164,176)">Key</div>
+        <div style="flex:1;min-width:180px;padding:0 16px;font-size:12px;font-weight:600;color:rgb(153,164,176)">Lead</div>
+        <div style="width:48px;flex-shrink:0"></div>
+      </div>
+      <sc-for list="{{ projects }}" as="p" hint-placeholder-count="10">
+        <div style="display:flex;align-items:center;height:64px;border-bottom:1px solid rgb(239,240,242);background:#fff" style-hover="background:rgb(251,251,252)">
+          <div style="flex:1;min-width:260px;display:flex;align-items:center;gap:10px;padding:0 16px">
+            <img src="{{ p.img }}" alt="" style="width:40px;height:40px;flex-shrink:0;border-radius:8px;object-fit:cover;background:rgb(239,240,242);box-shadow:inset 0 0 0 1px rgba(2,3,3,.06)">
+            <span style="flex:1;min-width:0;font-size:14px;font-weight:500;color:rgb(2,3,3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ p.name }}</span>
+          </div>
+          <div style="flex:1;min-width:120px;padding:0 16px;font-size:14px;color:rgb(67,77,87)">{{ p.key }}</div>
+          <div style="flex:1;min-width:180px;display:flex;align-items:center;gap:8px;padding:0 16px">
+            <img src="{{ p.leadImg }}" alt="" style="width:24px;height:24px;flex-shrink:0;border-radius:50%;object-fit:cover;background:rgb(239,240,242)">
+            <span style="font-size:14px;color:rgb(67,77,87);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ p.lead }}</span>
+          </div>
+          <div style="width:48px;flex-shrink:0;display:flex;align-items:center;justify-content:center">
+            <div role="button" style="width:32px;height:32px;display:flex;align-items:center;justify-content:center;border-radius:8px;cursor:pointer;color:rgb(107,114,128)" style-hover="background:rgb(239,240,242)">
+              <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor"><circle cx="3" cy="8" r="1.4"></circle><circle cx="8" cy="8" r="1.4"></circle><circle cx="13" cy="8" r="1.4"></circle></svg>
+            </div>
+          </div>
+        </div>
+      </sc-for>
+      <div style="display:flex;align-items:center;gap:16px;height:64px;padding:16px;background:#fff;box-sizing:border-box">
+        <span style="flex:1;font-size:14px;color:rgba(0,0,0,.88)">{{ recordsLabel }}</span>
+        <div style="display:flex;align-items:center;gap:8px">
+          <div role="button" onClick="{{ prevPage }}" style="{{ prevStyle }}">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4l-4 4 4 4"></path></svg>
+          </div>
+          <sc-for list="{{ pageButtons }}" as="pg" hint-placeholder-count="3">
+            <div role="button" onClick="{{ pg.onClick }}" style="{{ pg.style }}" style-hover="background:rgb(239,240,242)">{{ pg.num }}</div>
+          </sc-for>
+          <div role="button" onClick="{{ nextPage }}" style="{{ nextStyle }}">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4l4 4-4 4"></path></svg>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;height:32px;padding:0 12px;border-radius:8px;box-shadow:inset 0 0 0 1px rgb(239,240,242);cursor:pointer;font-size:14px;color:rgb(67,77,87)">
+          <span>10 / page</span>
+          <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="rgb(153,164,176)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"></path></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================== IMPORT FROM TRELLO MODAL =================== -->
+  <sc-if value="{{ modalOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;inset:0;z-index:1000;background:rgba(16,20,28,.5);display:flex;align-items:center;justify-content:center;padding:32px" onClick="{{ backdropClick }}">
+      <div style="width:100%;max-width:760px;max-height:calc(100vh - 64px);background:#fff;border-radius:12px;box-shadow:0 24px 64px rgba(2,3,3,.28);display:flex;flex-direction:column;overflow:hidden;animation:plx-in .18s ease" onClick="{{ stop }}">
+
+        <!-- header -->
+        <div style="display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid rgb(239,240,242)">
+          <div style="width:48px;height:48px;flex-shrink:0;border-radius:12px;background:rgb(239,240,242);display:flex;align-items:center;justify-content:center">
+            <img src="assets/brand/trello-colored.svg" width="24" height="24" alt="" style="display:block">
+          </div>
+          <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px">
+            <span style="font-weight:600;font-size:16px;color:rgb(2,3,3);line-height:1.4">Import from Trello</span>
+            <span style="font-size:12px;color:rgb(107,114,128);line-height:1.4">{{ headerSub }}</span>
+          </div>
+          <div role="button" onClick="{{ requestClose }}" style="width:28px;height:28px;flex-shrink:0;display:flex;align-items:center;justify-content:center;border-radius:7px;color:rgb(107,114,128);cursor:pointer" style-hover="background:rgb(239,240,242)">
+            <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 4l8 8M12 4l-8 8"></path></svg>
+          </div>
+        </div>
+
+        <!-- body -->
+        <div style="flex:1;overflow-y:auto;display:flex;flex-direction:column">
+
+          <!-- stepper (flush to body edges) -->
+          <sc-if value="{{ showStepper }}" hint-placeholder-val="{{ true }}">
+            <div style="display:flex;flex-direction:row;align-items:center;height:48px;border-bottom:1px solid rgb(239,240,242);flex-shrink:0">
+              <sc-for list="{{ steps }}" as="s" hint-placeholder-count="4">
+                <div style="{{ s.itemStyle }}">
+                  <div style="display:flex;flex-direction:row;gap:10px;align-items:center">
+                    <span style="{{ s.numStyle }}">
+                      <sc-if value="{{ s.done }}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="rgb(2,3,3)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-6.5"></path></svg></sc-if>
+                      <sc-if value="{{ s.showNum }}" hint-placeholder-val="{{ true }}"><span>{{ s.num }}</span></sc-if>
+                    </span>
+                    <span style="{{ s.labelStyle }}">{{ s.label }}</span>
+                  </div>
+                </div>
+                <sc-if value="{{ s.showArrow }}" hint-placeholder-val="{{ false }}">
+                  <div style="width:8px;flex-shrink:0;display:flex;align-items:center;justify-content:center;align-self:stretch">
+                    <svg viewBox="0 0 8 16" width="8" height="16" fill="none" stroke="rgb(218,222,227)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3l4 5-4 5"></path></svg>
+                  </div>
+                </sc-if>
+              </sc-for>
+            </div>
+          </sc-if>
+
+          <!-- main (24px padding) -->
+          <div style="{{ mainStyle }}">
+
+            <!-- STEP 1 CONNECTION -->
+            <sc-if value="{{ isConnection }}" hint-placeholder-val="{{ true }}">
+              <sc-if value="{{ connError }}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex;gap:8px;align-items:center;padding:8px 12px;border-radius:8px;background:rgba(207,19,34,.06);box-shadow:inset 0 0 0 1px rgba(207,19,34,.28);font-size:12px;color:rgb(2,3,3);align-self:stretch;flex-shrink:0">
+                  <svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="#cf1322" stroke-width="1.6" style="flex-shrink:0"><circle cx="10" cy="10" r="7.5"></circle><path d="M10 6v5M10 13.5v.5" stroke-linecap="round"></path></svg>
+                  <span style="flex:1">Trello didn't accept these credentials. Double-check both values and try again.</span>
+                </div>
+              </sc-if>
+              <div style="display:flex;flex-direction:row;gap:8px;align-items:center;padding:8px 12px;border-radius:8px;background:rgb(251,251,252);box-shadow:inset 0 0 0 1px rgb(239,240,242);align-self:stretch;flex-shrink:0">
+                <svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="rgb(153,164,176)" stroke-width="1.5" style="flex-shrink:0"><circle cx="10" cy="10" r="7.5"></circle><path d="M10 9.2v4.3M10 6.6v.2" stroke-linecap="round"></path></svg>
+                <span style="flex:1;font-size:12px;line-height:1.5;color:rgb(67,77,87)">Not sure how to get your hands on a Trello API key and token?</span>
+                <a href="https://trello.com/app-key" target="_blank" rel="noopener" style="flex-shrink:0;font-size:12px;font-weight:500;color:#1783FF;text-decoration:none;white-space:nowrap">See how to generate them &#8594;</a>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:16px;align-self:stretch">
+                <div style="display:flex;flex-direction:column;gap:6px;align-self:stretch">
+                  <label style="font-size:12px;font-weight:500;color:rgb(67,77,87)">API Key <span style="color:#cf1322">*</span></label>
+                  <div style="{{ keyFieldStyle }}">
+                    <input type="text" value="{{ apiKey }}" onInput="{{ onKey }}" placeholder="Paste Trello API key" style="width:100%;border:none;outline:none;background:transparent;font-size:14px;color:rgb(2,3,3)" disabled="{{ connVerifying }}">
+                  </div>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:6px;align-self:stretch">
+                  <label style="font-size:12px;font-weight:500;color:rgb(67,77,87)">API Token <span style="color:#cf1322">*</span></label>
+                  <div style="{{ tokenFieldStyle }}">
+                    <input type="text" value="{{ apiToken }}" onInput="{{ onToken }}" placeholder="Paste Trello API token" style="width:100%;border:none;outline:none;background:transparent;font-size:14px;color:rgb(2,3,3)" disabled="{{ connVerifying }}">
+                  </div>
+                </div>
+              </div>
+            </sc-if>
+
+            <!-- STEP 2 BOARDS -->
+            <sc-if value="{{ isBoards }}" hint-placeholder-val="{{ false }}">
+              <sc-if value="{{ boardsEmpty }}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:44px 20px;align-self:stretch">
+                  <img src="assets/brand/empty-item.svg" width="72" height="72" alt="" style="margin-bottom:16px">
+                  <div style="font-weight:600;font-size:14px;margin-bottom:4px;color:rgb(2,3,3)">No boards found</div>
+                  <div style="font-size:12.5px;color:rgb(153,164,176);max-width:44ch;line-height:1.5">This Trello account doesn't have any active boards to import, or the token doesn't have board-read scope. Check on trello.com and try again.</div>
+                </div>
+              </sc-if>
+              <sc-if value="{{ boardsHave }}" hint-placeholder-val="{{ true }}">
+                <span style="font-size:14px;line-height:1.5;color:rgb(67,77,87);align-self:stretch;flex-shrink:0">{{ boardsDesc }}</span>
+                <div style="border-radius:8px;border:1px solid rgb(239,240,242);overflow:hidden;align-self:stretch">
+                  <div style="display:flex;flex-direction:row;align-items:center;height:40px;background:rgb(251,251,252);border-bottom:1px solid rgb(239,240,242)">
+                    <div style="flex:1;padding:0 12px 0 16px;font-size:12px;font-weight:600;color:rgb(153,164,176)">Trello board</div>
+                    <div style="width:38px;flex-shrink:0;display:flex;justify-content:center"><svg viewBox="0 0 14 14" width="14" height="14" fill="none" stroke="rgb(189,196,204)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h8M8 4l3 3-3 3"></path></svg></div>
+                    <div style="flex:1;padding:0 12px;font-size:12px;font-weight:600;color:rgb(153,164,176)">Planix project</div>
+                  </div>
+                  <div style="max-height:264px;overflow-y:auto">
+                  <sc-for list="{{ boardRows }}" as="b" hint-placeholder-count="5">
+                    <div style="{{ b.rowStyle }}">
+                      <div style="flex:1;min-width:0;display:flex;flex-direction:row;gap:10px;align-items:center;padding:0 12px 0 16px">
+                        <img src="assets/brand/trello.svg" width="20" height="20" alt="" style="flex-shrink:0;opacity:.55">
+                        <div style="min-width:0;display:flex;flex-direction:column;gap:2px">
+                          <div style="font-weight:500;font-size:14px;color:rgb(2,3,3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ b.name }}</div>
+                          <div style="font-size:12px;color:rgb(67,77,87);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ b.meta }}</div>
+                        </div>
+                      </div>
+                      <div style="width:38px;flex-shrink:0;display:flex;justify-content:center"><svg viewBox="0 0 14 14" width="14" height="14" fill="none" stroke="rgb(189,196,204)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h8M8 4l3 3-3 3"></path></svg></div>
+                      <div style="flex:1;min-width:0;padding:0 12px">
+                        <div role="button" onClick="{{ b.onOpen }}" style="{{ b.trigStyle }}" style-hover="box-shadow:inset 0 0 0 1px rgb(153,164,176)">
+                          <span style="{{ b.trigLabelStyle }}">{{ b.trigLabel }}</span>
+                          <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="rgb(153,164,176)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M4 6l4 4 4-4"></path></svg>
+                        </div>
+                      </div>
+                    </div>
+                  </sc-for>
+                  </div>
+                </div>
+              </sc-if>
+            </sc-if>
+
+            <!-- STEP 3 STATUSES -->
+            <sc-if value="{{ isStatuses }}" hint-placeholder-val="{{ false }}">
+              <span style="font-size:14px;line-height:1.5;color:rgb(67,77,87);align-self:stretch;flex-shrink:0">Trello has no status field — each board's lists act as its workflow stages. Map every Trello list to a Planix status so cards land in the right column.</span>
+              <div style="border-radius:8px;border:1px solid rgb(239,240,242);overflow:hidden;align-self:stretch">
+                <div style="display:flex;flex-direction:row;align-items:center;height:40px;background:rgb(251,251,252);border-bottom:1px solid rgb(239,240,242)">
+                  <div style="flex:1;padding:0 12px 0 16px;font-size:12px;font-weight:600;color:rgb(153,164,176)">Trello list</div>
+                  <div style="width:38px;flex-shrink:0;display:flex;justify-content:center"><svg viewBox="0 0 14 14" width="14" height="14" fill="none" stroke="rgb(189,196,204)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h8M8 4l3 3-3 3"></path></svg></div>
+                  <div style="flex:1;padding:0 12px;font-size:12px;font-weight:600;color:rgb(153,164,176)">Planix status</div>
+                </div>
+                <div style="max-height:280px;overflow-y:auto">
+                <sc-for list="{{ statusRows }}" as="r" hint-placeholder-count="7">
+                  <div style="display:flex;flex-direction:row;align-items:center;height:56px;border-bottom:1px solid rgb(239,240,242)">
+                    <div style="flex:1;min-width:0;display:flex;align-items:center;gap:8px;padding:0 12px 0 16px">
+                      <span style="width:20px;height:20px;border-radius:5px;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:rgb(239,240,242)"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="rgb(107,114,128)" stroke-width="1.6" stroke-linecap="round"><path d="M3 4.5h10M3 8h10M3 11.5h6"></path></svg></span>
+                      <span style="font-weight:500;font-size:14px;color:rgb(2,3,3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.src }}</span>
+                    </div>
+                    <div style="width:38px;flex-shrink:0;display:flex;justify-content:center"><svg viewBox="0 0 14 14" width="14" height="14" fill="none" stroke="rgb(189,196,204)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h8M8 4l3 3-3 3"></path></svg></div>
+                    <div style="flex:1;min-width:0;padding:0 12px">
+                      <div role="button" onClick="{{ r.onOpen }}" style="{{ r.trigStyle }}" style-hover="box-shadow:inset 0 0 0 1px rgb(153,164,176)">
+                        <span style="{{ r.trigLabelStyle }}">{{ r.trigLabel }}</span>
+                        <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="rgb(153,164,176)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M4 6l4 4 4-4"></path></svg>
+                      </div>
+                    </div>
+                  </div>
+                </sc-for>
+                </div>
+              </div>
+            </sc-if>
+
+            <!-- STEP 4 MEMBERS -->
+            <sc-if value="{{ isMembers }}" hint-placeholder-val="{{ false }}">
+              <span style="font-size:14px;line-height:1.5;color:rgb(67,77,87);align-self:stretch;flex-shrink:0">7 members found in your Trello boards. Map them to Hplix members to ensure tasks and ownership are assigned correctly.</span>
+              <div style="border-radius:8px;border:1px solid rgb(239,240,242);overflow:hidden;align-self:stretch">
+                <div style="display:flex;flex-direction:row;align-items:center;height:40px;background:rgb(251,251,252);border-bottom:1px solid rgb(239,240,242)">
+                  <div style="flex:1;padding:0 12px 0 16px;font-size:12px;font-weight:600;color:rgb(153,164,176)">Trello member</div>
+                  <div style="width:38px;flex-shrink:0;display:flex;justify-content:center"><svg viewBox="0 0 14 14" width="14" height="14" fill="none" stroke="rgb(189,196,204)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h8M8 4l3 3-3 3"></path></svg></div>
+                  <div style="flex:1;padding:0 12px;font-size:12px;font-weight:600;color:rgb(153,164,176)">Hplix member</div>
+                </div>
+                <div style="max-height:280px;overflow-y:auto">
+                <sc-for list="{{ memberRows }}" as="m" hint-placeholder-count="7">
+                  <div style="display:flex;flex-direction:row;align-items:center;height:56px;border-bottom:1px solid rgb(239,240,242)">
+                    <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;justify-content:center;padding:0 12px 0 16px">
+                      <div style="font-weight:500;font-size:14px;color:rgb(2,3,3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ m.name }}</div>
+                      <div style="{{ m.emailStyle }}">{{ m.email }}</div>
+                    </div>
+                    <div style="width:38px;flex-shrink:0;display:flex;justify-content:center"><svg viewBox="0 0 14 14" width="14" height="14" fill="none" stroke="rgb(189,196,204)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h8M8 4l3 3-3 3"></path></svg></div>
+                    <div style="flex:1;min-width:0;padding:0 12px">
+                      <div role="button" onClick="{{ m.onOpen }}" style="{{ m.trigStyle }}" style-hover="box-shadow:inset 0 0 0 1px rgb(153,164,176)">
+                        <sc-if value="{{ m.trigAvatar }}" hint-placeholder-val="{{ false }}"><img src="{{ m.trigAvatar }}" alt="" style="width:20px;height:20px;border-radius:50%;flex-shrink:0;object-fit:cover"></sc-if>
+                        <span style="{{ m.trigLabelStyle }}">{{ m.trigLabel }}</span>
+                        <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="rgb(153,164,176)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M4 6l4 4 4-4"></path></svg>
+                      </div>
+                    </div>
+                  </div>
+                </sc-for>
+                </div>
+              </div>
+            </sc-if>
+
+            <!-- PROGRESS / RESULT -->
+            <sc-if value="{{ isImporting }}" hint-placeholder-val="{{ false }}">
+              <div style="{{ bannerStyle }}">
+                <span style="flex-shrink:0;display:flex">{{ bannerIcon }}</span>
+                <span style="flex:1;font-size:14px;line-height:1.5;color:rgb(2,3,3)">{{ bannerText }}</span>
+                <sc-if value="{{ bannerRetryAll }}" hint-placeholder-val="{{ false }}">
+                  <div role="button" onClick="{{ retryAll }}" style="flex-shrink:0;display:flex;align-items:center;gap:6px;height:28px;padding:0 12px;border-radius:999px;box-shadow:inset 0 0 0 1px rgb(218,222,227);background:#fff;cursor:pointer;font-size:12px;font-weight:500;color:rgb(2,3,3)" style-hover="background:rgb(251,251,252)"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 8a5 5 0 1 1-1.5-3.5M13 2v3h-3"></path></svg>Retry</div>
+                </sc-if>
+              </div>
+              <div style="border-radius:8px;border:1px solid rgb(239,240,242);overflow:hidden;align-self:stretch">
+                <sc-for list="{{ importRows }}" as="r" hint-placeholder-count="3">
+                  <div style="{{ r.rowStyle }}">
+                    <div style="flex:1;min-width:0;display:flex;flex-direction:row;gap:10px;align-items:center;padding:0 12px 0 16px">
+                      <img src="assets/brand/trello.svg" width="20" height="20" alt="" style="flex-shrink:0;opacity:.55">
+                      <div style="min-width:0;display:flex;flex-direction:column;gap:2px">
+                        <div style="font-weight:500;font-size:14px;color:rgb(2,3,3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.name }}</div>
+                        <div style="font-size:12px;color:rgb(67,77,87);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.meta }}</div>
+                      </div>
+                    </div>
+                    <div style="flex-shrink:0;display:flex;flex-direction:row;gap:8px;align-items:center;padding:0 16px">
+                      <span style="flex-shrink:0;display:flex">{{ r.statusIcon }}</span>
+                      <div style="display:flex;flex-direction:column">
+                        <span style="font-size:14px;color:rgb(67,77,87);line-height:1.4">{{ r.statusLabel }}</span>
+                        <sc-if value="{{ r.statusSub }}" hint-placeholder-val="{{ false }}"><span style="font-size:12px;color:rgb(67,77,87);line-height:1.4">{{ r.statusSub }}</span></sc-if>
+                      </div>
+                      <sc-if value="{{ r.showRetry }}" hint-placeholder-val="{{ false }}">
+                        <div role="button" onClick="{{ retryAll }}" style="width:28px;height:28px;flex-shrink:0;display:flex;align-items:center;justify-content:center;border-radius:999px;background:rgb(2,3,3);color:#fff;cursor:pointer;margin-left:4px" style-hover="filter:brightness(1.3)"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 8a5 5 0 1 1-1.5-3.5M13 2v3h-3"></path></svg></div>
+                      </sc-if>
+                    </div>
+                  </div>
+                </sc-for>
+              </div>
+            </sc-if>
+
+          </div>
+        </div>
+
+        <!-- footer -->
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 20px;border-top:1px solid rgb(239,240,242)">
+          <div role="button" onClick="{{ footer.onLeft }}" style="{{ footer.leftStyle }}" style-hover="filter:brightness(.96)">{{ footer.leftLabel }}</div>
+          <div style="display:flex;gap:8px">
+            <sc-for list="{{ footer.rights }}" as="btn" hint-placeholder-count="2">
+              <div role="button" onClick="{{ btn.onClick }}" style="{{ btn.style }}" style-hover="filter:brightness(.96)">
+                <sc-if value="{{ btn.loading }}" hint-placeholder-val="{{ false }}"><span style="width:13px;height:13px;border:2px solid rgba(255,255,255,.45);border-top-color:#fff;border-radius:50%;display:inline-block;margin-right:8px;animation:plx-spin .7s linear infinite;vertical-align:-1px"></span></sc-if>
+                {{ btn.label }}
+              </div>
+            </sc-for>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- custom select dropdown (fixed — never clipped) -->
+      <sc-if value="{{ selMenuOpen }}" hint-placeholder-val="{{ false }}">
+        <div onClick="{{ closeSelMenu }}" style="position:fixed;inset:0;z-index:1090"></div>
+        <div style="{{ selMenuWrapStyle }}">
+          <div style="padding:6px 6px 4px;flex-shrink:0">
+            <div style="display:flex;align-items:center;gap:6px;height:30px;padding:0 8px;border-radius:6px;box-shadow:inset 0 0 0 1px rgb(218,222,227)">
+              <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="rgb(153,164,176)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><circle cx="7" cy="7" r="4.5"></circle><path d="M11 11l3 3"></path></svg>
+              <input value="{{ selSearch }}" onInput="{{ onSelSearch }}" placeholder="Search…" style="flex:1;min-width:0;border:none;outline:none;background:transparent;font-size:13px;color:rgb(2,3,3)">
+            </div>
+          </div>
+          <div style="{{ selMenuListStyle }}">
+            <sc-for list="{{ selMenuItems }}" as="it" hint-placeholder-count="4">
+              <sc-if value="{{ it.isHeader }}" hint-placeholder-val="{{ false }}">
+                <div style="{{ it.headerStyle }}">{{ it.label }}</div>
+              </sc-if>
+              <sc-if value="{{ it.isOption }}" hint-placeholder-val="{{ true }}">
+                <div role="button" onClick="{{ it.onClick }}" style="{{ it.rowStyle }}" style-hover="background:rgb(244,245,246)">
+                  <sc-if value="{{ it.avatar }}" hint-placeholder-val="{{ false }}"><img src="{{ it.avatar }}" alt="" style="width:20px;height:20px;border-radius:50%;flex-shrink:0;object-fit:cover"></sc-if>
+                  <span style="{{ it.labelStyle }}">{{ it.label }}</span>
+                  <sc-if value="{{ it.current }}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="rgb(2,3,3)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M3.5 8.5l3 3 6-6.5"></path></svg></sc-if>
+                </div>
+              </sc-if>
+            </sc-for>
+            <sc-if value="{{ selNoResults }}" hint-placeholder-val="{{ false }}">
+              <div style="padding:14px 10px;text-align:center;font-size:13px;color:rgb(153,164,176)">No matches</div>
+            </sc-if>
+          </div>
+        </div>
+      </sc-if>
+    </div>
+  </sc-if>
+
+</dc-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:900},&quot;scenario&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;Happy path&quot;,&quot;options&quot;:[&quot;Happy path&quot;,&quot;Empty boards&quot;,&quot;Bad credentials&quot;,&quot;Partial failure&quot;],&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Import flow&quot;}}">
+class Component extends DCLogic {
+  state = {
+    importMenuOpen: false,
+    statusFilter: "active",
+    statusFilterOpen: false,
+    page: 1,
+    modalOpen: false,
+    step: "connection",
+    connVerifying: false,
+    connError: false,
+    apiKey: "",
+    apiToken: "",
+    dest: { mk: "new", pr: "proj:Roadmap 2026", dt: "new", pe: "skip", ar: "skip" },
+    statusMap: { "Backlog": "Backlog", "To Do": "To do", "Doing": "In progress", "In Review": "In review", "Done": "Done", "Blocked": "Blocked", "Q3 Ideas": "Don't import" },
+    memberMap: { "Ethan Chen": "Ethan Chen", "Leila Ahmed": "Leila Ahmed", "Marcus Johnson": "Marcus Johnson", "board-bot": "Don't migrate", "Diego Rivera": "Diego Rivera", "design.temp": "Don't migrate", "Priya Nair": "Priya Nair" },
+    openSel: null,
+    selSearch: "",
+    prog: 0,
+    resultType: "multi",
+    retried: false,
+  };
+
+  componentWillUnmount() { clearInterval(this._pi); clearTimeout(this._vt); }
+
+  toggleImportMenu() { this.setState(s => ({ importMenuOpen: !s.importMenuOpen, statusFilterOpen: false })); }
+  toggleStatusFilter() { this.setState(s => ({ statusFilterOpen: !s.statusFilterOpen, importMenuOpen: false })); }
+  selectStatus(v) { this.setState({ statusFilter: v, statusFilterOpen: false, page: 1 }); }
+  closeImportMenu() { this.setState({ importMenuOpen: false }); }
+  setPage(p) { this.setState({ page: p }); }
+  openTrello() { this.setState({ importMenuOpen: false, modalOpen: true, step: "connection", connError: false, connVerifying: false, prog: 0, retried: false, openSel: null }); }
+
+  requestClose() { this.closeModal(); }
+  backdropClick() { /* keep modal open on outside click */ }
+  stop(e) { e.stopPropagation(); }
+  closeModal() { clearInterval(this._pi); clearTimeout(this._vt); this.setState({ modalOpen: false, step: "connection", connError: false, connVerifying: false, prog: 0, retried: false, openSel: null }); }
+  restart() { clearInterval(this._pi); this.setState({ step: "connection", connError: false, connVerifying: false, prog: 0, retried: false, openSel: null }); }
+
+  onKey(e) { this.setState({ apiKey: e.target.value }); }
+  onToken(e) { this.setState({ apiToken: e.target.value }); }
+
+  onConnNext() {
+    if (this.state.connVerifying) return;
+    this.setState({ connVerifying: true, connError: false });
+    this._vt = setTimeout(() => {
+      if ((this.props.scenario || "Happy path") === "Bad credentials") this.setState({ connVerifying: false, connError: true });
+      else this.setState({ connVerifying: false, step: "boards" });
+    }, 950);
+  }
+
+  go(step) { this.setState({ step, openSel: null }); }
+
+  setDest(id, v) { this.setState(s => ({ dest: Object.assign({}, s.dest, { [id]: v }) })); }
+  setStatusMap(src, v) { this.setState(s => ({ statusMap: Object.assign({}, s.statusMap, { [src]: v }) })); }
+  setMemberMap(name, v) { this.setState(s => ({ memberMap: Object.assign({}, s.memberMap, { [name]: v }) })); }
+
+  openSelectMenu(e, cfg) {
+    const r = e.currentTarget.getBoundingClientRect();
+    const vh = window.innerHeight;
+    let h = 48; cfg.options.forEach(o => { h += o.header ? 26 : 36; });
+    h = Math.min(h, 300);
+    let y = r.bottom + 4;
+    if (y + h + 8 > vh) y = Math.max(8, r.top - h - 4);
+    this.setState({ selSearch: "", openSel: { x: r.left, y, w: r.width, options: cfg.options, current: cfg.current, pick: cfg.pick } });
+  }
+  closeSelMenu() { this.setState({ openSel: null, selSearch: "" }); }
+  onSelSearch(e) { this.setState({ selSearch: e.target.value }); }
+  pickSel(v) { const p = this.state.openSel && this.state.openSel.pick; this.setState({ openSel: null, selSearch: "" }); if (p) p(v); }
+
+  startImport() { this.setState({ step: "progress", prog: 0 }); clearInterval(this._pi); this._pi = setInterval(() => this.tick(), 130); }
+  tick() {
+    const scenario = this.props.scenario || "Happy path";
+    const partial = scenario === "Partial failure" && !this.state.retried;
+    this.setState(s => {
+      let p = s.prog + 0.05;
+      if (partial && p >= 0.80) { clearInterval(this._pi); return { prog: 0.80, step: "result", resultType: "partial" }; }
+      if (p >= 1) { clearInterval(this._pi); const n = this._selectedList().length; return { prog: 1, step: "result", resultType: n <= 1 ? "single" : "multi" }; }
+      return { prog: p };
+    });
+  }
+  retryAll() { this.setState({ retried: true, step: "progress", prog: 0 }); clearInterval(this._pi); this._pi = setInterval(() => this.tick(), 130); }
+
+  _boards() {
+    return [
+      { id: "mk", name: "Marketing Campaign Tracker", lists: 6, cards: 84, updated: "updated yesterday" },
+      { id: "pr", name: "Product Roadmap", lists: 6, cards: 128, updated: "updated 2 days ago" },
+      { id: "dt", name: "Design tasks", lists: 3, cards: 42, updated: "updated 4 hours ago" },
+      { id: "pe", name: "Sales Pipeline Overview", lists: 2, cards: 7, updated: "updated 3 weeks ago" },
+      { id: "ar", name: "2025 archive", lists: 8, cards: 312, updated: "updated 4 months ago" },
+    ];
+  }
+  _existingProjects() { return ["Marketing 2026", "Roadmap 2026", "Design System 2.0", "Mobile App", "Growth Experiments", "Customer Success"]; }
+  _selectedList() { return this._boards().filter(b => this.state.dest[b.id] !== "skip"); }
+
+  renderVals() {
+    const scenario = this.props.scenario || "Happy path";
+    const st = this.state;
+    const step = st.step;
+    const boardsEmpty = scenario === "Empty boards";
+    const sel = this._selectedList();
+    const selCount = sel.length;
+
+    // ---- images ----
+    const abs = ["1550745165-9bc0b252726f","1526374965328-7f61d4dc18c5","1451187580459-43490279c0fa","1633356122544-f134324a6cee","1620641788421-7a1c342ea42e","1618005182384-a83a8bd57fbe","1517430816045-df4b7de11d1d","1550439062-609e1531270e","1558591710-4b4a1ae0f04d","1544197150-b99a580bb7a8"];
+    const port = ["1500648767791-00dcc994a43e","1494790108377-be9c29b29330","1507003211169-0a1dd7228f2d","1438761681033-6461ffad8d80","1472099645785-5658abf4ff4e","1544005313-94ddf0286df2","1519085360753-af0119f7cbe7","1531427186611-ecfd6d936c79","1573497019940-1c28c88b4f3e","1580489944761-15a19d654956","1607746882042-944635dfe10e","1534528741775-53994a69daeb"];
+    const projImg = (i) => "https://images.unsplash.com/photo-" + abs[i % abs.length] + "?w=96&h=96&fit=crop&auto=format&q=70";
+    const portImg = (i, sz) => "https://images.unsplash.com/photo-" + port[i % port.length] + "?w=" + (sz || 64) + "&h=" + (sz || 64) + "&fit=crop&crop=faces&auto=format&q=70";
+
+    // ---- projects (21 active + 5 inactive) ----
+    const rawProjects = [
+      { name: "DTX Mobile app v2.0 revamp", key: "DTX-11", lead: "Liam O'Connor", active: true },
+      { name: "optix-backend-api-v3 docs", key: "OPX-5", lead: "Zara Kim", active: true },
+      { name: "Engineering Lab", key: "ENG-24", lead: "Jamal Thompson", active: true },
+      { name: "Company-wide Tech Sharings 2026", key: "TSH-45", lead: "Sofia Garcia", active: true },
+      { name: "2026 Marketing Q3 Campaigns", key: "MKT-6", lead: "Kiran Desai", active: true },
+      { name: "Customer Success Playbook", key: "CSP-9", lead: "Nadia Rahman", active: true },
+      { name: "Payments platform migration", key: "PAY-18", lead: "Tomás Herrera", active: true },
+      { name: "Design System 2.0", key: "DS-3", lead: "Amara Okafor", active: true },
+      { name: "Mobile Growth Experiments", key: "GRW-7", lead: "Yuki Tanaka", active: true },
+      { name: "Data Warehouse Revamp", key: "DW-12", lead: "Oliver Bennett", active: true },
+      { name: "Onboarding Redesign", key: "ONB-2", lead: "Mei Lin", active: true },
+      { name: "Billing Service Split", key: "BIL-14", lead: "Andre Silva", active: true },
+      { name: "Security Hardening Q3", key: "SEC-8", lead: "Fatima Al-Sayed", active: true },
+      { name: "Partner API Program", key: "API-5", lead: "Noah Williams", active: true },
+      { name: "Internal Tools Refresh", key: "INT-19", lead: "Hana Kim", active: true },
+      { name: "Analytics Pipeline", key: "ANL-10", lead: "Diego Rivera", active: true },
+      { name: "Support Automation", key: "SUP-6", lead: "Priya Nair", active: true },
+      { name: "Website Rebrand", key: "WEB-22", lead: "Lucas Moreau", active: true },
+      { name: "Recruitment Portal", key: "REC-4", lead: "Grace Chen", active: true },
+      { name: "Warehouse Logistics App", key: "LOG-9", lead: "Ivan Petrov", active: true },
+      { name: "AI Assist Beta", key: "AI-1", lead: "Sara Johansson", active: true },
+      { name: "Legacy CRM sunset", key: "CRM-30", lead: "Tom Baker", active: false },
+      { name: "2025 Marketing Archive", key: "MKT-1", lead: "Kiran Desai", active: false },
+      { name: "Old Billing v1", key: "BIL-2", lead: "Andre Silva", active: false },
+      { name: "Beta Feedback 2024", key: "BF-3", lead: "Mei Lin", active: false },
+      { name: "Deprecated API v2", key: "API-2", lead: "Noah Williams", active: false },
+    ].map((p, i) => Object.assign({}, p, { img: projImg(i), leadImg: portImg(i + 2, 48) }));
+
+    const statusFilter = st.statusFilter;
+    const filtered = rawProjects.filter(p => statusFilter === "active" ? p.active : !p.active);
+    const perPage = 10;
+    const pageCount = Math.max(1, Math.ceil(filtered.length / perPage));
+    const page = Math.min(st.page, pageCount);
+    const projects = filtered.slice((page - 1) * perPage, page * perPage);
+    const pageBtnBase = { width: 32, height: 32, display: "flex", alignItems: "center", justifyContent: "center", borderRadius: 8, fontSize: 14, cursor: "pointer", boxSizing: "border-box" };
+    const pageButtons = Array.from({ length: pageCount }, (_, i) => ({
+      num: i + 1, onClick: () => this.setPage(i + 1),
+      style: (i + 1) === page
+        ? Object.assign({}, pageBtnBase, { background: "rgb(2,3,3)", color: "#fff", fontWeight: 600 })
+        : Object.assign({}, pageBtnBase, { color: "rgb(67,77,87)" }),
+    }));
+    const arrowStyle = (disabled) => ({ width: 32, height: 32, display: "flex", alignItems: "center", justifyContent: "center", borderRadius: 8, boxShadow: "inset 0 0 0 1px rgb(239,240,242)", color: disabled ? "rgb(189,196,204)" : "rgb(67,77,87)", cursor: disabled ? "default" : "pointer", opacity: disabled ? .6 : 1 });
+
+    // ---- stepper ----
+    const stepOrder = ["connection", "boards", "statuses", "members"];
+    const curIdx = stepOrder.indexOf(step);
+    const stepLabels = ["Connection", "Boards", "Statuses", "Members"];
+    const steps = stepLabels.map((label, i) => {
+      const isCur = i === curIdx, isDone = curIdx > i;
+      const itemStyle = { flex: 1, display: "flex", flexDirection: "column", gap: 13, padding: "12px 0", alignItems: "center", justifyContent: "center", boxSizing: "border-box", height: 48, alignSelf: "stretch" };
+      if (isCur) itemStyle.borderBottom = "2px solid rgb(20,23,26)";
+      let numStyle;
+      if (isCur) numStyle = { width: 24, height: 24, borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 12, fontWeight: 600, flexShrink: 0, background: "rgb(20,23,26)", color: "#fff" };
+      else if (isDone) numStyle = { width: 24, height: 24, borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, background: "rgb(239,240,242)", color: "rgb(2,3,3)" };
+      else numStyle = { width: 24, height: 24, borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 12, fontWeight: 500, flexShrink: 0, background: "rgb(239,240,242)", color: "rgba(0,0,0,0.45)" };
+      return { label, num: String(i + 1), showNum: !isDone, done: isDone, showArrow: i < stepLabels.length - 1, itemStyle, numStyle,
+        labelStyle: { fontSize: 14, fontWeight: 400, whiteSpace: "nowrap", color: (isCur || isDone) ? "rgb(2,3,3)" : "rgb(153,164,176)" } };
+    });
+
+    const isProgress = step === "progress", isResult = step === "result", isImporting = isProgress || isResult;
+    const showStepper = !isImporting;
+    const headerSub = isImporting ? "Importing your Trello boards into Planix." : "Import boards, lists, members and cards into Planix projects.";
+    const mainStyle = { display: "flex", flexDirection: "column", gap: 24, padding: 24, alignItems: "flex-start", alignSelf: "stretch", boxSizing: "border-box", flex: 1, minHeight: 0 };
+
+    // ---- trigger + menu helpers ----
+    const trigStyle = () => ({ display: "flex", flexDirection: "row", gap: 8, alignItems: "center", height: 32, padding: "0 12px", borderRadius: 6, background: "#fff", boxShadow: "inset 0 0 0 1px rgb(218,222,227)", cursor: "pointer", boxSizing: "border-box" });
+    const trigLabelStyle = (dim) => ({ flex: 1, minWidth: 0, fontSize: 14, color: dim ? "rgb(153,164,176)" : "rgb(2,3,3)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" });
+
+    // ---- board rows ----
+    const existing = this._existingProjects();
+    const destLabel = (v) => v === "new" ? "Create new project" : (v === "skip" ? "Don't migrate" : v.slice(5));
+    const boardRows = this._boards().map(b => {
+      const v = st.dest[b.id];
+      const skip = v === "skip";
+      const opts = [
+        { value: "new", label: "Create new project" },
+        { value: "skip", label: "Don't migrate" },
+        { header: "Merge into existing project" },
+      ].concat(existing.map(n => ({ value: "proj:" + n, label: n })));
+      return {
+        name: b.name, meta: b.lists + " lists · " + b.cards + " cards · " + b.updated,
+        rowStyle: { display: "flex", flexDirection: "row", alignItems: "center", height: 64, borderBottom: "1px solid rgb(239,240,242)", background: skip ? "rgb(251,251,252)" : "#fff", flexShrink: 0 },
+        trigStyle: trigStyle(), trigLabel: destLabel(v), trigLabelStyle: trigLabelStyle(skip),
+        onOpen: (e) => this.openSelectMenu(e, { options: opts, current: v, pick: (val) => this.setDest(b.id, val) }),
+      };
+    });
+    const boardsDesc = this._boards().length + " boards found in your Trello account. Only active boards are displayed. Archived or restricted boards will not appear here. You can choose \u201cDon't migrate\u201d to skip unnecessary ones.";
+
+    // ---- status rows ----
+    const statusList = ["Backlog", "To do", "In progress", "In review", "Done", "Blocked"];
+    const statusRows = ["Backlog", "To Do", "Doing", "In Review", "Done", "Blocked", "Q3 Ideas"].map(src => {
+      const v = st.statusMap[src] || "Backlog";
+      const skip = v === "Don't import";
+      const opts = [{ value: "Don't import", label: "Don't import" }, { header: "Map to Planix status" }].concat(statusList.map(o => ({ value: o, label: o.toUpperCase() })));
+      return {
+        src, trigStyle: trigStyle(), trigLabel: skip ? "Don't import" : v.toUpperCase(), trigLabelStyle: trigLabelStyle(skip),
+        onOpen: (e) => this.openSelectMenu(e, { options: opts, current: v, pick: (val) => this.setStatusMap(src, val) }),
+      };
+    });
+
+    // ---- member rows ----
+    const memberData = [
+      { name: "Ethan Chen", email: "ethan.chen@example.com" },
+      { name: "Leila Ahmed", email: "leila.ahmed@example.com" },
+      { name: "Marcus Johnson", email: "marcus.johnson@example.com" },
+      { name: "board-bot", email: "No email", noEmail: true },
+      { name: "Diego Rivera", email: "diego.rivera@example.com" },
+      { name: "design.temp", email: "No email", noEmail: true },
+      { name: "Priya Nair", email: "priya.nair@example.com" },
+    ];
+    const hplix = ["Ethan Chen", "Leila Ahmed", "Marcus Johnson", "Diego Rivera", "Priya Nair"];
+    const hplixImg = {}; hplix.forEach((n, i) => { hplixImg[n] = portImg(i, 40); });
+    const memberRows = memberData.map((m, i) => {
+      const v = st.memberMap[m.name] || "Don't migrate";
+      const skip = v === "Don't migrate";
+      const opts = [{ value: "Don't migrate", label: "Don't migrate" }, { header: "Assign to Hplix member" }].concat(hplix.map(n => ({ value: n, label: n, avatar: hplixImg[n] })));
+      return {
+        name: m.name, email: m.email,
+        emailStyle: { fontSize: 12, color: m.noEmail ? "rgb(189,196,204)" : "rgb(67,77,87)", fontStyle: m.noEmail ? "italic" : "normal", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" },
+        trigStyle: trigStyle(), trigLabel: v, trigLabelStyle: trigLabelStyle(skip), trigAvatar: skip ? null : hplixImg[v],
+        onOpen: (e) => this.openSelectMenu(e, { options: opts, current: v, pick: (val) => this.setMemberMap(m.name, val) }),
+      };
+    });
+
+    // ---- select menu (fixed) ----
+    const os = st.openSel;
+    const q = (st.selSearch || "").toLowerCase();
+    let menuOpts = os ? os.options : [];
+    if (os && q) menuOpts = menuOpts.filter(o => !o.header && String(o.label).toLowerCase().indexOf(q) !== -1);
+    const selMenuItems = menuOpts.map(o => {
+      if (o.header) return { isHeader: true, isOption: false, label: o.label, headerStyle: { padding: "8px 10px 4px", fontSize: 11, fontWeight: 600, letterSpacing: ".03em", textTransform: "uppercase", color: "rgb(153,164,176)" } };
+      const cur = o.value === os.current;
+      return {
+        isHeader: false, isOption: true, label: o.label, avatar: o.avatar || null, current: cur,
+        rowStyle: { display: "flex", flexDirection: "row", alignItems: "center", gap: 8, padding: "8px 10px", borderRadius: 6, fontSize: 14, cursor: "pointer", background: cur ? "rgb(244,245,246)" : "transparent" },
+        labelStyle: { flex: 1, minWidth: 0, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", color: "rgb(2,3,3)" },
+        onClick: () => this.pickSel(o.value),
+      };
+    });
+    const selMenuWrapStyle = os ? { position: "fixed", left: os.x, top: os.y, width: os.w, zIndex: 1100, background: "#fff", border: "1px solid rgb(218,222,227)", borderRadius: 8, boxShadow: "0 8px 24px rgba(2,3,3,.16)", display: "flex", flexDirection: "column", boxSizing: "border-box", overflow: "hidden" } : {};
+    const selMenuListStyle = { maxHeight: 240, overflowY: "auto", padding: 4, display: "flex", flexDirection: "column", gap: 2 };
+    const selNoResults = !!os && !!q && selMenuItems.length === 0;
+
+    // ---- importing / result rows ----
+    const totalCards = sel.reduce((a, b) => a + b.cards, 0) || 1;
+    const doneCards = st.prog * totalCards;
+    const rt = st.resultType;
+    const partialActive = scenario === "Partial failure" && !st.retried;
+    let offset = 0;
+    const svg = (paths, stroke, w) => React.createElement("svg", { viewBox: "0 0 20 20", width: 20, height: 20, fill: "none", stroke, strokeWidth: w || 1.6, strokeLinecap: "round", strokeLinejoin: "round" }, paths.map((d, i) => React.createElement("path", { key: i, d })));
+    const iconCheck = React.createElement("svg", { viewBox: "0 0 20 20", width: 20, height: 20, fill: "none" }, React.createElement("circle", { cx: 10, cy: 10, r: 8, fill: "rgba(56,158,13,.14)" }), React.createElement("path", { d: "M6.5 10.2l2.3 2.3 4.7-5", stroke: "#389e0d", strokeWidth: 1.8, strokeLinecap: "round", strokeLinejoin: "round" }));
+    const iconFail = React.createElement("svg", { viewBox: "0 0 20 20", width: 20, height: 20, fill: "none" }, React.createElement("circle", { cx: 10, cy: 10, r: 8, fill: "rgba(207,19,34,.12)" }), React.createElement("path", { d: "M7.5 7.5l5 5M12.5 7.5l-5 5", stroke: "#cf1322", strokeWidth: 1.8, strokeLinecap: "round" }));
+    const iconClock = React.createElement("svg", { viewBox: "0 0 20 20", width: 20, height: 20, fill: "none" }, React.createElement("circle", { cx: 10, cy: 10, r: 7.5, stroke: "rgb(153,164,176)", strokeWidth: 1.6 }), React.createElement("path", { d: "M10 6v4.2l2.6 1.6", stroke: "rgb(153,164,176)", strokeWidth: 1.6, strokeLinecap: "round", strokeLinejoin: "round" }));
+    const iconSpin = React.createElement("span", { style: { width: 18, height: 18, display: "inline-block", border: "2px solid rgba(23,131,255,.25)", borderTopColor: "#1783FF", borderRadius: "50%", animation: "plx-spin .7s linear infinite" } });
+
+    const importRows = sel.map((b, i) => {
+      const isLast = i === sel.length - 1;
+      const fill = Math.max(0, Math.min(1, (doneCards - offset) / b.cards));
+      offset += b.cards;
+      let statusIcon, statusLabel, statusSub = "", showRetry = false;
+      const failed = (isResult && rt === "partial" && isLast) || (isProgress && partialActive && isLast && st.prog >= 0.80);
+      if (failed) { statusIcon = iconFail; statusLabel = "Failed"; statusSub = "Network error"; showRetry = isResult; }
+      else if (isResult || fill >= 1) { statusIcon = iconCheck; statusLabel = "Done"; }
+      else if (fill > 0) { statusIcon = iconSpin; statusLabel = "Importing " + Math.round(fill * b.cards) + "/" + b.cards; }
+      else { statusIcon = iconClock; statusLabel = "Queued"; }
+      return { name: b.name, meta: b.lists + " lists · " + b.cards + " cards · " + b.updated,
+        rowStyle: { display: "flex", flexDirection: "row", alignItems: "center", minHeight: 64, borderBottom: isLast ? "none" : "1px solid rgb(239,240,242)", background: "#fff" },
+        statusIcon, statusLabel, statusSub, showRetry };
+    });
+
+    let bannerIcon, bannerText, bannerRetryAll = false, bannerStyle;
+    const bannerBase = { display: "flex", flexDirection: "row", gap: 12, alignItems: "center", padding: "12px 16px", borderRadius: 8, boxSizing: "border-box", alignSelf: "stretch", flexShrink: 0 };
+    if (isProgress) { bannerIcon = iconSpin; bannerText = "Your Trello boards are being imported. This may take a few moments…"; bannerStyle = Object.assign({}, bannerBase, { background: "rgb(251,251,252)", boxShadow: "inset 0 0 0 1px rgb(239,240,242)" }); }
+    else if (rt === "partial") { bannerIcon = svg(["M10 3l7.5 13.5h-15L10 3z", "M10 8.5v3.5M10 14v.2"], "#d48806", 1.6); bannerText = (sel.length - 1) + " of " + sel.length + " boards were imported successfully. You can retry the failed boards."; bannerRetryAll = true; bannerStyle = Object.assign({}, bannerBase, { background: "rgba(212,136,6,.10)", boxShadow: "inset 0 0 0 1px rgba(212,136,6,.30)" }); }
+    else if (rt === "single") { bannerIcon = iconCheck; bannerText = "\u201c" + (sel[0] ? sel[0].name : "Board") + "\u201d was successfully imported into Planix."; bannerStyle = Object.assign({}, bannerBase, { background: "rgba(56,158,13,.10)", boxShadow: "inset 0 0 0 1px rgba(56,158,13,.30)" }); }
+    else { bannerIcon = iconCheck; bannerText = "All " + sel.length + " boards were successfully imported."; bannerStyle = Object.assign({}, bannerBase, { background: "rgba(56,158,13,.10)", boxShadow: "inset 0 0 0 1px rgba(56,158,13,.30)" }); }
+
+    // ---- footer (primary + secondary only) ----
+    const btn = (label, kind, onClick, opts) => {
+      opts = opts || {};
+      const base = { display: "flex", alignItems: "center", justifyContent: "center", height: 34, padding: "0 16px", borderRadius: 8, fontSize: 13, fontWeight: 500, cursor: "pointer", whiteSpace: "nowrap", userSelect: "none" };
+      let style = kind === "primary"
+        ? Object.assign({}, base, { background: "rgb(2,3,3)", color: "#fff" })
+        : Object.assign({}, base, { background: "#fff", color: "rgb(2,3,3)", boxShadow: "inset 0 0 0 1px rgb(218,222,227)" });
+      if (opts.disabled) { style.opacity = .4; style.pointerEvents = "none"; }
+      return { label, style, onClick, loading: !!opts.loading };
+    };
+    const importLabel = "Import " + selCount + (selCount === 1 ? " board" : " boards");
+    const cancelLeft = { leftLabel: "Cancel", leftStyle: btn("", "secondary").style, onLeft: () => this.closeModal() };
+    let footer;
+    if (step === "connection") footer = Object.assign({}, cancelLeft, { rights: [ btn("Next", "primary", () => this.onConnNext(), { loading: st.connVerifying, disabled: st.connVerifying }) ] });
+    else if (step === "boards") footer = Object.assign({}, cancelLeft, { rights: [ btn("Back", "secondary", () => this.go("connection")), btn("Next", "primary", () => this.go("statuses"), { disabled: boardsEmpty || selCount === 0 }) ] });
+    else if (step === "statuses") footer = Object.assign({}, cancelLeft, { rights: [ btn("Back", "secondary", () => this.go("boards")), btn("Next", "primary", () => this.go("members")) ] });
+    else if (step === "members") footer = Object.assign({}, cancelLeft, { rights: [ btn("Back", "secondary", () => this.go("statuses")), btn(importLabel, "primary", () => this.startImport()) ] });
+    else if (step === "progress") footer = Object.assign({}, cancelLeft, { leftLabel: "Cancel import", rights: [] });
+    else footer = Object.assign({}, cancelLeft, { rights: [ btn("Import more", "secondary", () => this.restart()), btn("Done", "primary", () => this.closeModal()) ] });
+
+    return {
+      importMenuOpen: st.importMenuOpen, toggleImportMenu: () => this.toggleImportMenu(), closeImportMenu: () => this.closeImportMenu(), openTrello: () => this.openTrello(),
+      statusFilterOpen: st.statusFilterOpen, toggleStatusFilter: () => this.toggleStatusFilter(),
+      statusLabel: statusFilter === "active" ? "Active" : "Inactive",
+      statusOptions: [ { label: "Active", active: statusFilter === "active", onSelect: () => this.selectStatus("active") }, { label: "Inactive", active: statusFilter === "inactive", onSelect: () => this.selectStatus("inactive") } ],
+      totalCount: filtered.length, recordsLabel: "Total " + filtered.length + " records", projects,
+      pageButtons, prevPage: () => this.setPage(Math.max(1, page - 1)), nextPage: () => this.setPage(Math.min(pageCount, page + 1)),
+      prevStyle: arrowStyle(page === 1), nextStyle: arrowStyle(page === pageCount),
+
+      modalOpen: st.modalOpen, requestClose: () => this.requestClose(), backdropClick: () => this.backdropClick(), stop: (e) => this.stop(e),
+      headerSub, showStepper, steps, mainStyle,
+      isConnection: step === "connection", isBoards: step === "boards", isStatuses: step === "statuses", isMembers: step === "members", isImporting,
+      connError: st.connError, connVerifying: st.connVerifying, apiKey: st.apiKey, apiToken: st.apiToken, onKey: (e) => this.onKey(e), onToken: (e) => this.onToken(e),
+      keyFieldStyle: { display: "flex", alignItems: "center", height: 32, padding: "0 12px", borderRadius: 6, background: st.connVerifying ? "rgb(248,248,248)" : "#fff", boxShadow: st.connError ? "inset 0 0 0 1px #cf1322" : "inset 0 0 0 1px rgb(218,222,227)", opacity: st.connVerifying ? .6 : 1 },
+      tokenFieldStyle: { display: "flex", alignItems: "center", height: 32, padding: "0 12px", borderRadius: 6, background: st.connVerifying ? "rgb(248,248,248)" : "#fff", boxShadow: "inset 0 0 0 1px rgb(218,222,227)", opacity: st.connVerifying ? .6 : 1 },
+      boardsEmpty, boardsHave: !boardsEmpty, boardsDesc, boardRows, statusRows, memberRows,
+      selMenuOpen: !!os, selMenuWrapStyle, selMenuListStyle, selMenuItems, selNoResults, selSearch: st.selSearch, onSelSearch: (e) => this.onSelSearch(e), closeSelMenu: () => this.closeSelMenu(),
+      importRows, bannerIcon, bannerText, bannerRetryAll, bannerStyle, retryAll: () => this.retryAll(),
+      footer,
+    };
+  }
+}
+</script>
+</body>
+</html>

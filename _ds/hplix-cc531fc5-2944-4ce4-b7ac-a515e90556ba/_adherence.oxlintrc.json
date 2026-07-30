@@ -1,0 +1,537 @@
+{
+  "plugins": [
+    "react",
+    "import"
+  ],
+  "rules": {
+    "react/forbid-elements": [
+      "warn",
+      {
+        "forbid": [
+          {
+            "element": "button",
+            "message": "Use <Button> from the design system instead of <button>."
+          },
+          {
+            "element": "input",
+            "message": "Use <Checkbox> from the design system instead of <input>."
+          },
+          {
+            "element": "table",
+            "message": "Use <DataTable> from the design system instead of <table>."
+          },
+          {
+            "element": "input",
+            "message": "Use <Input> from the design system instead of <input>."
+          },
+          {
+            "element": "dialog",
+            "message": "Use <Modal> from the design system instead of <dialog>."
+          },
+          {
+            "element": "input",
+            "message": "Use <Radio> from the design system instead of <input>."
+          },
+          {
+            "element": "select",
+            "message": "Use <Select> from the design system instead of <select>."
+          },
+          {
+            "element": "textarea",
+            "message": "Use <TextArea> from the design system instead of <textarea>."
+          }
+        ]
+      }
+    ],
+    "no-restricted-imports": [
+      "warn",
+      {
+        "patterns": [
+          {
+            "group": [
+              "components/components/BoardHeader/**",
+              "components/components/Breadcrumb/**",
+              "components/components/Button/**",
+              "components/components/Checkbox/**",
+              "components/components/Collapse/**",
+              "components/components/CommentText/**",
+              "components/components/CommentThread/**",
+              "components/components/CopyText/**",
+              "components/components/DataTable/**",
+              "components/components/DatePicker/**",
+              "components/components/DraggableList/**",
+              "components/components/DropdownMenu/**",
+              "components/components/Editor/**",
+              "components/components/Emoji/**",
+              "components/components/EmptyData/**",
+              "components/components/FileUpload/**",
+              "components/components/FontIcon/**",
+              "components/components/Input/**",
+              "components/components/InputNumber/**",
+              "components/components/InputOTP/**",
+              "components/components/MessageError/**",
+              "components/components/Modal/**",
+              "components/components/PasscodeInputGroup/**",
+              "components/components/Popover/**",
+              "components/components/Radio/**",
+              "components/components/ReactionEmoji/**",
+              "components/components/ReactionEmojiPicker/**",
+              "components/components/Select/**",
+              "components/components/SpinLoading/**",
+              "components/components/StackedProgress/**",
+              "components/components/Switch/**",
+              "components/components/Tag/**",
+              "components/components/TextArea/**",
+              "components/components/TitleInfo/**",
+              "components/components/Tree/**",
+              "components/components/TreeSelect/**",
+              "components/components/Typography/**"
+            ],
+            "message": "Import design-system components from 'index.js', not component internals."
+          }
+        ]
+      }
+    ],
+    "no-restricted-syntax": [
+      "warn",
+      {
+        "selector": "Literal[value=/font-family\\s*:\\s*(?!['\\\"]?(?:Inter))/i]",
+        "message": "Font not provided by the design system. Available: Inter."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='BoardHeader'] > JSXAttribute > JSXIdentifier[name!=/^(?:title|description|children|className|key|ref|className|style|children)$/]",
+        "message": "<BoardHeader> doesn't accept that prop. Declared props: title, description, children, className."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Breadcrumb'] > JSXAttribute > JSXIdentifier[name!=/^(?:data|className|key|ref|className|style|children)$/]",
+        "message": "<Breadcrumb> doesn't accept that prop. Declared props: data, className."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Button'] > JSXAttribute > JSXIdentifier[name!=/^(?:ref|label|type|size|width|className|icon|iconColor|iconPosition|loading|disabled|danger|block|shape|htmlType|key|ref|className|style|children)$/]",
+        "message": "<Button> doesn't accept that prop. Declared props: ref, label, type, size, width, className, icon, iconColor, iconPosition, loading, disabled, danger, block, shape, htmlType."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Button'] > JSXAttribute[name.name='type'] > Literal[value!=/^(?:text|default|primary)$/]",
+        "message": "<Button> type must be one of 'text' | 'default' | 'primary'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Button'] > JSXAttribute[name.name='size'] > Literal[value!=/^(?:small|middle|large)$/]",
+        "message": "<Button> size must be one of 'small' | 'middle' | 'large'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Button'] > JSXAttribute[name.name='iconPosition'] > Literal[value!=/^(?:start|end)$/]",
+        "message": "<Button> iconPosition must be one of 'start' | 'end'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Button'] > JSXAttribute[name.name='shape'] > Literal[value!=/^(?:default|circle|round)$/]",
+        "message": "<Button> shape must be one of 'default' | 'circle' | 'round'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Button'] > JSXAttribute[name.name='htmlType'] > Literal[value!=/^(?:button|submit|reset)$/]",
+        "message": "<Button> htmlType must be one of 'button' | 'submit' | 'reset'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Checkbox'] > JSXAttribute > JSXIdentifier[name!=/^(?:name|control|value|rules|label|disabled|indeterminate|size|hideErrorMessage|className|key|ref|className|style|children)$/]",
+        "message": "<Checkbox> doesn't accept that prop. Declared props: name, control, value, rules, label, disabled, indeterminate, size, hideErrorMessage, className."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Checkbox'] > JSXAttribute[name.name='size'] > Literal[value!=/^(?:small|middle|large)$/]",
+        "message": "<Checkbox> size must be one of 'small' | 'middle' | 'large'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Collapse'] > JSXAttribute > JSXIdentifier[name!=/^(?:items|defaultActiveKey|activeKey|bordered|ghost|size|gap|expandIconPosition|className|expandIcon|key|ref|className|style|children)$/]",
+        "message": "<Collapse> doesn't accept that prop. Declared props: items, defaultActiveKey, activeKey, bordered, ghost, size, gap, expandIconPosition, className, expandIcon."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Collapse'] > JSXAttribute[name.name='size'] > Literal[value!=/^(?:small|middle|large)$/]",
+        "message": "<Collapse> size must be one of 'small' | 'middle' | 'large'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Collapse'] > JSXAttribute[name.name='expandIconPosition'] > Literal[value!=/^(?:start|end|left|right)$/]",
+        "message": "<Collapse> expandIconPosition must be one of 'start' | 'end' | 'left' | 'right'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='CommentText'] > JSXAttribute > JSXIdentifier[name!=/^(?:data|inline|className|emptyText|isShortNameMedia|splitMedia|mentionItems|hashtagItems|renderMention|renderLink|shouldRenderLink|renderMentionHTML|key|ref|className|style|children)$/]",
+        "message": "<CommentText> doesn't accept that prop. Declared props: data, inline, className, emptyText, isShortNameMedia, splitMedia, mentionItems, hashtagItems, renderMention, renderLink, shouldRenderLink, renderMentionHTML."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='CommentThread'] > JSXAttribute > JSXIdentifier[name!=/^(?:refId|refType|currentUser|comments|canManageOwnComment|canManageAnyComment|sortDirection|mentionItems|renderSuggestionItem|loadMoreAction|queryKey|mutations|buildCommentLink|commentId|renderToolbarExtra|renderEditorContent|key|ref|className|style|children)$/]",
+        "message": "<CommentThread> doesn't accept that prop. Declared props: refId, refType, currentUser, comments, canManageOwnComment, canManageAnyComment, sortDirection, mentionItems, renderSuggestionItem, loadMoreAction, queryKey, mutations, buildCommentLink, commentId, renderToolbarExtra, renderEditorContent."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='CopyText'] > JSXAttribute > JSXIdentifier[name!=/^(?:copiedTooltipTitle|content|className|buttonProps|key|ref|className|style|children)$/]",
+        "message": "<CopyText> doesn't accept that prop. Declared props: copiedTooltipTitle, content, className, buttonProps."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='DataTable'] > JSXAttribute > JSXIdentifier[name!=/^(?:data|rowKey|columns|loading|locale|className|virtual|showHeader|bordered|uppercaseHeader|tableRef|scroll|size|tableLayout|paginationConfig|expandable|components|rowClassName|rowSelection|key|ref|className|style|children)$/]",
+        "message": "<DataTable> doesn't accept that prop. Declared props: data, rowKey, columns, loading, locale, className, virtual, showHeader, bordered, uppercaseHeader, tableRef, scroll, size, tableLayout, paginationConfig, expandable, components, rowClassName, rowSelection."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='DataTable'] > JSXAttribute[name.name='size'] > Literal[value!=/^(?:small|middle|large)$/]",
+        "message": "<DataTable> size must be one of 'small' | 'middle' | 'large'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='DataTable'] > JSXAttribute[name.name='tableLayout'] > Literal[value!=/^(?:auto|fixed)$/]",
+        "message": "<DataTable> tableLayout must be one of 'auto' | 'fixed'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='DatePicker'] > JSXAttribute > JSXIdentifier[name!=/^(?:name|control|value|rules|label|placeholder|isRangePicker|status|size|width|pickerType|dateFormat|showTime|disabled|multiple|hideValue|allowClear|hideErrorMessage|suffixIcon|className|showAsterisk|open|disabledDate|cellRender|disabledTime|getPopupContainer|key|ref|className|style|children)$/]",
+        "message": "<DatePicker> doesn't accept that prop. Declared props: name, control, value, rules, label, placeholder, isRangePicker, status, size, width, pickerType, dateFormat, showTime, disabled, multiple, hideValue, allowClear, hideErrorMessage, suffixIcon, className, showAsterisk, open, disabledDate, cellRender, disabledTime, getPopupContainer."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='DatePicker'] > JSXAttribute[name.name='status'] > Literal[value!=/^(?:|warning|error)$/]",
+        "message": "<DatePicker> status must be one of '' | 'warning' | 'error'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='DatePicker'] > JSXAttribute[name.name='size'] > Literal[value!=/^(?:small|middle|large)$/]",
+        "message": "<DatePicker> size must be one of 'small' | 'middle' | 'large'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='DatePicker'] > JSXAttribute[name.name='pickerType'] > Literal[value!=/^(?:time|date|week|month|quarter|year)$/]",
+        "message": "<DatePicker> pickerType must be one of 'time' | 'date' | 'week' | 'month' | 'quarter' | 'year'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='DraggableList'] > JSXAttribute > JSXIdentifier[name!=/^(?:handleKey|itemHeight|gap|data|className|itemRender|key|ref|className|style|children)$/]",
+        "message": "<DraggableList> doesn't accept that prop. Declared props: handleKey, itemHeight, gap, data, className, itemRender."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='DropdownMenu'] > JSXAttribute > JSXIdentifier[name!=/^(?:className|children|trigger|items|placement|dropdownId|disabled|open|hasDefaultTrigger|position|triggerHeight|overlayClassName|destroyOnHidden|popupRender|triggerSubMenuAction|menuOpenKeys|key|ref|className|style|children)$/]",
+        "message": "<DropdownMenu> doesn't accept that prop. Declared props: className, children, trigger, items, placement, dropdownId, disabled, open, hasDefaultTrigger, position, triggerHeight, overlayClassName, destroyOnHidden, popupRender, triggerSubMenuAction, menuOpenKeys."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='DropdownMenu'] > JSXAttribute[name.name='placement'] > Literal[value!=/^(?:bottomLeft|bottomRight|topLeft|topRight|topCenter|bottomCenter|top|bottom)$/]",
+        "message": "<DropdownMenu> placement must be one of 'bottomLeft' | 'bottomRight' | 'topLeft' | 'topRight' | 'topCenter' | 'bottomCenter' | 'top' | 'bottom'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='DropdownMenu'] > JSXAttribute[name.name='triggerSubMenuAction'] > Literal[value!=/^(?:click|hover)$/]",
+        "message": "<DropdownMenu> triggerSubMenuAction must be one of 'click' | 'hover'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Editor'] > JSXAttribute > JSXIdentifier[name!=/^(?:editor|toolbarProps|scrollbarProps|className|isUploading|toggleUploading|key|ref|className|style|children)$/]",
+        "message": "<Editor> doesn't accept that prop. Declared props: editor, toolbarProps, scrollbarProps, className, isUploading, toggleUploading."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Emoji'] > JSXAttribute > JSXIdentifier[name!=/^(?:name|size|emoji|className|key|ref|className|style|children)$/]",
+        "message": "<Emoji> doesn't accept that prop. Declared props: name, size, emoji, className."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='EmptyData'] > JSXAttribute > JSXIdentifier[name!=/^(?:src|title|description|width|height|label|icon|className|gap|key|ref|className|style|children)$/]",
+        "message": "<EmptyData> doesn't accept that prop. Declared props: src, title, description, width, height, label, icon, className, gap."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='FileUpload'] > JSXAttribute > JSXIdentifier[name!=/^(?:name|control|uploadRef|fileList|rules|label|dragger|accept|maxSize|maxCount|width|dragTitle|dragTip|disabled|multiple|directory|showUploadList|openFileDialogOnClick|children|url|hideErrorMessage|className|pastable|showFileSize|fileMaxWidth|customRequest|key|ref|className|style|children)$/]",
+        "message": "<FileUpload> doesn't accept that prop. Declared props: name, control, uploadRef, fileList, rules, label, dragger, accept, maxSize, maxCount, width, dragTitle, dragTip, disabled, multiple, directory, showUploadList, openFileDialogOnClick, children, url, hideErrorMessage, className, pastable, showFileSize, fileMaxWidth, customRequest."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='FontIcon'] > JSXAttribute > JSXIdentifier[name!=/^(?:name|className|size|cursor|color|title|overlay|styles|classNames|style|rootClassName|placement|builtinPlacements|openClassName|arrowPointAtCenter|arrow|autoAdjustOverflow|getPopupContainer|children|destroyTooltipOnHide|destroyOnHidden|open|defaultOpen|afterOpenChange|visible|defaultVisible|afterVisibleChange|zIndex|id|prefixCls|transitionName|trigger|motion|overlayClassName|fresh|mouseLeaveDelay|mouseEnterDelay|forceRender|popupVisible|animation|overlayStyle|getTooltipContainer|align|showArrow|arrowContent|overlayInnerStyle|key|ref|className|style|children)$/]",
+        "message": "<FontIcon> doesn't accept that prop. Declared props: name, className, size, cursor, color, title, overlay, styles, classNames, style, rootClassName, placement, builtinPlacements, openClassName, arrowPointAtCenter, arrow, autoAdjustOverflow, getPopupContainer, children, destroyTooltipOnHide, destroyOnHidden, open, defaultOpen, afterOpenChange, visible, defaultVisible, afterVisibleChange, zIndex, id, prefixCls, transitionName, trigger, motion, overlayClassName, fresh, mouseLeaveDelay, mouseEnterDelay, forceRender, popupVisible, animation, overlayStyle, getTooltipContainer, align, showArrow, arrowContent, overlayInnerStyle."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='FontIcon'] > JSXAttribute[name.name='placement'] > Literal[value!=/^(?:left|right|bottomLeft|bottomRight|topLeft|topRight|top|bottom|leftTop|leftBottom|rightTop|rightBottom)$/]",
+        "message": "<FontIcon> placement must be one of 'left' | 'right' | 'bottomLeft' | 'bottomRight' | 'topLeft' | 'topRight' | 'top' | 'bottom' | 'leftTop' | 'leftBottom' | 'rightTop' | 'rightBottom'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Input'] > JSXAttribute > JSXIdentifier[name!=/^(?:inputRef|name|control|value|rules|label|type|status|placeholder|allowClear|suffixIcon|prefixIcon|disabled|showCount|width|hideValue|size|maxLength|isChangeType|autoUppercase|hideErrorMessage|autoFocus|variant|className|showAsterisk|readOnly|key|ref|className|style|children)$/]",
+        "message": "<Input> doesn't accept that prop. Declared props: inputRef, name, control, value, rules, label, type, status, placeholder, allowClear, suffixIcon, prefixIcon, disabled, showCount, width, hideValue, size, maxLength, isChangeType, autoUppercase, hideErrorMessage, autoFocus, variant, className, showAsterisk, readOnly."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Input'] > JSXAttribute[name.name='type'] > Literal[value!=/^(?:text|password)$/]",
+        "message": "<Input> type must be one of 'text' | 'password'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Input'] > JSXAttribute[name.name='status'] > Literal[value!=/^(?:|warning|error)$/]",
+        "message": "<Input> status must be one of '' | 'warning' | 'error'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Input'] > JSXAttribute[name.name='size'] > Literal[value!=/^(?:small|middle|large)$/]",
+        "message": "<Input> size must be one of 'small' | 'middle' | 'large'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Input'] > JSXAttribute[name.name='variant'] > Literal[value!=/^(?:outlined|borderless|filled|underlined)$/]",
+        "message": "<Input> variant must be one of 'outlined' | 'borderless' | 'filled' | 'underlined'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='InputNumber'] > JSXAttribute > JSXIdentifier[name!=/^(?:name|control|value|rules|label|labelIcon|addonBefore|addonAfter|status|placeholder|disabled|width|prefixIcon|stringMode|precision|size|decimalSeparator|hideErrorMessage|autoFocus|className|inputRef|formatter|parser|key|ref|className|style|children)$/]",
+        "message": "<InputNumber> doesn't accept that prop. Declared props: name, control, value, rules, label, labelIcon, addonBefore, addonAfter, status, placeholder, disabled, width, prefixIcon, stringMode, precision, size, decimalSeparator, hideErrorMessage, autoFocus, className, inputRef, formatter, parser."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='InputNumber'] > JSXAttribute[name.name='status'] > Literal[value!=/^(?:|warning|error)$/]",
+        "message": "<InputNumber> status must be one of '' | 'warning' | 'error'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='InputNumber'] > JSXAttribute[name.name='size'] > Literal[value!=/^(?:small|middle|large)$/]",
+        "message": "<InputNumber> size must be one of 'small' | 'middle' | 'large'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='InputOTP'] > JSXAttribute > JSXIdentifier[name!=/^(?:name|control|value|rules|ref|width|label|length|disabled|size|autoFocus|gap|mask|numericOnly|hideErrorMessage|showAsterisk|className|key|ref|className|style|children)$/]",
+        "message": "<InputOTP> doesn't accept that prop. Declared props: name, control, value, rules, ref, width, label, length, disabled, size, autoFocus, gap, mask, numericOnly, hideErrorMessage, showAsterisk, className."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='InputOTP'] > JSXAttribute[name.name='size'] > Literal[value!=/^(?:small|middle|large)$/]",
+        "message": "<InputOTP> size must be one of 'small' | 'middle' | 'large'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='MessageError'] > JSXAttribute > JSXIdentifier[name!=/^(?:errors|name|className|key|ref|className|style|children)$/]",
+        "message": "<MessageError> doesn't accept that prop. Declared props: errors, name, className."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Modal'] > JSXAttribute > JSXIdentifier[name!=/^(?:open|width|styles|footer|zIndex|closable|maskClosable|keyboard|centered|children|afterClose|wrapClassName|className|wrapProps|destroyOnHidden|hasDefaultBody|header|key|ref|className|style|children)$/]",
+        "message": "<Modal> doesn't accept that prop. Declared props: open, width, styles, footer, zIndex, closable, maskClosable, keyboard, centered, children, afterClose, wrapClassName, className, wrapProps, destroyOnHidden, hasDefaultBody, header."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='PasscodeInputGroup'] > JSXAttribute > JSXIdentifier[name!=/^(?:name|control|className|key|ref|className|style|children)$/]",
+        "message": "<PasscodeInputGroup> doesn't accept that prop. Declared props: name, control, className."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Popover'] > JSXAttribute > JSXIdentifier[name!=/^(?:zIndex|className|title|children|open|arrow|showArrow|hasChildDefault|autoAdjustOverflow|destroyOnHidden|content|trigger|placement|isTransparent|popoverClassname|getPopupContainer|key|ref|className|style|children)$/]",
+        "message": "<Popover> doesn't accept that prop. Declared props: zIndex, className, title, children, open, arrow, showArrow, hasChildDefault, autoAdjustOverflow, destroyOnHidden, content, trigger, placement, isTransparent, popoverClassname, getPopupContainer."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Popover'] > JSXAttribute[name.name='placement'] > Literal[value!=/^(?:left|right|bottomLeft|bottomRight|topLeft|topRight|top|bottom|leftTop|leftBottom|rightTop|rightBottom)$/]",
+        "message": "<Popover> placement must be one of 'left' | 'right' | 'bottomLeft' | 'bottomRight' | 'topLeft' | 'topRight' | 'top' | 'bottom' | 'leftTop' | 'leftBottom' | 'rightTop' | 'rightBottom'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Radio'] > JSXAttribute > JSXIdentifier[name!=/^(?:name|control|value|rules|options|label|size|disabled|vertical|optionType|buttonStyle|authHeightMax|showEmpty|hideErrorMessage|className|key|ref|className|style|children)$/]",
+        "message": "<Radio> doesn't accept that prop. Declared props: name, control, value, rules, options, label, size, disabled, vertical, optionType, buttonStyle, authHeightMax, showEmpty, hideErrorMessage, className."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Radio'] > JSXAttribute[name.name='size'] > Literal[value!=/^(?:middle|large)$/]",
+        "message": "<Radio> size must be one of 'middle' | 'large'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Radio'] > JSXAttribute[name.name='optionType'] > Literal[value!=/^(?:button|default)$/]",
+        "message": "<Radio> optionType must be one of 'button' | 'default'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Radio'] > JSXAttribute[name.name='buttonStyle'] > Literal[value!=/^(?:outline|solid)$/]",
+        "message": "<Radio> buttonStyle must be one of 'outline' | 'solid'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='ReactionEmoji'] > JSXAttribute > JSXIdentifier[name!=/^(?:name|skinTone|size|key|ref|className|style|children)$/]",
+        "message": "<ReactionEmoji> doesn't accept that prop. Declared props: name, skinTone, size."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='ReactionEmoji'] > JSXAttribute[name.name='skinTone'] > Literal[value!=/^(?:Default|Light|MediumLight|Medium|MediumDark|Dark)$/]",
+        "message": "<ReactionEmoji> skinTone must be one of 'Default' | 'Light' | 'MediumLight' | 'Medium' | 'MediumDark' | 'Dark'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='ReactionEmojiPicker'] > JSXAttribute > JSXIdentifier[name!=/^(?:showSkinTone|key|ref|className|style|children)$/]",
+        "message": "<ReactionEmojiPicker> doesn't accept that prop. Declared props: showSkinTone."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Select'] > JSXAttribute > JSXIdentifier[name!=/^(?:name|control|value|rules|icon|open|hideValue|hasCheckBox|mode|label|options|disabled|placeholder|labelIcon|width|searchValue|autoFocus|allowClear|showSelectAll|showSearch|uppercaseLabel|popupMatchSelectWidth|showNotFoundContent|notFoundContent|tokenSeparators|hideErrorMessage|showAsterisk|className|itemSize|itemBordered|suffixIcon|variant|selectSize|maxTagCount|virtual|filterOption|getPopupContainer|labelRender|optionRender|tagRender|customDropdownRender|key|ref|className|style|children)$/]",
+        "message": "<Select> doesn't accept that prop. Declared props: name, control, value, rules, icon, open, hideValue, hasCheckBox, mode, label, options, disabled, placeholder, labelIcon, width, searchValue, autoFocus, allowClear, showSelectAll, showSearch, uppercaseLabel, popupMatchSelectWidth, showNotFoundContent, notFoundContent, tokenSeparators, hideErrorMessage, showAsterisk, className, itemSize, itemBordered, suffixIcon, variant, selectSize, maxTagCount, virtual, filterOption, getPopupContainer, labelRender, optionRender, tagRender, customDropdownRender."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Select'] > JSXAttribute[name.name='mode'] > Literal[value!=/^(?:multiple|tags)$/]",
+        "message": "<Select> mode must be one of 'multiple' | 'tags'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Select'] > JSXAttribute[name.name='itemSize'] > Literal[value!=/^(?:small|middle|large)$/]",
+        "message": "<Select> itemSize must be one of 'small' | 'middle' | 'large'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Select'] > JSXAttribute[name.name='variant'] > Literal[value!=/^(?:outlined|borderless|filled|underlined)$/]",
+        "message": "<Select> variant must be one of 'outlined' | 'borderless' | 'filled' | 'underlined'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Select'] > JSXAttribute[name.name='selectSize'] > Literal[value!=/^(?:small|middle|large)$/]",
+        "message": "<Select> selectSize must be one of 'small' | 'middle' | 'large'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='SpinLoading'] > JSXAttribute > JSXIdentifier[name!=/^(?:size|tip|content|className|key|ref|className|style|children)$/]",
+        "message": "<SpinLoading> doesn't accept that prop. Declared props: size, tip, content, className."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='SpinLoading'] > JSXAttribute[name.name='size'] > Literal[value!=/^(?:default|small|large)$/]",
+        "message": "<SpinLoading> size must be one of 'default' | 'small' | 'large'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='StackedProgress'] > JSXAttribute > JSXIdentifier[name!=/^(?:segments|key|ref|className|style|children)$/]",
+        "message": "<StackedProgress> doesn't accept that prop. Declared props: segments."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Switch'] > JSXAttribute > JSXIdentifier[name!=/^(?:name|control|value|size|disabled|showLabel|checkedLabel|unCheckedLabel|className|key|ref|className|style|children)$/]",
+        "message": "<Switch> doesn't accept that prop. Declared props: name, control, value, size, disabled, showLabel, checkedLabel, unCheckedLabel, className."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Switch'] > JSXAttribute[name.name='size'] > Literal[value!=/^(?:small|middle|large)$/]",
+        "message": "<Switch> size must be one of 'small' | 'middle' | 'large'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Tag'] > JSXAttribute > JSXIdentifier[name!=/^(?:label|color|icon|iconColor|closable|bordered|disabled|size|className|key|ref|className|style|children)$/]",
+        "message": "<Tag> doesn't accept that prop. Declared props: label, color, icon, iconColor, closable, bordered, disabled, size, className."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Tag'] > JSXAttribute[name.name='size'] > Literal[value!=/^(?:small|middle)$/]",
+        "message": "<Tag> size must be one of 'small' | 'middle'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='TextArea'] > JSXAttribute > JSXIdentifier[name!=/^(?:name|control|value|rules|width|label|placeholder|rows|maxLength|type|disabled|readOnly|allowClear|autoSize|hideErrorMessage|className|key|ref|className|style|children)$/]",
+        "message": "<TextArea> doesn't accept that prop. Declared props: name, control, value, rules, width, label, placeholder, rows, maxLength, type, disabled, readOnly, allowClear, autoSize, hideErrorMessage, className."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='TextArea'] > JSXAttribute[name.name='type'] > Literal[value!=/^(?:text|password)$/]",
+        "message": "<TextArea> type must be one of 'text' | 'password'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='TitleInfo'] > JSXAttribute > JSXIdentifier[name!=/^(?:title|sub|gap|className|key|ref|className|style|children)$/]",
+        "message": "<TitleInfo> doesn't accept that prop. Declared props: title, sub, gap, className."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Tree'] > JSXAttribute > JSXIdentifier[name!=/^(?:name|control|value|rules|options|blockNode|disabled|checkable|selectable|height|hideErrorMessage|className|defaultExpandedKeys|fieldNames|titleRender|key|ref|className|style|children)$/]",
+        "message": "<Tree> doesn't accept that prop. Declared props: name, control, value, rules, options, blockNode, disabled, checkable, selectable, height, hideErrorMessage, className, defaultExpandedKeys, fieldNames, titleRender."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='TreeSelect'] > JSXAttribute > JSXIdentifier[name!=/^(?:name|control|value|rules|label|icon|treeData|disabled|treeCheckable|placeholder|labelIcon|width|searchValue|allowClear|showSearch|uppercaseLabel|showNotFoundContent|notFoundContent|maxTagCount|hideErrorMessage|className|tagRender|dropdownRender|key|ref|className|style|children)$/]",
+        "message": "<TreeSelect> doesn't accept that prop. Declared props: name, control, value, rules, label, icon, treeData, disabled, treeCheckable, placeholder, labelIcon, width, searchValue, allowClear, showSearch, uppercaseLabel, showNotFoundContent, notFoundContent, maxTagCount, hideErrorMessage, className, tagRender, dropdownRender."
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": [
+        "**/index.js"
+      ],
+      "rules": {
+        "no-restricted-imports": "off"
+      }
+    }
+  ],
+  "x-omelette": {
+    "components": {
+      "BoardHeader": {
+        "replaces": []
+      },
+      "Breadcrumb": {
+        "replaces": []
+      },
+      "Button": {
+        "replaces": [
+          "button"
+        ]
+      },
+      "Checkbox": {
+        "replaces": [
+          "input[type=checkbox]"
+        ]
+      },
+      "Collapse": {
+        "replaces": []
+      },
+      "CommentText": {
+        "replaces": []
+      },
+      "CommentThread": {
+        "replaces": []
+      },
+      "CopyText": {
+        "replaces": []
+      },
+      "DataTable": {
+        "replaces": [
+          "table"
+        ]
+      },
+      "DatePicker": {
+        "replaces": []
+      },
+      "DraggableList": {
+        "replaces": []
+      },
+      "DropdownMenu": {
+        "replaces": []
+      },
+      "Editor": {
+        "replaces": []
+      },
+      "Emoji": {
+        "replaces": []
+      },
+      "EmptyData": {
+        "replaces": []
+      },
+      "FileUpload": {
+        "replaces": []
+      },
+      "FontIcon": {
+        "replaces": []
+      },
+      "Input": {
+        "replaces": [
+          "input"
+        ]
+      },
+      "InputNumber": {
+        "replaces": []
+      },
+      "InputOTP": {
+        "replaces": []
+      },
+      "MessageError": {
+        "replaces": []
+      },
+      "Modal": {
+        "replaces": [
+          "dialog"
+        ]
+      },
+      "PasscodeInputGroup": {
+        "replaces": []
+      },
+      "Popover": {
+        "replaces": []
+      },
+      "Radio": {
+        "replaces": [
+          "input[type=radio]"
+        ]
+      },
+      "ReactionEmoji": {
+        "replaces": []
+      },
+      "ReactionEmojiPicker": {
+        "replaces": []
+      },
+      "Select": {
+        "replaces": [
+          "select"
+        ]
+      },
+      "SpinLoading": {
+        "replaces": []
+      },
+      "StackedProgress": {
+        "replaces": []
+      },
+      "Switch": {
+        "replaces": []
+      },
+      "Tag": {
+        "replaces": []
+      },
+      "TextArea": {
+        "replaces": [
+          "textarea"
+        ]
+      },
+      "TitleInfo": {
+        "replaces": []
+      },
+      "Tree": {
+        "replaces": []
+      },
+      "TreeSelect": {
+        "replaces": []
+      },
+      "Typography": {
+        "replaces": []
+      }
+    },
+    "tokens": [],
+    "tokenKinds": {},
+    "fontFamilies": [
+      "Inter"
+    ]
+  }
+}

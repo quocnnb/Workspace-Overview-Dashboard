@@ -1,0 +1,866 @@
+<title>Hplix — Import from Trello · Wireframe & Spec</title>
+<style>
+  :root {
+    --bg: #eef1f6; --surface: #ffffff; --surface-2: #f6f8fb; --ink: #1a1e27; --ink-2: #4a5163;
+    --ink-3: #7a828f; --line: #d9dee8; --line-2: #e7ebf2;
+    --accent: #4b53c9; --accent-soft: #ecedf9; --accent-ink: #3138a3;
+    --danger: #c0392b; --danger-soft: #fbe7e4;
+    --warn: #b26a00; --warn-soft: #f9edcf;
+    --good: #2f8f5b; --good-soft: #e3f3ea;
+    --info: #2f6fd0; --info-soft: #e6effb;
+    --mono: ui-monospace, "SF Mono", "Cascadia Code", "JetBrains Mono", Menlo, Consolas, monospace;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --radius: 10px;
+    --modal-w: 800px;
+    --backdrop: rgba(16,20,28,.55);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0d1017; --surface: #151a23; --surface-2: #1b2130; --ink: #e7ebf2; --ink-2: #a9b2c2;
+      --ink-3: #7a8291; --line: #262d3b; --line-2: #202634;
+      --accent: #8b91f0; --accent-soft: #1e2340; --accent-ink: #b4b8f7;
+      --danger: #e06a5c; --danger-soft: #331713;
+      --warn: #d99a3c; --warn-soft: #2e2410;
+      --good: #55b985; --good-soft: #14271d;
+      --info: #6ba6ec; --info-soft: #14243a;
+      --backdrop: rgba(0,0,0,.7);
+    }
+  }
+  :root[data-theme="light"] {
+    --bg:#eef1f6;--surface:#fff;--surface-2:#f6f8fb;--ink:#1a1e27;--ink-2:#4a5163;--ink-3:#7a828f;
+    --line:#d9dee8;--line-2:#e7ebf2;--accent:#4b53c9;--accent-soft:#ecedf9;--accent-ink:#3138a3;
+    --danger:#c0392b;--danger-soft:#fbe7e4;--warn:#b26a00;--warn-soft:#f9edcf;
+    --good:#2f8f5b;--good-soft:#e3f3ea;--info:#2f6fd0;--info-soft:#e6effb;
+    --backdrop: rgba(16,20,28,.55);
+  }
+  :root[data-theme="dark"] {
+    --bg:#0d1017;--surface:#151a23;--surface-2:#1b2130;--ink:#e7ebf2;--ink-2:#a9b2c2;--ink-3:#7a8291;
+    --line:#262d3b;--line-2:#202634;--accent:#8b91f0;--accent-soft:#1e2340;--accent-ink:#b4b8f7;
+    --danger:#e06a5c;--danger-soft:#331713;--warn:#d99a3c;--warn-soft:#2e2410;
+    --good:#55b985;--good-soft:#14271d;--info:#6ba6ec;--info-soft:#14243a;
+    --backdrop: rgba(0,0,0,.7);
+  }
+
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 15px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 40px 24px 80px; }
+
+  .eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-ink); font-weight: 600; }
+  h1 { font-size: clamp(26px,4.5vw,36px); line-height: 1.1; margin: 10px 0 12px; letter-spacing: -.02em; text-wrap: balance; }
+  .lede { font-size: 16px; color: var(--ink-2); max-width: 64ch; margin: 0; }
+
+  .meta { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; margin: 22px 0 0; padding: 16px 18px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+  .meta .m-k { font-family: var(--mono); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); font-weight: 600; }
+  .meta .m-v { font-size: 14px; margin-top: 2px; }
+
+  section { margin-top: 46px; }
+  .sec-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 6px; flex-wrap: wrap; }
+  .sec-num { font-family: var(--mono); font-size: 13px; color: var(--ink-3); font-weight: 600; }
+  h2 { font-size: 21px; margin: 0; letter-spacing: -.01em; }
+  h3.blk { font-size: 13px; font-family: var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--ink-3); margin: 22px 0 10px; font-weight: 600; }
+  .sec-sub { color: var(--ink-2); font-size: 14px; margin: 4px 0 16px; max-width: 72ch; }
+
+  /* === MODAL WIREFRAME === */
+  .backdrop { background: var(--backdrop); padding: 32px; border-radius: 14px; display: flex; justify-content: center; }
+  .modal {
+    width: 100%; max-width: var(--modal-w); background: var(--surface); border: 1px solid var(--line);
+    border-radius: 12px; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,.25);
+  }
+  .m-head { padding: 18px 20px 14px; border-bottom: 1px solid var(--line-2); display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+  .m-head .titles .t { font-weight: 700; font-size: 17px; color: var(--ink); line-height: 1.2; }
+  .m-head .titles .s { font-size: 12.5px; color: var(--ink-3); margin-top: 3px; }
+  .m-close { color: var(--ink-3); font-size: 18px; line-height: 1; padding: 4px; cursor: pointer; }
+
+  /* Stepper */
+  .stepper { display: flex; gap: 4px; padding: 14px 20px 6px; border-bottom: 1px solid var(--line-2); background: var(--surface-2); }
+  .step {
+    flex: 1; display: flex; align-items: center; gap: 8px; padding: 6px 10px; font-size: 12.5px; color: var(--ink-3);
+    border-radius: 6px; font-weight: 500;
+  }
+  .step .n {
+    width: 20px; height: 20px; border-radius: 50%; background: var(--line); color: var(--ink-2); font-size: 11px;
+    font-weight: 700; display: grid; place-items: center; flex: none; font-family: var(--mono);
+  }
+  .step.done .n { background: var(--good); color: #fff; }
+  .step.done .n::before { content: "✓"; }
+  .step.done .lbl { color: var(--ink-2); }
+  .step.done .n span { display: none; }
+  .step.current { background: var(--accent-soft); color: var(--accent-ink); font-weight: 600; }
+  .step.current .n { background: var(--accent); color: #fff; }
+  :root[data-theme="dark"] .step.current .n, :root[data-theme="dark"] .step.done .n { color: #0d1017; }
+
+  .m-body { padding: 20px; min-height: 340px; }
+  .m-body .intro { color: var(--ink-2); font-size: 13.5px; margin: 0 0 16px; }
+  .m-foot { padding: 14px 20px; border-top: 1px solid var(--line-2); display: flex; justify-content: space-between; align-items: center; gap: 12px; background: var(--surface-2); }
+
+  /* Buttons */
+  .btn { font-size: 13px; font-weight: 600; padding: 8px 16px; border-radius: 7px; border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); cursor: pointer; }
+  .btn.pri { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .btn.ghost { background: transparent; border-color: transparent; color: var(--ink-2); }
+  .btn.warn { background: var(--warn-soft); color: var(--warn); border-color: transparent; }
+  .btn.icon-l::before { content: "← "; font-family: var(--mono); }
+  :root[data-theme="dark"] .btn.pri { color: #0d1017; }
+  .btn.small { font-size: 12px; padding: 5px 10px; }
+
+  /* Form fields */
+  .field { margin-bottom: 14px; }
+  .field .lbl { font-size: 12px; font-weight: 600; color: var(--ink); margin-bottom: 5px; display: block; }
+  .field .lbl .req { color: var(--danger); }
+  .field .input {
+    width: 100%; height: 36px; padding: 0 12px; border: 1px solid var(--line); border-radius: 6px;
+    background: var(--surface); color: var(--ink); font-family: var(--mono); font-size: 13px;
+    display: flex; align-items: center;
+  }
+  .field .input.err { border-color: var(--danger); background: color-mix(in srgb, var(--danger-soft) 40%, var(--surface)); }
+  .field .input .ph { color: var(--ink-3); }
+  .field .help { font-size: 11.5px; color: var(--ink-3); margin-top: 4px; }
+  .field .help a { color: var(--accent-ink); text-decoration: underline; }
+  .field .err-msg { font-size: 11.5px; color: var(--danger); margin-top: 4px; }
+
+  /* Info banner */
+  .banner {
+    display: flex; gap: 10px; padding: 10px 14px; border-radius: 8px; font-size: 12.5px; margin-bottom: 14px;
+  }
+  .banner.info { background: var(--info-soft); color: var(--ink); border: 1px solid color-mix(in srgb, var(--info) 25%, transparent); }
+  .banner.warn { background: var(--warn-soft); color: var(--ink); border: 1px solid color-mix(in srgb, var(--warn) 30%, transparent); }
+  .banner.icon::before { content: "ⓘ"; color: var(--info); font-size: 14px; flex: none; }
+  .banner.warn.icon::before { content: "⚠"; color: var(--warn); }
+
+  /* Mapping table */
+  .map-tbl { border: 1px solid var(--line-2); border-radius: 8px; overflow: hidden; }
+  .map-row { display: grid; grid-template-columns: 1fr 32px 1fr; align-items: center; gap: 8px; padding: 10px 14px; border-bottom: 1px solid var(--line-2); font-size: 13px; }
+  .map-row:last-child { border-bottom: none; }
+  .map-row .arrow { text-align: center; color: var(--ink-3); font-family: var(--mono); }
+  .map-src { display: flex; align-items: center; gap: 8px; }
+  .map-src .b { font-weight: 600; color: var(--ink); }
+  .map-src .m { font-size: 11.5px; color: var(--ink-3); font-family: var(--mono); }
+  .dd {
+    display: flex; align-items: center; justify-content: space-between; height: 32px; padding: 0 10px;
+    border: 1px solid var(--line); border-radius: 6px; background: var(--surface); font-size: 12.5px; color: var(--ink);
+  }
+  .dd::after { content: "▾"; color: var(--ink-3); font-size: 10px; margin-left: 8px; }
+  .dd.auto {
+    background: var(--good-soft); border-color: color-mix(in srgb, var(--good) 30%, transparent);
+    color: var(--good);
+  }
+  .dd.skip {
+    background: var(--warn-soft); border-color: color-mix(in srgb, var(--warn) 30%, transparent);
+    color: var(--warn);
+  }
+  .dd.new { background: var(--accent-soft); color: var(--accent-ink); border-color: color-mix(in srgb, var(--accent) 30%, transparent); }
+
+  /* Board select rows */
+  .board-list { border: 1px solid var(--line-2); border-radius: 8px; overflow: hidden; }
+  .board-row {
+    display: grid; grid-template-columns: 24px 1fr auto; gap: 12px; align-items: center;
+    padding: 10px 14px; border-bottom: 1px solid var(--line-2); font-size: 13px;
+  }
+  .board-row:last-child { border-bottom: none; }
+  .board-row .cb { width: 16px; height: 16px; border: 1.5px solid var(--ink-3); border-radius: 3px; }
+  .board-row .cb.on { background: var(--accent); border-color: var(--accent); position: relative; }
+  .board-row .cb.on::after { content: "✓"; color: #fff; position: absolute; inset: 0; display: grid; place-items: center; font-size: 11px; font-weight: 700; }
+  :root[data-theme="dark"] .board-row .cb.on::after { color: #0d1017; }
+  .board-info .bn { font-weight: 600; color: var(--ink); }
+  .board-info .bm { font-size: 11.5px; color: var(--ink-3); margin-top: 1px; }
+  .board-info .bm .sep { margin: 0 6px; color: var(--line); }
+  .board-tools { display: flex; gap: 6px; align-items: center; }
+  .board-tools .dd { min-width: 180px; }
+
+  .toolbar { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; background: var(--surface-2); border-bottom: 1px solid var(--line-2); font-size: 12px; color: var(--ink-2); }
+  .toolbar .l { display: flex; gap: 12px; align-items: center; }
+  .toolbar .l .link { color: var(--accent-ink); font-weight: 600; cursor: pointer; }
+
+  /* Members: avatar + email */
+  .av { width: 28px; height: 28px; border-radius: 50%; flex: none; display: grid; place-items: center; font-size: 11px; font-weight: 700; color: #fff; }
+  .av.a{background:#5b8def}.av.b{background:#c14a7a}.av.c{background:#0f8f86}.av.d{background:#b8791b}.av.e{background:#8054c7}.av.f{background:#3f9142}.av.g{background:#c07020}
+  .av.gh { background: var(--line); color: var(--ink-3); }
+  .u { display: flex; align-items: center; gap: 8px; }
+  .u .un { font-weight: 600; }
+  .u .ue { font-size: 11.5px; color: var(--ink-3); font-family: var(--mono); }
+
+  /* Progress rows */
+  .prog { display: flex; flex-direction: column; gap: 8px; }
+  .prog-row {
+    display: grid; grid-template-columns: 1fr 6fr auto; gap: 12px; align-items: center;
+    padding: 10px 14px; border: 1px solid var(--line-2); border-radius: 8px; font-size: 13px;
+  }
+  .prog-bar { height: 6px; background: var(--line-2); border-radius: 3px; overflow: hidden; }
+  .prog-bar > i { display: block; height: 100%; background: var(--accent); }
+  .prog-status { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: .05em; font-weight: 600; padding: 2px 8px; border-radius: 5px; white-space: nowrap; }
+  .prog-status.wait { background: var(--surface-2); color: var(--ink-3); }
+  .prog-status.run { background: var(--info-soft); color: var(--info); }
+  .prog-status.done { background: var(--good-soft); color: var(--good); }
+  .prog-status.fail { background: var(--danger-soft); color: var(--danger); }
+  .prog-total { padding: 12px 14px; background: var(--surface-2); border: 1px solid var(--line-2); border-radius: 8px; margin-bottom: 14px; }
+  .prog-total .h { display: flex; justify-content: space-between; font-weight: 600; margin-bottom: 8px; font-size: 13px; }
+  .prog-total .h .n { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+
+  /* Empty state */
+  .empty { text-align: center; padding: 42px 20px; }
+  .empty .ill { width: 56px; height: 56px; border-radius: 50%; background: var(--surface-2); border: 1.5px dashed var(--line); margin: 0 auto 14px; display: grid; place-items: center; font-size: 20px; color: var(--ink-3); }
+  .empty .t { font-weight: 650; font-size: 14px; margin-bottom: 4px; }
+  .empty .s { font-size: 12.5px; color: var(--ink-3); max-width: 42ch; margin: 0 auto; }
+
+  /* Result state */
+  .result-h { text-align: center; padding: 24px 20px 14px; }
+  .result-h .badge { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; margin: 0 auto 12px; font-size: 22px; }
+  .result-h .badge.ok { background: var(--good-soft); color: var(--good); }
+  .result-h .badge.warn { background: var(--warn-soft); color: var(--warn); }
+  .result-h .t { font-weight: 700; font-size: 17px; }
+  .result-h .s { font-size: 13px; color: var(--ink-2); margin-top: 4px; }
+  .result-list { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+  .result-row { display: flex; justify-content: space-between; align-items: center; padding: 9px 14px; border: 1px solid var(--line-2); border-radius: 7px; font-size: 13px; }
+  .result-row .l { display: flex; gap: 10px; align-items: center; }
+  .result-row .r { display: flex; align-items: center; gap: 10px; }
+  .result-row .link { color: var(--accent-ink); font-size: 12px; font-weight: 600; }
+
+  /* Spec block */
+  .spec { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+  .spec-h { padding: 12px 16px; background: var(--surface-2); border-bottom: 1px solid var(--line-2); display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .spec-h .sname { font-weight: 650; font-size: 14px; }
+  .spec-h .stype { font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-3); background: var(--surface); border: 1px solid var(--line-2); border-radius: 5px; padding: 2px 7px; }
+  .spec-b { padding: 14px 16px; display: grid; grid-template-columns: 130px 1fr; gap: 8px 16px; align-items: baseline; }
+  .spec-b .rk { font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-3); padding-top: 2px; }
+  .spec-b .rv { font-size: 13.5px; color: var(--ink); }
+  .spec-b .rv ul { margin: 0; padding-left: 18px; }
+  .spec-b .rv ul li { margin: 2px 0; }
+  .spec-b .rv .mono { font-family: var(--mono); font-size: 12.5px; background: var(--surface-2); border: 1px solid var(--line-2); border-radius: 4px; padding: 1px 6px; }
+
+  .stack { display: flex; flex-direction: column; gap: 14px; }
+
+  /* Step section layout */
+  .step-block { margin-top: 30px; }
+  .step-block > h3.stitle {
+    font-size: 18px; margin: 0 0 6px; letter-spacing: -.005em; display: flex; align-items: center; gap: 10px;
+  }
+  .step-block > h3.stitle .num {
+    font-family: var(--mono); font-size: 12px; font-weight: 700; background: var(--accent); color: #fff;
+    padding: 3px 9px; border-radius: 5px;
+  }
+  :root[data-theme="dark"] .step-block > h3.stitle .num { color: #0d1017; }
+  .step-block .sdesc { color: var(--ink-2); font-size: 13.5px; margin: 0 0 16px; max-width: 72ch; }
+
+  /* tables */
+  .tbl-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); }
+  table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 13.5px; }
+  th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line-2); vertical-align: top; }
+  th { font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: .08em; color: var(--ink-3); font-weight: 600; background: var(--surface-2); }
+  tr:last-child td { border-bottom: none; }
+  td.mono-c { font-family: var(--mono); font-size: 12.5px; }
+  tbody tr:hover { background: var(--surface-2); }
+
+  .note { border-left: 3px solid var(--accent); background: var(--surface); padding: 12px 16px; border-radius: 0 var(--radius) var(--radius) 0; border-top: 1px solid var(--line); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); font-size: 13px; color: var(--ink-2); margin-top: 14px; }
+  .note b { color: var(--ink); }
+  footer { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--ink-3); font-family: var(--mono); }
+
+  /* Trello board colored strip */
+  .b-strip { width: 4px; height: 22px; border-radius: 2px; flex: none; }
+
+  /* status pill inside table cells */
+  .pill {
+    font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: .04em;
+    padding: 2px 7px; border-radius: 5px; font-weight: 600; white-space: nowrap;
+  }
+  .pill.good { background: var(--good-soft); color: var(--good); }
+  .pill.warn { background: var(--warn-soft); color: var(--warn); }
+  .pill.info { background: var(--info-soft); color: var(--info); }
+  .pill.mut { background: var(--surface-2); color: var(--ink-3); }
+</style>
+
+<div class="wrap">
+  <div class="eyebrow">Design spec · Import flow · Planix v2</div>
+  <h1>Import from Trello — Wireframe &amp; Spec</h1>
+  <p class="lede">Standalone spec for the Trello import modal. Reuses the existing 4-step pattern from the Jira import flow already shipped in Planix. Feed this to Claude Design to generate the UI.</p>
+
+  <div class="meta">
+    <div><div class="m-k">Ticket</div><div class="m-v">EM-1967 · Wave 1</div></div>
+    <div><div class="m-k">Pattern source</div><div class="m-v">Reuses Planix Jira import pattern.</div></div>
+    <div><div class="m-k">Container</div><div class="m-v">Modal · 800 px wide · flexible height.</div></div>
+    <div><div class="m-k">Steps</div><div class="m-v">4 sequential: Connection → Boards → Statuses → Members.</div></div>
+    <div><div class="m-k">Post-import</div><div class="m-v">Progress + Result rendered <b>inside the same modal</b> (not a new step).</div></div>
+    <div><div class="m-k">Entry point</div><div class="m-v"><span class="mono" style="font-family:var(--mono);font-size:12.5px;background:var(--surface-2);padding:1px 6px;border-radius:4px;border:1px solid var(--line-2)">/planix</span> → existing <b>Import</b> button → dropdown gets a new <b>Trello</b> item next to the existing <b>Jira</b>.</div></div>
+  </div>
+
+  <!-- 1. ANATOMY -->
+  <section id="anatomy">
+    <div class="sec-head"><span class="sec-num">01</span><h2>Modal anatomy (chrome that persists across every step)</h2></div>
+    <p class="sec-sub">Header, stepper, and footer stay in place. Only the body changes per step. During Progress and Result states, stepper collapses and footer buttons swap.</p>
+
+    <div class="backdrop">
+      <div class="modal">
+        <div class="m-head">
+          <div class="titles">
+            <div class="t">Import from Trello</div>
+            <div class="s">Import boards, lists, members and cards into Planix projects.</div>
+          </div>
+          <div class="m-close">✕</div>
+        </div>
+        <div class="stepper">
+          <div class="step current"><span class="n"><span>1</span></span><span class="lbl">Connection</span></div>
+          <div class="step"><span class="n"><span>2</span></span><span class="lbl">Boards</span></div>
+          <div class="step"><span class="n"><span>3</span></span><span class="lbl">Statuses</span></div>
+          <div class="step"><span class="n"><span>4</span></span><span class="lbl">Members</span></div>
+        </div>
+        <div class="m-body" style="display:grid;place-items:center;color:var(--ink-3);min-height:200px">
+          <span style="font-family:var(--mono);font-size:12px">[ body — variable per step, see below ]</span>
+        </div>
+        <div class="m-foot">
+          <button class="btn ghost">Cancel</button>
+          <div style="display:flex;gap:8px">
+            <button class="btn">Back</button>
+            <button class="btn pri">Next</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stack" style="margin-top:14px">
+      <div class="spec">
+        <div class="spec-h"><span class="sname">Header</span><span class="stype">persistent</span></div>
+        <div class="spec-b">
+          <div class="rk">Title</div><div class="rv"><b>Import from Trello</b> · doesn't change per step.</div>
+          <div class="rk">Subtitle</div><div class="rv">Static: "Import boards, lists, members and cards into Planix projects."</div>
+          <div class="rk">Close (×)</div><div class="rv">Top-right. Triggers "Discard progress?" confirmation from Step 2 onward, or during Progress if not yet backgrounded.</div>
+        </div>
+      </div>
+      <div class="spec">
+        <div class="spec-h"><span class="sname">Stepper</span><span class="stype">persistent · steps 1–4 only</span></div>
+        <div class="spec-b">
+          <div class="rk">States</div><div class="rv"><ul><li><b>Upcoming</b> — grey number pill, muted label.</li><li><b>Current</b> — accent-tinted pill background, accent number, semibold label.</li><li><b>Done</b> — green pill with checkmark, muted label. Not clickable (linear only — see interactions).</li></ul></div>
+          <div class="rk">Hidden when</div><div class="rv">Progress and Result states — replaced by a single centered status line.</div>
+        </div>
+      </div>
+      <div class="spec">
+        <div class="spec-h"><span class="sname">Footer</span><span class="stype">persistent · buttons swap per state</span></div>
+        <div class="spec-b">
+          <div class="rk">Step 1</div><div class="rv">Cancel (ghost, left) · Next (primary, right). No Back.</div>
+          <div class="rk">Steps 2–3</div><div class="rv">Cancel (ghost, left) · Back + Next (right).</div>
+          <div class="rk">Step 4</div><div class="rv">Cancel (ghost, left) · Back + <b>Import</b> (primary, right).</div>
+          <div class="rk">Progress</div><div class="rv"><b>Run in background</b> (ghost) · Cancel import (danger-ghost). No Next/Back.</div>
+          <div class="rk">Result</div><div class="rv">Import more (ghost) · <b>Open project</b> (primary — single board only) or <b>Go to projects</b> (primary — multi-board).</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 1 -->
+  <section class="step-block" id="s1">
+    <h3 class="stitle"><span class="num">1</span> Connection</h3>
+    <p class="sdesc">Authenticate against Trello. Consistent with the Jira precedent: personal API credentials, not OAuth. On Next, credentials are validated against Trello; failure shows inline error and blocks progress.</p>
+
+    <div class="backdrop">
+      <div class="modal">
+        <div class="m-head"><div class="titles"><div class="t">Import from Trello</div><div class="s">Import boards, lists, members and cards into Planix projects.</div></div><div class="m-close">✕</div></div>
+        <div class="stepper">
+          <div class="step current"><span class="n"><span>1</span></span><span class="lbl">Connection</span></div>
+          <div class="step"><span class="n"><span>2</span></span><span class="lbl">Boards</span></div>
+          <div class="step"><span class="n"><span>3</span></span><span class="lbl">Statuses</span></div>
+          <div class="step"><span class="n"><span>4</span></span><span class="lbl">Members</span></div>
+        </div>
+        <div class="m-body">
+          <div class="banner info icon">You'll need a Trello API key and a token. <a href="#" style="color:var(--accent-ink);font-weight:600;text-decoration:underline">How to generate them →</a></div>
+          <div class="field">
+            <label class="lbl">API Key <span class="req">*</span></label>
+            <div class="input"><span class="ph">Paste your Trello API key</span></div>
+            <div class="help">Get it from <a href="#">trello.com/app-key</a>.</div>
+          </div>
+          <div class="field">
+            <label class="lbl">API Token <span class="req">*</span></label>
+            <div class="input"><span class="ph">Paste your Trello token</span></div>
+            <div class="help">Click "Generate a token" on the same page.</div>
+          </div>
+        </div>
+        <div class="m-foot"><button class="btn ghost">Cancel</button><button class="btn pri">Next</button></div>
+      </div>
+    </div>
+
+    <h3 class="blk">Loading state — validating on Next</h3>
+    <div class="backdrop">
+      <div class="modal">
+        <div class="m-head"><div class="titles"><div class="t">Import from Trello</div><div class="s">Import boards, lists, members and cards into Planix projects.</div></div><div class="m-close" style="color:var(--line)">✕</div></div>
+        <div class="stepper">
+          <div class="step current"><span class="n"><span>1</span></span><span class="lbl">Connection</span></div>
+          <div class="step"><span class="n"><span>2</span></span><span class="lbl">Boards</span></div>
+          <div class="step"><span class="n"><span>3</span></span><span class="lbl">Statuses</span></div>
+          <div class="step"><span class="n"><span>4</span></span><span class="lbl">Members</span></div>
+        </div>
+        <div class="m-body">
+          <div class="banner info icon">You'll need a Trello API key and a token.</div>
+          <div class="field"><label class="lbl">API Key <span class="req">*</span></label><div class="input" style="opacity:.6"><span style="font-family:var(--mono);font-size:12.5px">••••••••••••••••••••3d7f</span></div></div>
+          <div class="field"><label class="lbl">API Token <span class="req">*</span></label><div class="input" style="opacity:.6"><span style="font-family:var(--mono);font-size:12.5px">••••••••••••••••••••••••42a1</span></div></div>
+        </div>
+        <div class="m-foot"><button class="btn ghost" style="opacity:.5">Cancel</button><button class="btn pri" style="opacity:.7">⟳ Verifying…</button></div>
+      </div>
+    </div>
+
+    <h3 class="blk">Error state — invalid credentials</h3>
+    <div class="backdrop">
+      <div class="modal">
+        <div class="m-head"><div class="titles"><div class="t">Import from Trello</div><div class="s">Import boards, lists, members and cards into Planix projects.</div></div><div class="m-close">✕</div></div>
+        <div class="stepper">
+          <div class="step current"><span class="n"><span>1</span></span><span class="lbl">Connection</span></div>
+          <div class="step"><span class="n"><span>2</span></span><span class="lbl">Boards</span></div>
+          <div class="step"><span class="n"><span>3</span></span><span class="lbl">Statuses</span></div>
+          <div class="step"><span class="n"><span>4</span></span><span class="lbl">Members</span></div>
+        </div>
+        <div class="m-body">
+          <div class="banner warn icon">Trello didn't accept these credentials. Double-check both values and try again.</div>
+          <div class="field"><label class="lbl">API Key <span class="req">*</span></label><div class="input err"><span style="font-family:var(--mono);font-size:12.5px">7b2a4c3d9f1e8b6a5c4d3e2f1a9b8c7d</span></div><div class="err-msg">Invalid key format.</div></div>
+          <div class="field"><label class="lbl">API Token <span class="req">*</span></label><div class="input"><span style="font-family:var(--mono);font-size:12.5px">ATTA-9f1e2b7c8d3a4e5f6b1c9d0e2a3b4c5d…</span></div></div>
+        </div>
+        <div class="m-foot"><button class="btn ghost">Cancel</button><button class="btn pri">Retry</button></div>
+      </div>
+    </div>
+
+    <div class="spec" style="margin-top:16px">
+      <div class="spec-h"><span class="sname">Step 1 spec</span><span class="stype">form + validation</span></div>
+      <div class="spec-b">
+        <div class="rk">Fields</div><div class="rv">API Key (required) · API Token (required). Both plain text, masked while unfocused via the browser default? — actually kept plain text for pasting; user can clear.</div>
+        <div class="rk">Help banner</div><div class="rv">One info banner above fields with a link to Trello's key/token page. Open in new tab.</div>
+        <div class="rk">Validation</div><div class="rv">Client: not empty + basic format (32-char hex for key, ATTA-… pattern for token). Server: Next triggers a Trello API test call. Fail → show inline error and warning banner; Next re-labels to "Retry".</div>
+        <div class="rk">Loading</div><div class="rv">Next button shows spinner + "Verifying…"; both inputs go to read-only opacity 0.6; Cancel + × dimmed and disabled.</div>
+        <div class="rk">Advance</div><div class="rv">On successful verification, auto-advance to Step 2. Values stored in memory only (cleared on cancel/close).</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="step-block" id="s2">
+    <h3 class="stitle"><span class="num">2</span> Boards</h3>
+    <p class="sdesc">Pick which boards to import. Multi-select. Each selected board gets a destination: create a new Planix project (default) or merge into an existing one. The board title carries over as the Planix project name; user can rename before Next.</p>
+
+    <div class="backdrop">
+      <div class="modal">
+        <div class="m-head"><div class="titles"><div class="t">Import from Trello</div><div class="s">Import boards, lists, members and cards into Planix projects.</div></div><div class="m-close">✕</div></div>
+        <div class="stepper">
+          <div class="step done"><span class="n"><span>1</span></span><span class="lbl">Connection</span></div>
+          <div class="step current"><span class="n"><span>2</span></span><span class="lbl">Boards</span></div>
+          <div class="step"><span class="n"><span>3</span></span><span class="lbl">Statuses</span></div>
+          <div class="step"><span class="n"><span>4</span></span><span class="lbl">Members</span></div>
+        </div>
+        <div class="m-body" style="padding:0">
+          <div style="padding:16px 20px 6px"><div style="font-size:13.5px;color:var(--ink-2)">Select up to 20 boards to import. 5 boards found in your Trello account.</div></div>
+          <div style="padding:0 20px">
+            <div class="board-list">
+              <div class="toolbar">
+                <div class="l"><span class="link">Select all</span><span>·</span><span class="link">None</span></div>
+                <div><span class="mono" style="font-family:var(--mono);font-size:11px;color:var(--ink-3)">3 of 5 selected</span></div>
+              </div>
+
+              <div class="board-row">
+                <div class="cb on"></div>
+                <div style="display:flex;align-items:center;gap:10px">
+                  <div class="b-strip" style="background:#0f8f86"></div>
+                  <div class="board-info"><div class="bn">Marketing Q3 2026</div><div class="bm">4 lists<span class="sep">·</span>128 cards<span class="sep">·</span>updated 2 days ago</div></div>
+                </div>
+                <div class="board-tools"><div class="dd new">Create new project</div></div>
+              </div>
+
+              <div class="board-row">
+                <div class="cb on"></div>
+                <div style="display:flex;align-items:center;gap:10px">
+                  <div class="b-strip" style="background:#5b8def"></div>
+                  <div class="board-info"><div class="bn">Product Roadmap</div><div class="bm">6 lists<span class="sep">·</span>84 cards<span class="sep">·</span>updated yesterday</div></div>
+                </div>
+                <div class="board-tools"><div class="dd">Merge into: Roadmap 2026</div></div>
+              </div>
+
+              <div class="board-row">
+                <div class="cb on"></div>
+                <div style="display:flex;align-items:center;gap:10px">
+                  <div class="b-strip" style="background:#c14a7a"></div>
+                  <div class="board-info"><div class="bn">Design tasks</div><div class="bm">3 lists<span class="sep">·</span>42 cards<span class="sep">·</span>updated 4 hours ago</div></div>
+                </div>
+                <div class="board-tools"><div class="dd new">Create new project</div></div>
+              </div>
+
+              <div class="board-row">
+                <div class="cb"></div>
+                <div style="display:flex;align-items:center;gap:10px">
+                  <div class="b-strip" style="background:#b8791b"></div>
+                  <div class="board-info"><div class="bn">Personal — errands</div><div class="bm">2 lists<span class="sep">·</span>7 cards<span class="sep">·</span>updated 3 weeks ago</div></div>
+                </div>
+                <div class="board-tools"><div class="dd" style="opacity:.4">—</div></div>
+              </div>
+
+              <div class="board-row">
+                <div class="cb"></div>
+                <div style="display:flex;align-items:center;gap:10px">
+                  <div class="b-strip" style="background:#8054c7"></div>
+                  <div class="board-info"><div class="bn">2025 archive</div><div class="bm">8 lists<span class="sep">·</span>312 cards<span class="sep">·</span>updated 4 months ago</div></div>
+                </div>
+                <div class="board-tools"><div class="dd" style="opacity:.4">—</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="m-foot"><button class="btn ghost">Cancel</button><div style="display:flex;gap:8px"><button class="btn">Back</button><button class="btn pri">Next</button></div></div>
+      </div>
+    </div>
+
+    <h3 class="blk">Empty state — Trello account has no boards</h3>
+    <div class="backdrop">
+      <div class="modal">
+        <div class="m-head"><div class="titles"><div class="t">Import from Trello</div><div class="s">Import boards, lists, members and cards into Planix projects.</div></div><div class="m-close">✕</div></div>
+        <div class="stepper">
+          <div class="step done"><span class="n"><span>1</span></span><span class="lbl">Connection</span></div>
+          <div class="step current"><span class="n"><span>2</span></span><span class="lbl">Boards</span></div>
+          <div class="step"><span class="n"><span>3</span></span><span class="lbl">Statuses</span></div>
+          <div class="step"><span class="n"><span>4</span></span><span class="lbl">Members</span></div>
+        </div>
+        <div class="m-body">
+          <div class="empty">
+            <div class="ill">▢</div>
+            <div class="t">No boards found</div>
+            <div class="s">This Trello account doesn't have any boards you can import, or the token doesn't have board-read scope. Check on trello.com and try again.</div>
+          </div>
+        </div>
+        <div class="m-foot"><button class="btn ghost">Cancel</button><div style="display:flex;gap:8px"><button class="btn">Back</button><button class="btn pri" style="opacity:.5">Next</button></div></div>
+      </div>
+    </div>
+
+    <div class="spec" style="margin-top:16px">
+      <div class="spec-h"><span class="sname">Step 2 spec</span><span class="stype">multi-select + destination mapping</span></div>
+      <div class="spec-b">
+        <div class="rk">Board row</div><div class="rv">Left → right: checkbox · colored strip (Trello board bg color) · board name (semibold) + meta (list count · card count · last updated relative) · destination dropdown.</div>
+        <div class="rk">Destination</div><div class="rv">Default <b>Create new project</b> (uses board name). Alternative: <b>Merge into</b> an existing Planix project (searchable dropdown, only user's writable projects). Dropdown disabled until row is checked.</div>
+        <div class="rk">Toolbar</div><div class="rv">Select all / None on left. Selection count on right (e.g. "3 of 5 selected").</div>
+        <div class="rk">Loading</div><div class="rv">While fetching boards from Trello (on entering step): body shows a 3-row skeleton list with pulsing shimmer.</div>
+        <div class="rk">Limits</div><div class="rv">Show a soft cap in the intro line ("Select up to 20"). Selecting the 21st shows a toast: "You can import up to 20 boards at once."</div>
+        <div class="rk">Empty state</div><div class="rv">See above — Next disabled, only Cancel and Back active.</div>
+        <div class="rk">Advance</div><div class="rv">Next disabled until ≥1 board selected. On Next, fetch aggregated list names + members for Step 3 &amp; 4.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step-block" id="s3">
+    <h3 class="stitle"><span class="num">3</span> Statuses</h3>
+    <p class="sdesc">Map every unique Trello list name (across all selected boards) to a Planix status. Auto-suggested by name where possible — user can override or create new statuses. Mapping is global, not per-board, to keep the surface small.</p>
+
+    <div class="backdrop">
+      <div class="modal">
+        <div class="m-head"><div class="titles"><div class="t">Import from Trello</div><div class="s">Import boards, lists, members and cards into Planix projects.</div></div><div class="m-close">✕</div></div>
+        <div class="stepper">
+          <div class="step done"><span class="n"><span>1</span></span><span class="lbl">Connection</span></div>
+          <div class="step done"><span class="n"><span>2</span></span><span class="lbl">Boards</span></div>
+          <div class="step current"><span class="n"><span>3</span></span><span class="lbl">Statuses</span></div>
+          <div class="step"><span class="n"><span>4</span></span><span class="lbl">Members</span></div>
+        </div>
+        <div class="m-body">
+          <div class="banner info icon">We matched 5 of 7 list names automatically. Confirm or change the mapping below.</div>
+          <div class="map-tbl">
+            <div style="display:grid;grid-template-columns:1fr 32px 1fr;padding:8px 14px;background:var(--surface-2);border-bottom:1px solid var(--line-2);font-family:var(--mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3);font-weight:600">
+              <div>Trello list</div><div></div><div>Planix status</div>
+            </div>
+            <div class="map-row"><div class="map-src"><div class="b">Backlog</div><span class="pill mut">in 2 boards</span></div><div class="arrow">→</div><div class="dd auto">✓ Backlog</div></div>
+            <div class="map-row"><div class="map-src"><div class="b">To Do</div><span class="pill mut">in 3 boards</span></div><div class="arrow">→</div><div class="dd auto">✓ To do</div></div>
+            <div class="map-row"><div class="map-src"><div class="b">Doing</div><span class="pill mut">in 3 boards</span></div><div class="arrow">→</div><div class="dd auto">✓ In progress</div></div>
+            <div class="map-row"><div class="map-src"><div class="b">In Review</div><span class="pill mut">in 2 boards</span></div><div class="arrow">→</div><div class="dd auto">✓ In review</div></div>
+            <div class="map-row"><div class="map-src"><div class="b">Done</div><span class="pill mut">in 3 boards</span></div><div class="arrow">→</div><div class="dd auto">✓ Done</div></div>
+            <div class="map-row"><div class="map-src"><div class="b">Blocked</div><span class="pill mut">in 1 board</span></div><div class="arrow">→</div><div class="dd">Pick a status…</div></div>
+            <div class="map-row"><div class="map-src"><div class="b">Q3 Ideas</div><span class="pill mut">in 1 board</span></div><div class="arrow">→</div><div class="dd new">+ Create "Q3 Ideas"</div></div>
+          </div>
+        </div>
+        <div class="m-foot"><button class="btn ghost">Cancel</button><div style="display:flex;gap:8px"><button class="btn">Back</button><button class="btn pri">Next</button></div></div>
+      </div>
+    </div>
+
+    <div class="spec" style="margin-top:16px">
+      <div class="spec-h"><span class="sname">Step 3 spec</span><span class="stype">status mapping</span></div>
+      <div class="spec-b">
+        <div class="rk">Row</div><div class="rv">Trello list name (semibold) + small meta chip "in N boards" · arrow · Planix status dropdown.</div>
+        <div class="rk">Auto-suggest</div><div class="rv">Fuzzy match on lowercase, strip punctuation. Exact match preferred over partial. Match confidence ≥ 80% → green auto-match style with ✓ prefix. Otherwise blank dropdown ("Pick a status…").</div>
+        <div class="rk">Dropdown options</div><div class="rv">All existing Planix statuses (workspace or target project's scheme, per merge choice) · divider · <b>+ Create "<i>list name</i>"</b> new status (accent-tinted style).</div>
+        <div class="rk">Info banner</div><div class="rv">Counts: "matched N of M automatically". Green banner if all matched; blue if some manual.</div>
+        <div class="rk">Empty state</div><div class="rv">Not applicable — selected boards always have lists.</div>
+        <div class="rk">Advance</div><div class="rv">Next disabled until every row has a target (either a picked status or a "Create new" action).</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step-block" id="s4">
+    <h3 class="stitle"><span class="num">4</span> Members</h3>
+    <p class="sdesc">Match Trello members to Hplix members. Auto-matched by email. Unmatched members are <b>skipped</b> — their assignments and comments carry the original Trello name as a plain string, no user link. A count summary makes the skipped total obvious before Import.</p>
+
+    <div class="backdrop">
+      <div class="modal">
+        <div class="m-head"><div class="titles"><div class="t">Import from Trello</div><div class="s">Import boards, lists, members and cards into Planix projects.</div></div><div class="m-close">✕</div></div>
+        <div class="stepper">
+          <div class="step done"><span class="n"><span>1</span></span><span class="lbl">Connection</span></div>
+          <div class="step done"><span class="n"><span>2</span></span><span class="lbl">Boards</span></div>
+          <div class="step done"><span class="n"><span>3</span></span><span class="lbl">Statuses</span></div>
+          <div class="step current"><span class="n"><span>4</span></span><span class="lbl">Members</span></div>
+        </div>
+        <div class="m-body">
+          <div class="banner warn icon"><b>3 of 8 members will be skipped</b> — they aren't in this Hplix workspace. Their names will still appear on imported cards but won't link to a user.</div>
+          <div class="map-tbl">
+            <div style="display:grid;grid-template-columns:1fr 32px 1fr;padding:8px 14px;background:var(--surface-2);border-bottom:1px solid var(--line-2);font-family:var(--mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3);font-weight:600">
+              <div>Trello member</div><div></div><div>Hplix member</div>
+            </div>
+            <div class="map-row"><div class="map-src"><div class="u"><div class="av a">AC</div><div><div class="un">Alice Chen</div><div class="ue">alice@acme.co</div></div></div></div><div class="arrow">→</div><div class="dd auto">✓ Alice Chen</div></div>
+            <div class="map-row"><div class="map-src"><div class="u"><div class="av b">BN</div><div><div class="un">Bob Nguyen</div><div class="ue">bob.n@acme.co</div></div></div></div><div class="arrow">→</div><div class="dd auto">✓ Bob Nguyen</div></div>
+            <div class="map-row"><div class="map-src"><div class="u"><div class="av c">DP</div><div><div class="un">Duc Pham</div><div class="ue">duc.p@acme.co</div></div></div></div><div class="arrow">→</div><div class="dd auto">✓ Duc Pham</div></div>
+            <div class="map-row"><div class="map-src"><div class="u"><div class="av d">LT</div><div><div class="un">Lan Trần</div><div class="ue">lan.tran@acme.co</div></div></div></div><div class="arrow">→</div><div class="dd auto">✓ Lan Trần</div></div>
+            <div class="map-row"><div class="map-src"><div class="u"><div class="av e">MJ</div><div><div class="un">Minh Ji</div><div class="ue">minh.ji@acme.co</div></div></div></div><div class="arrow">→</div><div class="dd auto">✓ Minh Ji</div></div>
+            <div class="map-row"><div class="map-src"><div class="u"><div class="av gh">?</div><div><div class="un">external@vendor.io</div><div class="ue">no match found</div></div></div></div><div class="arrow">→</div><div class="dd skip">⚠ Skip — not in workspace</div></div>
+            <div class="map-row"><div class="map-src"><div class="u"><div class="av gh">?</div><div><div class="un">Kim Do (freelance)</div><div class="ue">kim.freelance@gmail.com</div></div></div></div><div class="arrow">→</div><div class="dd skip">⚠ Skip — not in workspace</div></div>
+            <div class="map-row"><div class="map-src"><div class="u"><div class="av gh">?</div><div><div class="un">design.temp</div><div class="ue">no email</div></div></div></div><div class="arrow">→</div><div class="dd skip">⚠ Skip — not in workspace</div></div>
+          </div>
+        </div>
+        <div class="m-foot"><button class="btn ghost">Cancel</button><div style="display:flex;gap:8px"><button class="btn">Back</button><button class="btn pri">Import 3 boards</button></div></div>
+      </div>
+    </div>
+
+    <h3 class="blk">Empty state — no Trello members in the selected boards</h3>
+    <div class="backdrop">
+      <div class="modal">
+        <div class="m-head"><div class="titles"><div class="t">Import from Trello</div><div class="s">Import boards, lists, members and cards into Planix projects.</div></div><div class="m-close">✕</div></div>
+        <div class="stepper">
+          <div class="step done"><span class="n"><span>1</span></span><span class="lbl">Connection</span></div>
+          <div class="step done"><span class="n"><span>2</span></span><span class="lbl">Boards</span></div>
+          <div class="step done"><span class="n"><span>3</span></span><span class="lbl">Statuses</span></div>
+          <div class="step current"><span class="n"><span>4</span></span><span class="lbl">Members</span></div>
+        </div>
+        <div class="m-body">
+          <div class="empty">
+            <div class="ill">👤</div>
+            <div class="t">No members to map</div>
+            <div class="s">The selected boards have no Trello members other than you. You can go ahead and import — all cards will be assigned to you.</div>
+          </div>
+        </div>
+        <div class="m-foot"><button class="btn ghost">Cancel</button><div style="display:flex;gap:8px"><button class="btn">Back</button><button class="btn pri">Import 3 boards</button></div></div>
+      </div>
+    </div>
+
+    <div class="spec" style="margin-top:16px">
+      <div class="spec-h"><span class="sname">Step 4 spec</span><span class="stype">member mapping</span></div>
+      <div class="spec-b">
+        <div class="rk">Row</div><div class="rv">Trello member: avatar (or ? placeholder) · name + email · arrow · Hplix member dropdown.</div>
+        <div class="rk">Auto-match</div><div class="rv">By exact email. Match → green ✓ auto-match style. Unmatched → warning-tinted "Skip — not in workspace" default. User can override by picking a Hplix user manually.</div>
+        <div class="rk">Warning banner</div><div class="rv">"N of M members will be skipped — their names will still appear on imported cards but won't link to a user." Only when ≥1 skipped.</div>
+        <div class="rk">Import button label</div><div class="rv">"Import N boards" (N = count from Step 2). Concrete count reinforces scope one last time.</div>
+        <div class="rk">Empty state</div><div class="rv">Boards have no members other than the connector → Import is still enabled, all cards go to the current user.</div>
+        <div class="rk">Advance</div><div class="rv">Import button always enabled once Step 4 is reached — every row has a resolved target (skip is a valid target).</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROGRESS -->
+  <section class="step-block" id="progress">
+    <h3 class="stitle"><span class="num">→</span> Progress state (after Import is clicked)</h3>
+    <p class="sdesc">Stepper collapses to a single line. Per-board progress rows show live status (Queued · Importing · Done · Failed) with a small progress bar. The whole import runs async on the server — user can safely close the modal ("Run in background") and get a notification when done.</p>
+
+    <div class="backdrop">
+      <div class="modal">
+        <div class="m-head"><div class="titles"><div class="t">Import from Trello</div><div class="s">Importing 3 boards — you can close this window and we'll notify you when it's done.</div></div><div class="m-close">✕</div></div>
+        <div class="m-body">
+          <div class="prog-total">
+            <div class="h"><span>Overall progress</span><span class="n">2 of 3 boards · 42%</span></div>
+            <div class="prog-bar"><i style="width:42%"></i></div>
+          </div>
+          <div class="prog">
+            <div class="prog-row"><div class="map-src"><div class="b">Marketing Q3 2026</div></div><div class="prog-bar"><i style="width:100%;background:var(--good)"></i></div><span class="prog-status done">Done</span></div>
+            <div class="prog-row"><div class="map-src"><div class="b">Product Roadmap</div></div><div class="prog-bar"><i style="width:65%"></i></div><span class="prog-status run">Importing 55/84</span></div>
+            <div class="prog-row"><div class="map-src"><div class="b">Design tasks</div></div><div class="prog-bar"><i style="width:0"></i></div><span class="prog-status wait">Queued</span></div>
+          </div>
+        </div>
+        <div class="m-foot"><button class="btn" style="color:var(--danger);border-color:transparent">Cancel import</button><button class="btn">Run in background</button></div>
+      </div>
+    </div>
+
+    <div class="spec" style="margin-top:16px">
+      <div class="spec-h"><span class="sname">Progress state spec</span><span class="stype">async · pollable</span></div>
+      <div class="spec-b">
+        <div class="rk">Trigger</div><div class="rv">Import button on Step 4 → server enqueues one job per board; UI polls every 2s (or subscribes to WS if available).</div>
+        <div class="rk">Header sub</div><div class="rv">"Importing N boards — you can close this window and we'll notify you when it's done."</div>
+        <div class="rk">Overall bar</div><div class="rv">Aggregate: (imported cards + failed cards) / total cards. Also shows board completion count (e.g. "2 of 3 boards").</div>
+        <div class="rk">Row status</div><div class="rv"><b>Queued</b> (muted) · <b>Importing X/N</b> (info blue, X = cards done) · <b>Done</b> (green) · <b>Failed</b> (red, see result state).</div>
+        <div class="rk">Close (×)</div><div class="rv">Triggers "Import is running. Close and get a notification when done?" confirmation. Equivalent to "Run in background".</div>
+        <div class="rk">Cancel import</div><div class="rv">Stops all remaining Queued boards, keeps whatever finished. Confirmation: "Stop import? Already-imported boards will be kept."</div>
+        <div class="rk">Notification</div><div class="rv">On completion (from any background job): in-app toast + notification-center entry. Deep-link to Result state.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULT -->
+  <section class="step-block" id="result">
+    <h3 class="stitle"><span class="num">✓</span> Result state</h3>
+    <p class="sdesc">Two variants: all-success and partial-failure. Success shows a summary with a primary action; partial shows per-board outcome with a Retry link on each failure.</p>
+
+    <h3 class="blk">All success · single board imported</h3>
+    <div class="backdrop">
+      <div class="modal">
+        <div class="m-head"><div class="titles"><div class="t">Import from Trello</div><div class="s">Import boards, lists, members and cards into Planix projects.</div></div><div class="m-close">✕</div></div>
+        <div class="m-body">
+          <div class="result-h">
+            <div class="badge ok">✓</div>
+            <div class="t">Imported</div>
+            <div class="s">"Marketing Q3 2026" is ready in Planix — 128 cards, 4 lists.</div>
+          </div>
+        </div>
+        <div class="m-foot"><button class="btn ghost">Import more</button><button class="btn pri">Open project →</button></div>
+      </div>
+    </div>
+
+    <h3 class="blk">All success · multi-board imported</h3>
+    <div class="backdrop">
+      <div class="modal">
+        <div class="m-head"><div class="titles"><div class="t">Import from Trello</div><div class="s">Import boards, lists, members and cards into Planix projects.</div></div><div class="m-close">✕</div></div>
+        <div class="m-body">
+          <div class="result-h">
+            <div class="badge ok">✓</div>
+            <div class="t">3 boards imported</div>
+            <div class="s">254 cards across Marketing Q3, Product Roadmap and Design tasks.</div>
+          </div>
+          <div class="result-list">
+            <div class="result-row"><div class="l"><div class="b-strip" style="background:#0f8f86"></div><div class="b" style="font-weight:600">Marketing Q3 2026</div><span class="pill good">128 cards</span></div><div class="r"><span class="link">Open →</span></div></div>
+            <div class="result-row"><div class="l"><div class="b-strip" style="background:#5b8def"></div><div class="b" style="font-weight:600">Product Roadmap</div><span class="pill good">84 cards</span></div><div class="r"><span class="link">Open →</span></div></div>
+            <div class="result-row"><div class="l"><div class="b-strip" style="background:#c14a7a"></div><div class="b" style="font-weight:600">Design tasks</div><span class="pill good">42 cards</span></div><div class="r"><span class="link">Open →</span></div></div>
+          </div>
+        </div>
+        <div class="m-foot"><button class="btn ghost">Import more</button><button class="btn pri">Go to projects</button></div>
+      </div>
+    </div>
+
+    <h3 class="blk">Partial failure · 2 done, 1 failed</h3>
+    <div class="backdrop">
+      <div class="modal">
+        <div class="m-head"><div class="titles"><div class="t">Import from Trello</div><div class="s">Import boards, lists, members and cards into Planix projects.</div></div><div class="m-close">✕</div></div>
+        <div class="m-body">
+          <div class="result-h">
+            <div class="badge warn">!</div>
+            <div class="t">2 of 3 imported</div>
+            <div class="s">1 board failed — you can retry just the failed one.</div>
+          </div>
+          <div class="result-list">
+            <div class="result-row"><div class="l"><div class="b-strip" style="background:#0f8f86"></div><div class="b" style="font-weight:600">Marketing Q3 2026</div><span class="pill good">128 cards</span></div><div class="r"><span class="link">Open →</span></div></div>
+            <div class="result-row"><div class="l"><div class="b-strip" style="background:#5b8def"></div><div class="b" style="font-weight:600">Product Roadmap</div><span class="pill good">84 cards</span></div><div class="r"><span class="link">Open →</span></div></div>
+            <div class="result-row" style="background:var(--danger-soft);border-color:color-mix(in srgb,var(--danger) 25%,transparent)"><div class="l"><div class="b-strip" style="background:#c14a7a"></div><div class="b" style="font-weight:600">Design tasks</div><span class="pill" style="background:var(--danger-soft);color:var(--danger)">Failed — network error</span></div><div class="r"><span class="link">Retry</span></div></div>
+          </div>
+        </div>
+        <div class="m-foot"><button class="btn ghost">Import more</button><button class="btn pri">Go to projects</button></div>
+      </div>
+    </div>
+
+    <div class="spec" style="margin-top:16px">
+      <div class="spec-h"><span class="sname">Result state spec</span><span class="stype">success · partial</span></div>
+      <div class="spec-b">
+        <div class="rk">Header badge</div><div class="rv">Green check (all success) · warning ! (partial). Never a plain "error" for the whole modal since import is continue-on-error.</div>
+        <div class="rk">Summary line</div><div class="rv">Single-board success: "\"Board name\" is ready in Planix — N cards, M lists." · Multi success: "N boards imported. X cards across A, B and C." · Partial: "N of M imported. K board(s) failed — you can retry just the failed ones."</div>
+        <div class="rk">Result rows</div><div class="rv">Shown only when multi-board or partial. Success row: colored strip + name + card count pill + Open link. Failure row: danger-tinted background + failure reason pill + Retry link.</div>
+        <div class="rk">Retry</div><div class="rv">Per-row action, retries only that board (reuses original mapping). Puts that row back into Progress state; other rows stay done.</div>
+        <div class="rk">Primary action</div><div class="rv">Single board: <b>Open project</b> (deep link). Multi: <b>Go to projects</b> (Planix list, filtered to just-imported).</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIONS -->
+  <section id="interactions">
+    <div class="sec-head"><span class="sec-num">02</span><h2>Interaction rules</h2></div>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>Element</th><th>Behavior</th></tr></thead>
+      <tbody>
+        <tr><td>Stepper</td><td>Read-only visual. User advances only via Next/Back. Cannot jump to a step by clicking its pill — enforces linear flow.</td></tr>
+        <tr><td>Back button</td><td>Preserves values entered on the current step (dropdowns keep state); does NOT re-fetch source data.</td></tr>
+        <tr><td>Next / Import</td><td>Disabled until step's validation passes. Loading spinner replaces label during server calls (Step 1 validate, Step 2 fetch, final Import trigger).</td></tr>
+        <tr><td>Cancel</td><td>Step 1: closes immediately. Step 2+: "Discard progress?" confirmation. Progress state: same as Cancel import.</td></tr>
+        <tr><td>× close</td><td>Same as Cancel from Step 1. Same as "Run in background" from Progress state. Never data-loss without a confirmation dialog.</td></tr>
+        <tr><td>Backdrop click</td><td>Same as ×: confirm or background depending on state.</td></tr>
+        <tr><td>Keyboard</td><td>Esc mirrors ×. Enter submits current step (Next / Import). Tab order: header → form/rows → footer.</td></tr>
+        <tr><td>Dropdown search</td><td>Every mapping dropdown supports typeahead search when list &gt; 10 items. "+ Create new" option always last, separated by divider.</td></tr>
+        <tr><td>Session persistence</td><td>Import job runs server-side and survives closing the modal, refresh, or logging out. User can reopen via notification link.</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <!-- COPY -->
+  <section id="copy">
+    <div class="sec-head"><span class="sec-num">03</span><h2>Copy — exact strings</h2></div>
+    <p class="sec-sub">Use verbatim. All behind i18n keys.</p>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>Location</th><th>String</th></tr></thead>
+      <tbody>
+        <tr><td>Modal title</td><td>Import from Trello</td></tr>
+        <tr><td>Modal subtitle</td><td>Import boards, lists, members and cards into Planix projects.</td></tr>
+        <tr><td>Entry menu item</td><td>Import from Trello</td></tr>
+        <tr><td>Step labels</td><td>Connection · Boards · Statuses · Members</td></tr>
+        <tr><td>Step 1 info banner</td><td>You'll need a Trello API key and a token. How to generate them →</td></tr>
+        <tr><td>Step 1 error banner</td><td>Trello didn't accept these credentials. Double-check both values and try again.</td></tr>
+        <tr><td>Step 2 intro</td><td>Select up to 20 boards to import. {N} boards found in your Trello account.</td></tr>
+        <tr><td>Step 2 empty</td><td>No boards found. This Trello account doesn't have any boards you can import, or the token doesn't have board-read scope.</td></tr>
+        <tr><td>Step 3 auto-match banner</td><td>We matched {N} of {M} list names automatically. Confirm or change the mapping below.</td></tr>
+        <tr><td>Step 4 skip banner</td><td>{N} of {M} members will be skipped — they aren't in this Hplix workspace. Their names will still appear on imported cards but won't link to a user.</td></tr>
+        <tr><td>Step 4 empty</td><td>No members to map. The selected boards have no Trello members other than you. All cards will be assigned to you.</td></tr>
+        <tr><td>Import button</td><td>Import {N} boards / Import 1 board</td></tr>
+        <tr><td>Progress subtitle</td><td>Importing {N} boards — you can close this window and we'll notify you when it's done.</td></tr>
+        <tr><td>Progress cancel confirm</td><td>Stop import? Boards already imported will be kept.</td></tr>
+        <tr><td>Success summary (single)</td><td>"{Board name}" is ready in Planix — {N} cards, {M} lists.</td></tr>
+        <tr><td>Success summary (multi)</td><td>{N} boards imported. {X} cards across {A}, {B} and {C}.</td></tr>
+        <tr><td>Partial summary</td><td>{N} of {M} imported. {K} board(s) failed — you can retry just the failed ones.</td></tr>
+        <tr><td>Failure reason (network)</td><td>Failed — network error</td></tr>
+        <tr><td>Failure reason (Trello 4xx)</td><td>Failed — Trello rejected the request</td></tr>
+        <tr><td>Notification (done)</td><td>Your Trello import is done. Open →</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <!-- SCOPE -->
+  <section id="scope">
+    <div class="sec-head"><span class="sec-num">04</span><h2>Import content scope</h2></div>
+    <p class="sec-sub">What actually gets imported from each Trello card. Phase 1 keeps the surface small; phase 2 items are flagged in the spec but not shown in this design.</p>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>Trello concept</th><th>Phase</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td>Card title</td><td>v1</td><td>→ Planix task title.</td></tr>
+        <tr><td>Card description</td><td>v1</td><td>→ Planix task description (Markdown preserved best-effort).</td></tr>
+        <tr><td>Labels</td><td>v1</td><td>→ Planix labels (color mapped by nearest hue).</td></tr>
+        <tr><td>Due date</td><td>v1</td><td>→ Planix due date.</td></tr>
+        <tr><td>Assignees (members)</td><td>v1</td><td>Via Step 4 mapping. Skipped members keep name as plain text mention.</td></tr>
+        <tr><td>List (column)</td><td>v1</td><td>→ Planix status via Step 3 mapping.</td></tr>
+        <tr><td>Checklists</td><td>v2 (flagged)</td><td>Confirm scope with BE — not exposed in this design.</td></tr>
+        <tr><td>Attachments</td><td>v2 (flagged)</td><td>Confirm with BE. Likely needs file-copy to Hplix Storage.</td></tr>
+        <tr><td>Comments</td><td>v2 (flagged)</td><td>Confirm with BE. Author lookup depends on member mapping.</td></tr>
+        <tr><td>Custom fields</td><td>Out of scope</td><td>Not supported in v1 or v2.</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <!-- DECISIONS -->
+  <section id="decisions">
+    <div class="sec-head"><span class="sec-num">05</span><h2>Locked decisions (reference)</h2></div>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>Decision</th><th>Choice</th></tr></thead>
+      <tbody>
+        <tr><td>Step count</td><td>4 (Connection · Boards · Statuses · Members). Progress + Result rendered in-modal.</td></tr>
+        <tr><td>Trello connect method</td><td>API Key + Token (consistent with Jira precedent — no OAuth).</td></tr>
+        <tr><td>Multi vs single board per import</td><td>Multi-board, up to 20.</td></tr>
+        <tr><td>List → Status mapping</td><td>Auto-suggest by fuzzy name match; user can override or create new status.</td></tr>
+        <tr><td>Unmatched Trello member</td><td>Skip + banner count. Name kept as plain text on cards. No auto-invite in v1.</td></tr>
+        <tr><td>Content scope v1</td><td>Title · description · labels · due date · assignees · list-as-status. Checklists / attachments / comments = v2.</td></tr>
+        <tr><td>Post-Done navigation</td><td>Single board → primary "Open project". Multi → primary "Go to projects", per-row "Open".</td></tr>
+        <tr><td>Job execution</td><td>Async on server, per-board jobs, continue-on-error. UI polls every 2s (or WS). Notification when done. Modal safely closeable.</td></tr>
+        <tr><td>Failure handling</td><td>Per-board pass/fail; retry per row from Result state.</td></tr>
+        <tr><td>Mapping payload</td><td>FE sends full mapping (boards + status map + member map) with the Import call. BE doesn't infer.</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <!-- BE CONFIRM -->
+  <section id="be-flags">
+    <div class="sec-head"><span class="sec-num">06</span><h2>Flag to BE (Sơn) — needs confirmation, doesn't block design</h2></div>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>Question</th><th>Why it matters</th></tr></thead>
+      <tbody>
+        <tr><td>Is <span class="mono" style="font-family:var(--mono);font-size:12.5px;background:var(--surface-2);padding:1px 6px;border-radius:4px;border:1px solid var(--line-2)">importTrello</span> sync or async? Does it expose progress polling?</td><td>Design assumes async + polling. If sync only, replace live per-board progress with a single indeterminate spinner.</td></tr>
+        <tr><td>Does BE currently accept a mapping payload (status map + member map)?</td><td>Design assumes yes. If not, Steps 3–4 are non-functional in v1.</td></tr>
+        <tr><td>What is v1's actual content scope — does it include checklists / attachments / comments?</td><td>If BE already imports these, the "v2 flagged" note above is wrong and we should surface them (Trello card checklists especially — they're standard).</td></tr>
+        <tr><td>Are Trello board colors returned by <span class="mono" style="font-family:var(--mono);font-size:12.5px;background:var(--surface-2);padding:1px 6px;border-radius:4px;border:1px solid var(--line-2)">getBoards</span>?</td><td>Design uses them for the colored strip on rows. If not, fall back to a neutral divider.</td></tr>
+        <tr><td>What error signals come back per board on failure?</td><td>Copy for failure reason pill depends on this ("network error" · "Trello rejected the request" · etc.).</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <footer>Design spec · Import from Trello · Wave 1 (EM-1967) · pattern reused from Planix Jira import · standalone deliverable, feed to Claude Design</footer>
+</div>

@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="_ds/hplix-cc531fc5-2944-4ce4-b7ac-a515e90556ba/_ds_bundle.css">
+  <link rel="stylesheet" href="_ds/hplix-cc531fc5-2944-4ce4-b7ac-a515e90556ba/styles.css">
+  <link rel="stylesheet" href="_ds/ant-charts-2-0-13d92557-ced7-45eb-8777-96f92b0299cc/tokens/colors.css">
+  <link rel="stylesheet" href="_ds/ant-charts-2-0-13d92557-ced7-45eb-8777-96f92b0299cc/tokens/typography.css">
+  <link rel="stylesheet" href="_ds/ant-charts-2-0-13d92557-ced7-45eb-8777-96f92b0299cc/components/fig-tokens.css">
+  <link rel="stylesheet" href="_ds/ant-charts-2-0-13d92557-ced7-45eb-8777-96f92b0299cc/styles.css">
+  <script src="_ds/ant-charts-2-0-13d92557-ced7-45eb-8777-96f92b0299cc/_ds_bundle.js"></script>
+  <style>
+    :root { --ink:rgb(2,3,3); --ink-2:rgb(67,77,87); --mut:rgb(107,114,128); --mut-2:rgb(153,164,176);
+      --line:rgb(239,240,242); --line-2:rgb(218,222,227); --panel:rgb(251,251,252);
+      --danger:#cf1322; --warn:#d48806; --good:#389e0d; }
+    @keyframes ovpulse { 0%,100%{opacity:.55} 50%{opacity:.25} }
+  </style>
+</helmet>
+<dc-import name="AppShell" page-title="Overview" active-nav="Overview" workspace-name="{{ workspaceName }}" hint-size="100%,100%">
+  <div style="padding:16px 24px 28px;display:flex;flex-direction:column;gap:16px;background:#fff;min-height:100%;box-sizing:border-box;color:var(--ink);font-size:14px">
+
+    <!-- header card -->
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 22px">
+      <div style="display:flex;flex-direction:column;gap:2px;min-width:0">
+        <span style="font-weight:600;font-size:20px;color:var(--ink)">Workspace overview</span>
+        <span style="font-size:14px;color:var(--mut)">{{ workspaceName }} · workspace health at a glance</span>
+      </div>
+      <div style="position:relative;flex-shrink:0">
+        <div role="button" onClick="{{ togglePeriod }}" style="display:flex;align-items:center;gap:8px;height:40px;padding:0 14px;border-radius:8px;box-shadow:inset 0 0 0 1px var(--line-2);background:#fff;cursor:pointer;font-size:14px;color:var(--ink)" style-hover="box-shadow:inset 0 0 0 1px var(--ink)">
+          <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="rgb(107,114,128)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3" width="11" height="10.5" rx="1.5"></rect><path d="M2.5 6h11M5.5 2v2.5M10.5 2v2.5"></path></svg>
+          <span style="font-weight:500">{{ period }}</span>
+          <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="rgb(107,114,128)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"></path></svg>
+        </div>
+        <sc-if value="{{ periodOpen }}" hint-placeholder-val="{{ false }}">
+          <div style="position:absolute;right:0;top:46px;z-index:20;min-width:180px;background:#fff;border:1px solid var(--line-2);border-radius:8px;box-shadow:0 8px 24px rgba(2,3,3,.12);padding:4px;display:flex;flex-direction:column;gap:2px">
+            <sc-for list="{{ periods }}" as="opt" hint-placeholder-count="5">
+              <div role="button" onClick="{{ opt.onSelect }}" style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:6px;font-size:14px;color:var(--ink);cursor:pointer" style-hover="background:var(--line)">
+                <span>{{ opt.label }}</span>
+                <sc-if value="{{ opt.active }}" hint-placeholder-val="{{ false }}">
+                  <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="rgb(2,3,3)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-6.5"></path></svg>
+                </sc-if>
+              </div>
+            </sc-for>
+          </div>
+        </sc-if>
+      </div>
+    </div>
+
+    <!-- ===== SKELETON ===== -->
+    <sc-if value="{{ loading }}" hint-placeholder-val="{{ true }}">
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <sc-for list="{{ skels5 }}" as="s" hint-placeholder-count="5">
+            <div style="flex:1;min-width:120px;height:66px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 14px;display:flex;flex-direction:column;gap:8px">
+              <div style="width:40%;height:9px;border-radius:4px;background:var(--line);animation:ovpulse 1.2s infinite"></div>
+              <div style="width:60%;height:16px;border-radius:4px;background:var(--line);animation:ovpulse 1.2s infinite"></div>
+            </div>
+          </sc-for>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px">
+          <sc-for list="{{ skels6 }}" as="s" hint-placeholder-count="6">
+            <div style="min-height:184px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:14px">
+              <div style="display:flex;align-items:center;gap:10px"><div style="width:30px;height:30px;border-radius:8px;background:var(--line);animation:ovpulse 1.2s infinite"></div><div style="width:45%;height:12px;border-radius:4px;background:var(--line);animation:ovpulse 1.2s infinite"></div></div>
+              <div style="width:70%;height:44px;border-radius:8px;background:var(--line);animation:ovpulse 1.2s infinite"></div>
+              <div style="width:90%;height:10px;border-radius:4px;background:var(--line);animation:ovpulse 1.2s infinite"></div>
+              <div style="width:80%;height:10px;border-radius:4px;background:var(--line);animation:ovpulse 1.2s infinite"></div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- ===== LOADED ===== -->
+    <sc-if value="{{ contentReady }}" hint-placeholder-val="{{ false }}">
+      <div style="{{ dimStyle }}">
+        <!-- KPI row -->
+        <div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:16px">
+          <div style="min-width:0;background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:4px">
+            <span style="font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink);line-height:1">128</span>
+            <span style="font-size: 11px; font-weight: 600; letter-spacing: .04em; text-transform: none; color: var(--mut-2)">Members</span>
+          </div>
+          <div style="min-width:0;background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:4px">
+            <span style="font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink);line-height:1">17</span>
+            <span style="font-size: 11px; font-weight: 600; letter-spacing: .04em; text-transform: none; color: var(--mut-2)">Projects</span>
+          </div>
+          <div style="min-width:0;background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:4px">
+            <span style="font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink);line-height:1">240</span>
+            <span style="font-size: 11px; font-weight: 600; letter-spacing: .04em; text-transform: none; color: var(--mut-2)">Open issues</span>
+          </div>
+          <div style="min-width:0;background:rgba(207,19,34,.045);border:1px solid rgba(207,19,34,.16);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:4px">
+            <span style="font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--danger);line-height:1">9</span>
+            <span style="font-size: 11px; font-weight: 600; letter-spacing: .04em; text-transform: none; color: var(--danger); opacity: .75">Approvals</span>
+          </div>
+          <div style="min-width:0;background:rgba(207,19,34,.045);border:1px solid rgba(207,19,34,.16);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:4px">
+            <span style="font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--danger);line-height:1">$46k</span>
+            <span style="font-size: 11px; font-weight: 600; letter-spacing: .04em; text-transform: none; color: var(--danger); opacity: .75">Outstanding</span>
+          </div>
+        </div>
+
+        <!-- CARD GRID -->
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px">
+
+          <a href="#" title="/employee-management" style="min-height:184px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:16px;transition:box-shadow .18s,border-color .18s" style-hover="box-shadow:0 6px 20px rgba(2,3,3,.07);border-color:var(--line-2)">
+            <div style="display:flex;align-items:center;gap:10px">
+              <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:1px"><span style="font-weight: 600; font-size: 14px; color: #0F0F0F; line-height: 1.25">Headcount &amp; Organisation</span><span style="font-size:12px;color:var(--mut-2);line-height:1.25">4 departments</span></div>
+              <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="rgb(153,164,176)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11l6-6M6 5h5v5"></path></svg>
+            </div>
+            <div style="display: flex; align-items: center; gap: 18px; margin-top: 8px; margin-bottom: 8px">
+              <div style="position:relative;flex-shrink:0;width:120px;height:120px"><x-import component-from-global-scope="DesignSystem_13d925.PieChart" dc-props="{{ headcountPie }}" hint-size="120,120"></x-import><div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none"><span style="font-size:17px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink);line-height:1">128</span><span style="font-size: 9px; font-weight: 500; letter-spacing: .04em; text-transform: none; color: var(--mut-2); margin-top: 2px">Members</span></div></div>
+              <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:9px">
+                <div style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink-2)"><span style="width:10px;height:10px;border-radius:3px;background:#1783FF;flex-shrink:0"></span><span style="flex:1">Engineering</span><span style="font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink)">58</span></div>
+                <div style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink-2)"><span style="width:10px;height:10px;border-radius:3px;background:#00C9C9;flex-shrink:0"></span><span style="flex:1">Sales</span><span style="font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink)">30</span></div>
+                <div style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink-2)"><span style="width:10px;height:10px;border-radius:3px;background:#F0884D;flex-shrink:0"></span><span style="flex:1">Design</span><span style="font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink)">22</span></div>
+                <div style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink-2)"><span style="width:10px;height:10px;border-radius:3px;background:#7863FF;flex-shrink:0"></span><span style="flex:1">Operations</span><span style="font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink)">18</span></div>
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;margin-top:auto">
+              <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;padding:8px 0;border-top:1px solid var(--line)"><span style="color:var(--mut)">Active / inactive</span><span style="font-weight:600;font-variant-numeric:tabular-nums">124 / 4</span></div>
+              <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;padding:8px 0;border-top:1px solid var(--line)"><span style="color:var(--mut)">New joiners this month</span><span style="font-weight:600;color:var(--good);font-variant-numeric:tabular-nums">+4</span></div>
+            </div>
+          </a>
+
+          <a href="Planix.dc.html" title="/planix" style="min-height:184px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:16px;transition:box-shadow .18s,border-color .18s" style-hover="box-shadow:0 6px 20px rgba(2,3,3,.07);border-color:var(--line-2)">
+            <div style="display:flex;align-items:center;gap:10px">
+              <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:1px"><span style="font-weight: 600; font-size: 14px; color: #0F0F0F; line-height: 1.25">Projects &amp; Delivery</span><span style="font-size:12px;color:var(--mut-2);line-height:1.25">240 issues across 17 projects</span></div>
+              <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="rgb(153,164,176)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11l6-6M6 5h5v5"></path></svg>
+            </div>
+            <div style="display: flex; justify-content: flex-start; margin-top: 4px; width: 100%"><x-import component-from-global-scope="DesignSystem_13d925.ColumnChart" dc-props="{{ projectsCol }}" hint-size="320,150" style="width: 100%"></x-import></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;padding:8px 0;border-top:1px solid var(--line);margin-top:auto"><span style="color:var(--mut)">Releases due this month</span><span style="font-weight:600;font-variant-numeric:tabular-nums">2</span></div>
+          </a>
+
+          <a href="#" title="/timesheets/reporting" style="min-height:184px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:16px;transition:box-shadow .18s,border-color .18s" style-hover="box-shadow:0 6px 20px rgba(2,3,3,.07);border-color:var(--line-2)">
+            <div style="display:flex;align-items:center;gap:10px">
+              <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:1px"><span style="font-weight: 600; font-size: 14px; color: #0F0F0F; line-height: 1.25">Time &amp; Attendance</span><span style="font-size:12px;color:var(--mut-2);line-height:1.25">This month</span></div>
+              <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="rgb(153,164,176)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11l6-6M6 5h5v5"></path></svg>
+            </div>
+            <div style="display:flex;align-items:center;gap:16px;margin-top:4px">
+              <div style="position:relative;flex-shrink:0;width:96px;height:96px"><x-import component-from-global-scope="DesignSystem_13d925.RingProgress" dc-props="{{ complianceRing }}" hint-size="96,96"></x-import><div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none"><span style="font-size:16px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink);line-height:1">86%</span><span style="font-size: 9px; font-weight: 500; letter-spacing: .04em; text-transform: none; color: var(--mut-2); margin-top: 2px">on time</span></div></div>
+              <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:8px">
+                <div style="display:flex;justify-content:space-between;align-items:baseline;font-size:13px"><span style="color:var(--mut)">Timesheet compliance</span><span style="font-weight:700;color:var(--warn);font-variant-numeric:tabular-nums">86%</span></div>
+                <div style="display:flex;justify-content:space-between;align-items:baseline;font-size:13px"><span style="color:var(--mut)">Leave taken</span><span style="font-weight:600;font-variant-numeric:tabular-nums">42 days</span></div>
+                <div style="display:flex;justify-content:space-between;align-items:baseline;font-size:13px"><span style="color:var(--mut)">Overtime logged</span><span style="font-weight:600;font-variant-numeric:tabular-nums">128 h</span></div>
+              </div>
+            </div>
+          </a>
+
+          <sc-if value="{{ canViewFinance }}" hint-placeholder-val="{{ true }}">
+            <a href="#" title="/invoices/reporting" style="min-height:184px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:16px;transition:box-shadow .18s,border-color .18s" style-hover="box-shadow:0 6px 20px rgba(2,3,3,.07);border-color:var(--line-2)">
+              <div style="display:flex;align-items:center;gap:10px">
+                <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:1px"><span style="font-weight: 600; font-size: 14px; color: #0F0F0F; line-height: 1.25">Finance</span><span style="font-size:12px;color:var(--mut-2);line-height:1.25">Billing this month</span></div>
+                <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="rgb(153,164,176)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11l6-6M6 5h5v5"></path></svg>
+              </div>
+              <div style="display: flex; align-items: center; gap: 20px; padding-top: 12px">
+                <div style="position:relative;flex-shrink:0;width:96px;height:96px"><x-import component-from-global-scope="DesignSystem_13d925.RingProgress" dc-props="{{ financeRing }}" hint-size="96,96"></x-import><div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none"><span style="font-size:16px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink);line-height:1">71%</span><span style="font-size: 9px; font-weight: 500; letter-spacing: .04em; text-transform: none; color: var(--mut-2); margin-top: 2px">Collected</span></div></div>
+                <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:10px">
+                  <div><div style="font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--danger); line-height: 1">$46k</div><div style="font-size: 11px; color: var(--mut-2); text-transform: none; letter-spacing: .04em; margin-top: 3px">Outstanding</div></div>
+                  <div><div style="font-size:18px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--good);line-height:1">$112k</div><div style="font-size: 11px; color: var(--mut-2); text-transform: none; letter-spacing: .04em; margin-top: 3px">Paid this month</div></div>
+                </div>
+              </div>
+              <div style="display:flex;flex-direction:column;margin-top:auto">
+                <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;padding:8px 0;border-top:1px solid var(--line)"><span style="color:var(--mut)">Overdue invoices</span><span style="font-weight:600;color:var(--danger);font-variant-numeric:tabular-nums">8</span></div>
+              </div>
+            </a>
+          </sc-if>
+
+          <a href="#" title="/hiring-campaigns" style="min-height:184px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:16px;transition:box-shadow .18s,border-color .18s" style-hover="box-shadow:0 6px 20px rgba(2,3,3,.07);border-color:var(--line-2)">
+            <div style="display:flex;align-items:center;gap:10px">
+              <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:1px"><span style="font-weight: 600; font-size: 14px; color: #0F0F0F; line-height: 1.25">Recruitment</span><span style="font-size:12px;color:var(--mut-2);line-height:1.25">Candidate funnel</span></div>
+              <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="rgb(153,164,176)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11l6-6M6 5h5v5"></path></svg>
+            </div>
+            <div style="margin-top:4px;width:100%"><x-import component-from-global-scope="DesignSystem_13d925.BarChart" dc-props="{{ recruitBar }}" hint-size="100%,168" style="width: 100%"></x-import></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;padding:8px 0;border-top:1px solid var(--line);margin-top:auto"><span style="color:var(--mut)">Open campaigns</span><span style="font-weight:600;font-variant-numeric:tabular-nums">3</span></div>
+          </a>
+
+          <a href="#" title="/risk-management" style="min-height:184px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:16px;transition:box-shadow .18s,border-color .18s" style-hover="box-shadow:0 6px 20px rgba(2,3,3,.07);border-color:var(--line-2)">
+            <div style="display:flex;align-items:center;gap:10px">
+              <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:1px"><span style="font-weight: 600; font-size: 14px; color: #0F0F0F; line-height: 1.25">Risk &amp; Compliance</span><span style="font-size:12px;color:var(--mut-2);line-height:1.25">16 open risks</span></div>
+              <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="rgb(153,164,176)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11l6-6M6 5h5v5"></path></svg>
+            </div>
+            <div style="display:flex;align-items:center;gap:16px;margin-top:4px">
+              <div style="position:relative;flex-shrink:0;width:104px;height:104px"><x-import component-from-global-scope="DesignSystem_13d925.PieChart" dc-props="{{ riskPie }}" hint-size="104,104"></x-import><div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none"><span style="font-size:16px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink);line-height:1">16</span><span style="font-size: 9px; font-weight: 500; letter-spacing: .04em; text-transform: none; color: var(--mut-2); margin-top: 2px">Open</span></div></div>
+              <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:9px">
+                <div style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink-2)"><span style="width:10px;height:10px;border-radius:3px;background:var(--danger);flex-shrink:0"></span><span style="flex:1">High</span><span style="font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink)">2</span></div>
+                <div style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink-2)"><span style="width:10px;height:10px;border-radius:3px;background:var(--warn);flex-shrink:0"></span><span style="flex:1">Medium</span><span style="font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink)">5</span></div>
+                <div style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink-2)"><span style="width:10px;height:10px;border-radius:3px;background:var(--mut-2);flex-shrink:0"></span><span style="flex:1">Low</span><span style="font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink)">9</span></div>
+              </div>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;padding:8px 0;border-top:1px solid var(--line);margin-top:auto"><span style="color:var(--mut)">Access reviews pending</span><span style="font-weight:600;color:var(--danger);font-variant-numeric:tabular-nums">3</span></div>
+          </a>
+
+        </div>
+      </div>
+    </sc-if>
+
+  </div>
+</dc-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{
+  &quot;$preview&quot;: { &quot;width&quot;: 1440, &quot;height&quot;: 900 },
+  &quot;workspaceName&quot;: { &quot;editor&quot;: &quot;text&quot;, &quot;default&quot;: &quot;Megatron Solutions&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Content&quot; },
+  &quot;defaultPeriod&quot;: { &quot;editor&quot;: &quot;enum&quot;, &quot;default&quot;: &quot;This month&quot;, &quot;options&quot;: [&quot;This week&quot;, &quot;This month&quot;, &quot;Last month&quot;, &quot;This quarter&quot;], &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Content&quot; },
+  &quot;canViewFinance&quot;: { &quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true, &quot;tsType&quot;: &quot;boolean&quot;, &quot;section&quot;: &quot;Permissions&quot; }
+}">
+class Component extends DCLogic {
+  state = { period: null, periodOpen: false, loading: true, refreshing: false };
+
+  componentDidMount() { this._t = setTimeout(() => this.setState({ loading: false }), 750); }
+  componentWillUnmount() { clearTimeout(this._t); clearTimeout(this._r); }
+
+  togglePeriod() { this.setState(s => ({ periodOpen: !s.periodOpen })); }
+  selectPeriod(p) {
+    clearTimeout(this._r);
+    this.setState({ period: p, periodOpen: false, refreshing: true });
+    this._r = setTimeout(() => this.setState({ refreshing: false }), 650);
+  }
+
+  renderVals() {
+    const period = this.state.period ?? this.props.defaultPeriod ?? "This month";
+    const opts = ["This week", "This month", "Last month", "This quarter", "Custom range"];
+    return {
+      workspaceName: this.props.workspaceName || "Megatron Solutions",
+      canViewFinance: this.props.canViewFinance ?? true,
+      period, periodOpen: this.state.periodOpen,
+      periods: opts.map(p => ({ label: p, active: p === period, onSelect: () => this.selectPeriod(p) })),
+      togglePeriod: () => this.togglePeriod(),
+      loading: this.state.loading,
+      contentReady: !this.state.loading,
+      dimStyle: this.state.refreshing ? { opacity: 0.45, transition: "opacity .2s", pointerEvents: "none" } : { opacity: 1, transition: "opacity .2s" },
+      skels5: [0, 1, 2, 3, 4],
+      skels6: [0, 1, 2, 3, 4, 5],
+      headcountPie: {
+        data: [ { name: "Engineering", value: 58 }, { name: "Sales", value: 30 }, { name: "Design", value: 22 }, { name: "Operations", value: 18 } ],
+        angleField: "value", colorField: "name", innerRadius: 0.66, width: 120, height: 120, showLabel: false, legend: false,
+        colors: ["#1783FF", "#00C9C9", "#F0884D", "#7863FF"],
+      },
+      projectsCol: {
+        data: [ { x: "To do", y: 90 }, { x: "In prog", y: 72 }, { x: "Review", y: 34 }, { x: "Done", y: 44 } ],
+        xField: "x", yField: "y", mode: "single", width: 320, height: 150, radius: 3, showLabel: true, legend: false, colors: ["#1783FF"],
+      },
+      complianceRing: { percent: 0.86, size: 96, strokeWidth: 10, color: "#F0884D", showLabel: false },
+      financeRing: { percent: 0.709, size: 96, strokeWidth: 10, color: "#60C42D", showLabel: false },
+      recruitBar: {
+        data: [ { stage: "Applied", value: 240 }, { stage: "Screening", value: 68 }, { stage: "Interview", value: 24 }, { stage: "Offer", value: 6 } ],
+        xField: "stage", yField: "value", mode: "single", width: 340, height: 168, radius: 3, showLabel: true, legend: false, colors: ["#1783FF"],
+      },
+      riskPie: {
+        data: [ { name: "High", value: 2 }, { name: "Medium", value: 5 }, { name: "Low", value: 9 } ],
+        angleField: "value", colorField: "name", innerRadius: 0.66, width: 104, height: 104, showLabel: false, legend: false,
+        colors: ["#cf1322", "#d48806", "#99a4b0"],
+      },
+    };
+  }
+}
+</script>
+</body>
+</html>

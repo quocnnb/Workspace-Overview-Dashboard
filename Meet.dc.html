@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="_ds/hplix-cc531fc5-2944-4ce4-b7ac-a515e90556ba/_ds_bundle.css">
+  <link rel="stylesheet" href="_ds/hplix-cc531fc5-2944-4ce4-b7ac-a515e90556ba/styles.css">
+  <script src="_ds/hplix-cc531fc5-2944-4ce4-b7ac-a515e90556ba/_ds_bundle.js"></script>
+  <style>
+    input.meet-field::placeholder { color: rgb(186,193,201); opacity: 1; }
+    .meet-scroll { scrollbar-width: thin; scrollbar-color: transparent transparent; scrollbar-gutter: stable; }
+    .meet-scroll::-webkit-scrollbar { width: 6px; background: transparent; }
+    .meet-scroll::-webkit-scrollbar-track { background: transparent; }
+    .meet-scroll::-webkit-scrollbar-thumb { background: transparent; border-radius: 99px; }
+    .meet-scroll::-webkit-scrollbar-button { display: none; height: 0; width: 0; }
+    .meet-scroll:hover { scrollbar-color: rgba(2,3,3,.18) transparent; }
+    .meet-scroll:hover::-webkit-scrollbar-thumb { background: rgba(2,3,3,.18); }
+  </style>
+</helmet>
+<dc-import name="AppShell" page-title="Meet" active-nav="Meet" hint-size="100%,100%">
+
+  <div style="display:flex;flex-direction:column;gap:16px;padding:24px;box-sizing:border-box;min-height:100%;background:rgb(251,251,252);font-size:14px;color:rgb(2,3,3)">
+
+    <!-- ===== HERO SECTION ===== -->
+    <div style="border-radius:12px;background:#fff;box-shadow:inset 0 0 0 1px rgb(239,240,242);display:flex;flex-direction:row;flex-wrap:wrap;align-content:space-between;gap:32px;padding:24px;box-sizing:border-box">
+      <div style="min-width:280px;flex:1 1 280px;display:flex;flex-direction:column;gap:20px;align-items:flex-start">
+        <div style="width:64px;height:48px;border-radius:999px;background:rgb(239,240,242);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+          <img src="assets/meet/video-02-solid-slate.svg" width="24" height="24" alt="">
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:16px;justify-content:center;align-self:stretch;flex-shrink:0">
+          <div style="display:flex;flex-direction:column;gap:4px;align-self:stretch">
+            <span style="font-weight:700;font-size:20px;line-height:1.5;color:rgb(2,3,3)">Meetings Made Effortless</span>
+            <span style="font-weight:400;font-size:14px;line-height:1.5;color:rgb(67,77,87);text-wrap:pretty">Whether it’s a quick sync or a team gathering, bring everyone together on Hplix. Stay focused, effective, and perfectly in sync.</span>
+          </div>
+          <div style="display:flex;flex-direction:row;flex-wrap:wrap;gap:12px;align-self:stretch">
+            <div role="button" style="display:flex;flex-direction:row;align-items:center;justify-content:center;gap:8px;height:32px;padding:6px 12px;border-radius:6px;background:rgb(20,23,26);cursor:pointer;box-sizing:border-box" style-hover="background:rgb(38,43,48)">
+              <img src="assets/meet/plus-white.svg" width="16" height="16" alt="">
+              <span style="font-weight:500;font-size:14px;line-height:1.5;color:#fff;white-space:nowrap">Start a meeting</span>
+            </div>
+            <div role="button" onClick="{{ createLink }}" style="display:flex;flex-direction:row;align-items:center;justify-content:center;gap:8px;height:32px;padding:6px 12px;border-radius:6px;background:#fff;box-shadow:inset 0 0 0 1px rgb(189,197,205);cursor:pointer;box-sizing:border-box" style-hover="background:rgb(251,251,252)">
+              <img src="assets/meet/link-2-slate.svg" width="16" height="16" alt="">
+              <span style="font-weight:500;font-size:14px;line-height:1.5;color:rgb(2,3,3);white-space:nowrap">Create meeting link for later</span>
+            </div>
+            <div role="button" style="display:flex;flex-direction:row;align-items:center;justify-content:center;gap:8px;height:32px;padding:6px 12px;border-radius:6px;background:#fff;box-shadow:inset 0 0 0 1px rgb(189,197,205);cursor:pointer;box-sizing:border-box" style-hover="background:rgb(251,251,252)">
+              <img src="assets/meet/clock-1-slate.svg" width="16" height="16" alt="">
+              <span style="font-weight:500;font-size:14px;line-height:1.5;color:rgb(2,3,3);white-space:nowrap">Shedule a meeting</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:12px;align-self:stretch;flex-shrink:0">
+          <div style="display:flex;flex-direction:row;align-items:center;gap:8px;height:18px;align-self:stretch">
+            <span style="opacity:.7;font-weight:500;font-size:12px;line-height:1.5;color:rgb(67,77,87);white-space:nowrap">Join a meeting</span>
+            <div style="flex-grow:1;height:0;border-top:1px dashed rgb(218,222,227)"></div>
+          </div>
+          <div style="display:flex;flex-direction:row;gap:12px;align-self:stretch;height:32px">
+            <div style="flex:1 1 auto;min-width:0;max-width:480px;display:flex;flex-direction:row;align-items:center;gap:8px;height:32px;padding:6px 12px;border-radius:6px;background:#fff;box-shadow:inset 0 0 0 1px rgb(218,222,227);box-sizing:border-box">
+              <input class="meet-field" value="{{ joinCode }}" onChange="{{ onJoinCode }}" placeholder="Enter link or code" style="flex-grow:1;min-width:0;border:none;outline:none;background:transparent;font-family:inherit;font-weight:400;font-size:14px;line-height:1.5;color:rgb(2,3,3)">
+              <sc-if value="{{ hasJoinCode }}" hint-placeholder-val="{{ false }}">
+                <div role="button" onClick="{{ clearJoinCode }}" style="display:flex;align-items:center;justify-content:center;width:16px;height:16px;cursor:pointer;flex-shrink:0">
+                  <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="rgb(2,3,3)" stroke-width="1.5" stroke-linecap="round"><path d="M4 4l8 8M12 4l-8 8"></path></svg>
+                </div>
+              </sc-if>
+            </div>
+            <div role="button" style="display:flex;flex-direction:row;align-items:center;justify-content:center;gap:8px;width:77px;height:32px;padding:6px 12px;border-radius:6px;background:rgb(20,23,26);cursor:pointer;box-sizing:border-box;flex-shrink:0" style-hover="background:rgb(38,43,48)">
+              <span style="font-weight:500;font-size:14px;line-height:1.5;color:#fff;white-space:nowrap">Join</span>
+              <img src="assets/meet/arrow-right-02-white.svg" width="16" height="16" alt="">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="flex:0 1 380px;min-width:280px;max-width:380px;height:272.897px;display:flex;flex-direction:row;justify-content:flex-end;align-items:center;gap:8px;overflow:visible">
+        <x-import component-from-global-scope="meet-illustration" from="assets/meet/illustration.js" hint-size="100%,259px"></x-import>
+      </div>
+    </div>
+
+    <!-- ===== LISTS ===== -->
+    <div style="display:flex;flex-direction:row;gap:16px;align-items:flex-start;align-self:stretch;height:355px;flex-shrink:0">
+
+      <div style="flex-grow:1;min-width:0;height:355px;border-radius:12px;background:#fff;box-shadow:inset 0 0 0 1px rgb(239,240,242);display:flex;flex-direction:column;box-sizing:border-box">
+        <div style="flex-shrink:0;display:flex;flex-direction:row;align-items:center;gap:10px;padding:16px 24px;box-sizing:border-box;align-self:stretch">
+          <span style="flex-grow:1;font-weight:600;font-size:14px;line-height:1.5;color:rgb(2,3,3)">Meeting links</span>
+        </div>
+        <div style="flex-grow:1;min-height:0;overflow:hidden;padding:0 0 12px;box-sizing:border-box;align-self:stretch">
+          <sc-if value="{{ linksEmpty }}" hint-placeholder-val="{{ false }}">
+            <div style="height:100%;padding:0 24px 12px;box-sizing:border-box;display:flex;flex-direction:column">
+              <div style="flex:1;border-radius:8px;background:rgb(251,251,252);display:flex;flex-direction:column;gap:16px;align-items:center;justify-content:center">
+                <img src="assets/brand/empty-item.svg" width="90" height="90" alt="">
+                <span style="font-weight:400;font-size:14px;line-height:1.5;text-align:center;color:rgb(153,164,176)">No meeting links.</span>
+              </div>
+            </div>
+          </sc-if>
+          <sc-if value="{{ linksHave }}" hint-placeholder-val="{{ true }}">
+            <div class="meet-scroll" style="height:100%;overflow-y:auto;padding:0 18px 0 24px;margin-right:2px;box-sizing:border-box;display:flex;flex-direction:column;align-items:flex-start">
+              <sc-for list="{{ meetingLinks }}" as="it" hint-placeholder-count="5">
+                <div style="{{ it.rowStyle }}">
+                  <div style="flex-grow:1;min-width:0;display:flex;flex-direction:row;align-items:center;gap:10px;padding:12px 0;box-sizing:border-box;align-self:stretch">
+                    <div style="width:32px;height:32px;flex-shrink:0;border-radius:8px;background:rgb(239,240,242);display:flex;align-items:center;justify-content:center;padding:7px;box-sizing:border-box">
+                      <img src="assets/meet/link-2-slate.svg" width="18" height="18" alt="">
+                    </div>
+                    <div style="flex-grow:1;min-width:0;display:flex;flex-direction:column;gap:2px;align-self:stretch">
+                      <span style="font-weight:500;font-size:14px;line-height:1.5;color:rgb(2,3,3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ it.title }}</span>
+                      <span style="font-weight:400;font-size:12px;line-height:1.5;color:rgb(67,77,87);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ it.sub }}</span>
+                    </div>
+                  </div>
+                  <div style="flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:4px;padding:12px 0;box-sizing:border-box;align-self:stretch">
+                    <div role="button" style="display:flex;align-items:center;justify-content:center;padding:4px 8px;border-radius:99px;box-shadow:inset 0 0 0 1px rgb(189,197,205);cursor:pointer;font-weight:500;font-size:12px;line-height:1.5;color:rgb(2,3,3);white-space:nowrap" style-hover="background:rgb(244,245,246)">Rename</div>
+                    <div role="button" style="display:flex;align-items:center;justify-content:center;padding:4px 8px;border-radius:99px;box-shadow:inset 0 0 0 1px rgb(189,197,205);cursor:pointer;font-weight:500;font-size:12px;line-height:1.5;color:rgb(2,3,3);white-space:nowrap" style-hover="background:rgb(244,245,246)">Share link</div>
+                    <div role="button" style="display:flex;align-items:center;justify-content:center;padding:4px 8px;border-radius:99px;box-shadow:inset 0 0 0 1px rgb(189,197,205);cursor:pointer;font-weight:500;font-size:12px;line-height:1.5;color:rgb(2,3,3);white-space:nowrap" style-hover="background:rgb(244,245,246)">Join</div>
+                  </div>
+                </div>
+              </sc-for>
+              <sc-if value="{{ linksMore }}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex;align-items:center;justify-content:center;padding:12px 0;align-self:stretch;flex-shrink:0">
+                  <div role="button" onClick="{{ loadMoreLinks }}" style="display:flex;align-items:center;justify-content:center;padding:4px 12px;border-radius:99px;box-shadow:inset 0 0 0 1px rgb(189,197,205);cursor:pointer;font-weight:500;font-size:12px;line-height:1.5;color:rgb(2,3,3);white-space:nowrap" style-hover="background:rgb(244,245,246)">Load more</div>
+                </div>
+              </sc-if>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+
+      <div style="flex-grow:1;min-width:0;height:355px;border-radius:12px;background:#fff;box-shadow:inset 0 0 0 1px rgb(239,240,242);display:flex;flex-direction:column;box-sizing:border-box">
+        <div style="flex-shrink:0;display:flex;flex-direction:row;align-items:center;gap:10px;padding:16px 24px;box-sizing:border-box;align-self:stretch">
+          <span style="flex-grow:1;font-weight:600;font-size:14px;line-height:1.5;color:rgb(2,3,3)">Scheduled meetings</span>
+        </div>
+        <div style="flex-grow:1;min-height:0;overflow:hidden;padding:0 0 12px;box-sizing:border-box;align-self:stretch">
+          <sc-if value="{{ scheduledEmpty }}" hint-placeholder-val="{{ false }}">
+            <div style="height:100%;padding:0 24px 12px;box-sizing:border-box;display:flex;flex-direction:column">
+              <div style="flex:1;border-radius:8px;background:rgb(251,251,252);display:flex;flex-direction:column;gap:16px;align-items:center;justify-content:center">
+                <img src="assets/brand/empty-item.svg" width="90" height="90" alt="">
+                <span style="font-weight:400;font-size:14px;line-height:1.5;text-align:center;color:rgb(153,164,176)">No scheduled meetings.</span>
+              </div>
+            </div>
+          </sc-if>
+          <sc-if value="{{ scheduledHave }}" hint-placeholder-val="{{ true }}">
+            <div class="meet-scroll" style="height:100%;overflow-y:auto;padding:0 18px 0 24px;margin-right:2px;box-sizing:border-box;display:flex;flex-direction:column;align-items:flex-start">
+              <sc-for list="{{ scheduled }}" as="it" hint-placeholder-count="5">
+                <div style="{{ it.rowStyle }}">
+                  <div style="flex-grow:1;min-width:0;display:flex;flex-direction:row;align-items:center;gap:10px;padding:12px 0;box-sizing:border-box;align-self:stretch">
+                    <div style="width:32px;height:32px;flex-shrink:0;border-radius:8px;background:rgb(239,240,242);display:flex;align-items:center;justify-content:center;padding:7px;box-sizing:border-box">
+                      <img src="assets/meet/clock-1-slate.svg" width="18" height="18" alt="">
+                    </div>
+                    <div style="flex-grow:1;min-width:0;display:flex;flex-direction:column;gap:2px;align-self:stretch">
+                      <span style="font-weight:500;font-size:14px;line-height:1.5;color:rgb(2,3,3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ it.title }}</span>
+                      <div style="height:18px;flex-shrink:0;display:flex;flex-direction:row;gap:8px;align-items:center;align-self:stretch">
+                        <span style="{{ it.statusStyle }}">{{ it.status }}</span>
+                        <span style="flex-shrink:0;padding-left:8px;border-left:1px solid rgb(240,240,240);font-weight:400;font-size:12px;line-height:1.5;color:rgb(67,77,87);white-space:nowrap">{{ it.range }}</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div style="flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:4px;padding:12px 0;box-sizing:border-box;align-self:stretch">
+                    <div role="button" style="display:flex;align-items:center;justify-content:center;padding:4px 8px;border-radius:99px;box-shadow:inset 0 0 0 1px rgb(189,197,205);cursor:pointer;font-weight:500;font-size:12px;line-height:1.5;color:rgb(2,3,3);white-space:nowrap" style-hover="background:rgb(244,245,246)">Edit</div>
+                    <div role="button" style="display:flex;align-items:center;justify-content:center;padding:4px 8px;border-radius:99px;box-shadow:inset 0 0 0 1px rgb(189,197,205);cursor:pointer;font-weight:500;font-size:12px;line-height:1.5;color:rgb(2,3,3);white-space:nowrap" style-hover="background:rgb(244,245,246)">Share link</div>
+                    <div role="button" style="display:flex;align-items:center;justify-content:center;padding:4px 8px;border-radius:99px;box-shadow:inset 0 0 0 1px rgb(189,197,205);cursor:pointer;font-weight:500;font-size:12px;line-height:1.5;color:rgb(2,3,3);white-space:nowrap" style-hover="background:rgb(244,245,246)">Join</div>
+                  </div>
+                </div>
+              </sc-for>
+              <sc-if value="{{ scheduledMore }}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex;align-items:center;justify-content:center;padding:12px 0;align-self:stretch;flex-shrink:0">
+                  <div role="button" onClick="{{ loadMoreScheduled }}" style="display:flex;align-items:center;justify-content:center;padding:4px 12px;border-radius:99px;box-shadow:inset 0 0 0 1px rgb(189,197,205);cursor:pointer;font-weight:500;font-size:12px;line-height:1.5;color:rgb(2,3,3);white-space:nowrap" style-hover="background:rgb(244,245,246)">Load more</div>
+                </div>
+              </sc-if>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+    </div>
+  </div>
+</dc-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1366,&quot;height&quot;:863},&quot;linksEmpty&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Sample states&quot;},&quot;scheduledEmpty&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Sample states&quot;},&quot;linkCount&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:5,&quot;min&quot;:0,&quot;max&quot;:60,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Sample states&quot;},&quot;scheduledCount&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:5,&quot;min&quot;:0,&quot;max&quot;:60,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Sample states&quot;}}">
+class Component extends DCLogic {
+  state = { joinCode: "", extraLinks: [], shownLinks: 10, shownScheduled: 10 };
+
+  _links() {
+    const base = [
+      { title: "Untitled meeting", sub: "Created just now" },
+      { title: "VS Sprint 9 weekly meeting", sub: "Created 2 hours ago" },
+      { title: "WeThree Daily standup meeting", sub: "Created 3 hours ago" },
+      { title: "Untitled meeting", sub: "Created a week ago" },
+      { title: "Untitled meeting", sub: "Created 2 months ago" },
+    ];
+    const n = this.props.linkCount ?? 5;
+    const out = [];
+    for (let i = 0; i < n; i++) out.push(base[i % base.length]);
+    return this.state.extraLinks.concat(out);
+  }
+
+  _scheduled() {
+    const base = [
+      { title: "Team Tiger monthly catchup", status: "Upcoming", range: "Aug 2, 15:30 → Aug 4, 09:00" },
+      { title: "Untitled meeting", status: "Live now", range: "Aug 2, 14:00 → 15:30" },
+      { title: "POT team rehearsal ", status: "Past", range: "Aug 1, 14:00 → 15:30" },
+      { title: "Untitled meeting", status: "Upcoming", range: "Aug 1, 07:00 → 08:30" },
+      { title: "Untitled meeting", status: "Upcoming", range: "July 31, 11:30 → 14:00" },
+    ];
+    const n = this.props.scheduledCount ?? 5;
+    const out = [];
+    for (let i = 0; i < n; i++) out.push(base[i % base.length]);
+    return out;
+  }
+
+  renderVals() {
+    const STATUS = { "Upcoming": "rgb(212,136,6)", "Live now": "rgb(56,158,13)", "Past": "rgb(115,168,109)" };
+    const baseRow = {
+      display: "flex", flexDirection: "row", gap: 12, alignItems: "center",
+      alignSelf: "stretch", flexShrink: 0, height: 65, background: "#fff",
+      borderBottom: "1px solid rgb(239,240,242)", boxSizing: "border-box",
+    };
+    const rowStyle = (last) => last ? Object.assign({}, baseRow, { borderBottom: "none" }) : baseRow;
+
+    const allLinks = this._links();
+    const allSched = this._scheduled();
+    const nL = Math.min(this.state.shownLinks, allLinks.length);
+    const nS = Math.min(this.state.shownScheduled, allSched.length);
+    const linksEmpty = !!this.props.linksEmpty || allLinks.length === 0;
+    const schedEmpty = !!this.props.scheduledEmpty || allSched.length === 0;
+
+    return {
+      joinCode: this.state.joinCode,
+      hasJoinCode: this.state.joinCode.length > 0,
+      onJoinCode: (e) => this.setState({ joinCode: e.target.value }),
+      clearJoinCode: () => this.setState({ joinCode: "" }),
+      createLink: () => this.setState(s => ({
+        extraLinks: [{ title: "Untitled meeting", sub: "Created just now" }].concat(s.extraLinks),
+      })),
+      linksEmpty, linksHave: !linksEmpty,
+      scheduledEmpty: schedEmpty, scheduledHave: !schedEmpty,
+      linksMore: nL < allLinks.length,
+      scheduledMore: nS < allSched.length,
+      loadMoreLinks: () => this.setState(s => ({ shownLinks: s.shownLinks + 10 })),
+      loadMoreScheduled: () => this.setState(s => ({ shownScheduled: s.shownScheduled + 10 })),
+      meetingLinks: allLinks.slice(0, nL).map((it, i) => ({
+        title: it.title, sub: it.sub, rowStyle: rowStyle(i === nL - 1 && nL === allLinks.length),
+      })),
+      scheduled: allSched.slice(0, nS).map((it, i) => ({
+        title: it.title, status: it.status, range: it.range,
+        rowStyle: rowStyle(i === nS - 1 && nS === allSched.length),
+        statusStyle: { flexShrink: 0, fontWeight: 400, fontSize: 12, lineHeight: 1.5, whiteSpace: "nowrap", color: STATUS[it.status] },
+      })),
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+/* ── Typography ───────────────────────────────────────────────────
+   Two families: Inter for UI chrome (titles, legends, tooltips),
+   Roboto for chart data (axis labels, values, tick text).
+   Sizes transcribed from the Figma file: chart labels 12px Roboto,
+   titles 16px/24px Inter, values 12px. */
+:root {
+  --font-ui: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-chart: "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* Type scale */
+  --type-title-size: 16px;
+  --type-title-weight: 600;
+  --type-title-line: 24px;
+
+  --type-subtitle-size: 12px;
+  --type-subtitle-weight: 400;
+  --type-subtitle-line: 20px;
+
+  --type-legend-size: 12px;
+  --type-legend-weight: 400;
+
+  --type-axis-size: 12px;       /* Roboto 12 — axis tick labels */
+  --type-axis-weight: 400;
+
+  --type-value-size: 12px;      /* data value labels */
+  --type-value-weight: 500;
+
+  --type-tooltip-title-size: 12px;
+  --type-tooltip-item-size: 12px;
+
+  --type-stat-size: 24px;       /* big number / KPI (Inter Bold) */
+  --type-stat-weight: 700;
+}

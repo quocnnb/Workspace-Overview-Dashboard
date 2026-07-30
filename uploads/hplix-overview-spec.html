@@ -1,0 +1,505 @@
+<title>Hplix Overview — Page Spec</title>
+<style>
+  :root {
+    --bg: #eef1f6; --surface: #ffffff; --surface-2: #f6f8fb; --ink: #1a1e27; --ink-2: #4a5163;
+    --ink-3: #7a828f; --line: #d9dee8; --line-2: #e7ebf2;
+    --accent: #4b53c9; --accent-soft: #ecedf9; --accent-ink: #3138a3;
+    --danger: #c0392b; --danger-soft: #fbe7e4;
+    --warn: #b26a00; --warn-soft: #f9edcf;
+    --good: #2f8f5b; --good-soft: #e3f3ea;
+    --info: #2f6fd0; --info-soft: #e6effb;
+    --mono: ui-monospace, "SF Mono", "Cascadia Code", "JetBrains Mono", Menlo, Consolas, monospace;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --radius: 10px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0d1017; --surface: #151a23; --surface-2: #1b2130; --ink: #e7ebf2; --ink-2: #a9b2c2;
+      --ink-3: #7a8291; --line: #262d3b; --line-2: #202634;
+      --accent: #8b91f0; --accent-soft: #1e2340; --accent-ink: #b4b8f7;
+      --danger: #e06a5c; --danger-soft: #331713;
+      --warn: #d99a3c; --warn-soft: #2e2410;
+      --good: #55b985; --good-soft: #14271d;
+      --info: #6ba6ec; --info-soft: #14243a;
+    }
+  }
+  :root[data-theme="light"] {
+    --bg:#eef1f6;--surface:#fff;--surface-2:#f6f8fb;--ink:#1a1e27;--ink-2:#4a5163;--ink-3:#7a828f;
+    --line:#d9dee8;--line-2:#e7ebf2;--accent:#4b53c9;--accent-soft:#ecedf9;--accent-ink:#3138a3;
+    --danger:#c0392b;--danger-soft:#fbe7e4;--warn:#b26a00;--warn-soft:#f9edcf;
+    --good:#2f8f5b;--good-soft:#e3f3ea;--info:#2f6fd0;--info-soft:#e6effb;
+  }
+  :root[data-theme="dark"] {
+    --bg:#0d1017;--surface:#151a23;--surface-2:#1b2130;--ink:#e7ebf2;--ink-2:#a9b2c2;--ink-3:#7a8291;
+    --line:#262d3b;--line-2:#202634;--accent:#8b91f0;--accent-soft:#1e2340;--accent-ink:#b4b8f7;
+    --danger:#e06a5c;--danger-soft:#331713;--warn:#d99a3c;--warn-soft:#2e2410;
+    --good:#55b985;--good-soft:#14271d;--info:#6ba6ec;--info-soft:#14243a;
+  }
+
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 15px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 40px 24px 80px; }
+
+  .eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-ink); font-weight: 600; }
+  h1 { font-size: clamp(26px,4.5vw,36px); line-height: 1.1; margin: 10px 0 12px; letter-spacing: -.02em; text-wrap: balance; }
+  .lede { font-size: 16px; color: var(--ink-2); max-width: 64ch; margin: 0; }
+
+  .meta {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px;
+    margin: 22px 0 0; padding: 16px 18px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  }
+  .meta .m-k { font-family: var(--mono); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); font-weight: 600; }
+  .meta .m-v { font-size: 14px; margin-top: 2px; }
+
+  section { margin-top: 42px; }
+  .sec-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 6px; flex-wrap: wrap; }
+  .sec-num { font-family: var(--mono); font-size: 13px; color: var(--ink-3); font-weight: 600; }
+  h2 { font-size: 20px; margin: 0; letter-spacing: -.01em; }
+  .sec-sub { color: var(--ink-2); font-size: 14px; margin: 4px 0 16px; max-width: 72ch; }
+
+  /* wireframe frame */
+  .frame { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--surface); }
+  .frame-bar { display: flex; align-items: center; gap: 8px; padding: 10px 14px; background: var(--surface-2); border-bottom: 1px solid var(--line); }
+  .dots { display: flex; gap: 6px; }
+  .dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--line); display: block; }
+  .url { font-family: var(--mono); font-size: 12px; color: var(--ink-3); background: var(--surface); border: 1px solid var(--line-2); border-radius: 6px; padding: 3px 10px; margin-left: 6px; }
+  .frame-body { display: grid; grid-template-columns: 168px 1fr; min-height: 200px; }
+  .railmini { border-right: 1px solid var(--line-2); background: var(--surface-2); padding: 12px 10px; display: flex; flex-direction: column; gap: 5px; }
+  .railmini .logo { font-family: var(--mono); font-weight: 700; font-size: 13px; color: var(--accent-ink); margin-bottom: 8px; letter-spacing: .02em; }
+  .railmini .ri { font-size: 11px; color: var(--ink-3); padding: 4px 7px; border-radius: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .railmini .ri.on { background: var(--accent-soft); color: var(--accent-ink); font-weight: 600; }
+  .railmini .grp-l { font-family: var(--mono); font-size: 8.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); margin-top: 7px; padding-left: 7px; }
+  .stage { padding: 18px; }
+
+  /* page header inside wireframe */
+  .ph { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .ph-l .ph-title { font-weight: 650; font-size: 16px; }
+  .ph-l .ph-sub { color: var(--ink-3); font-size: 12.5px; font-family: var(--mono); }
+  .period {
+    display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; font-size: 12px;
+    border: 1px solid var(--line); border-radius: 7px; background: var(--surface-2); color: var(--ink-2);
+    font-family: var(--mono);
+  }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; }
+  .kpi { background: var(--surface-2); border: 1px solid var(--line-2); border-radius: 8px; padding: 6px 12px; min-width: 68px; text-align: center; }
+  .kpi .n { font-weight: 700; font-size: 16px; font-variant-numeric: tabular-nums; }
+  .kpi.alert .n { color: var(--danger); }
+  .kpi .k { font-size: 10px; color: var(--ink-3); font-family: var(--mono); text-transform: uppercase; letter-spacing: .04em; }
+
+  /* card grid */
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 12px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 13px 14px; }
+  .card-h { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+  .card-h .ct { font-weight: 650; font-size: 14px; }
+  .card-h .gate { font-family: var(--mono); font-size: 9.5px; text-transform: uppercase; letter-spacing: .04em; padding: 2px 7px; border-radius: 5px; background: var(--accent-soft); color: var(--accent-ink); }
+
+  /* charts (compact) */
+  .donut-wrap { display: flex; align-items: center; gap: 12px; }
+  .donut { width: 62px; height: 62px; border-radius: 50%; flex: none; position: relative; }
+  .donut::after { content: ""; position: absolute; inset: 20%; border-radius: 50%; background: var(--surface); }
+  .dept { background: conic-gradient(#5b8def 0 45%, #8054c7 45% 62%, #0f8f86 62% 76%, #b8791b 76% 100%); }
+  .d-legend { display: flex; flex-direction: column; gap: 3px; font-size: 11.5px; }
+  .d-legend .dl { display: flex; align-items: center; gap: 6px; color: var(--ink-2); }
+  .d-legend .sw { width: 9px; height: 9px; border-radius: 2px; flex: none; }
+  .barchart { display: flex; align-items: flex-end; gap: 10px; height: 84px; padding-top: 4px; }
+  .bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 3px; height: 100%; }
+  .bar-col .bv { font-size: 10.5px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink-2); }
+  .bar-col i { width: 100%; background: var(--accent); opacity: .68; border-radius: 3px 3px 0 0; display: block; min-height: 3px; }
+  .bar-col.mut i { background: var(--info); opacity: .5; }
+  .bar-col .bl { font-size: 9.5px; font-family: var(--mono); color: var(--ink-3); text-transform: uppercase; letter-spacing: .02em; }
+  .funnel { display: flex; flex-direction: column; gap: 5px; }
+  .fn { display: flex; align-items: center; gap: 8px; }
+  .fn .fbar { height: 18px; background: var(--accent); opacity: .7; border-radius: 4px; }
+  .fn .flab { font-size: 11px; color: var(--ink-2); font-family: var(--mono); white-space: nowrap; }
+  .kv-row { display: flex; justify-content: space-between; font-size: 12.5px; padding: 4px 0; border-bottom: 1px solid var(--line-2); }
+  .kv-row:last-child { border-bottom: none; }
+  .kv-row .v { font-variant-numeric: tabular-nums; font-weight: 650; }
+  .kv-row .v.bad { color: var(--danger); }
+  .kv-row .v.good { color: var(--good); }
+  .risk-chips { display: flex; gap: 8px; flex-wrap: wrap; }
+  .rc { display: flex; align-items: center; gap: 6px; font-size: 12px; background: var(--surface-2); border: 1px solid var(--line-2); border-radius: 7px; padding: 5px 9px; }
+  .rc .rn { font-weight: 700; font-variant-numeric: tabular-nums; }
+  .rc.high .rn { color: var(--danger); } .rc.med .rn { color: var(--warn); } .rc.low .rn { color: var(--ink-3); }
+  .stat-big { font-size: 24px; font-weight: 750; font-variant-numeric: tabular-nums; line-height: 1.1; }
+  .stat-cap { font-size: 11px; color: var(--ink-3); font-family: var(--mono); }
+
+  /* spec block */
+  .spec { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+  .spec-h { padding: 12px 16px; background: var(--surface-2); border-bottom: 1px solid var(--line-2); display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .spec-h .sname { font-weight: 650; font-size: 15px; }
+  .spec-h .stype {
+    font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: .06em;
+    color: var(--ink-3); background: var(--surface); border: 1px solid var(--line-2); border-radius: 5px; padding: 2px 7px;
+  }
+  .spec-b { padding: 14px 16px; display: grid; grid-template-columns: 140px 1fr; gap: 8px 16px; align-items: baseline; }
+  .spec-b .rk { font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-3); padding-top: 2px; }
+  .spec-b .rv { font-size: 13.5px; color: var(--ink); }
+  .spec-b .rv .mono { font-family: var(--mono); font-size: 12.5px; background: var(--surface-2); border: 1px solid var(--line-2); border-radius: 4px; padding: 1px 6px; }
+  .spec-b .rv ul { margin: 0; padding-left: 18px; }
+  .spec-b .rv ul li { margin: 3px 0; }
+  .semantic { display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-family: var(--mono); font-weight: 600; padding: 2px 7px; border-radius: 5px; }
+  .semantic.danger { background: var(--danger-soft); color: var(--danger); }
+  .semantic.warn { background: var(--warn-soft); color: var(--warn); }
+  .semantic.good { background: var(--good-soft); color: var(--good); }
+  .semantic.neutral { background: var(--surface-2); color: var(--ink-2); border: 1px solid var(--line-2); }
+
+  .stack { display: flex; flex-direction: column; gap: 14px; }
+
+  /* tables */
+  .tbl-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); }
+  table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 13.5px; }
+  th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line-2); vertical-align: top; }
+  th { font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: .08em; color: var(--ink-3); font-weight: 600; background: var(--surface-2); }
+  tr:last-child td { border-bottom: none; }
+  td.mono-c { font-family: var(--mono); font-size: 12.5px; }
+  td.num { font-variant-numeric: tabular-nums; font-weight: 650; }
+  td.num.bad { color: var(--danger); } td.num.good { color: var(--good); }
+
+  .note { border-left: 3px solid var(--accent); background: var(--surface); padding: 12px 16px; border-radius: 0 var(--radius) var(--radius) 0; border-top: 1px solid var(--line); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); font-size: 13px; color: var(--ink-2); margin-top: 10px; }
+  .note b { color: var(--ink); }
+  footer { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--ink-3); font-family: var(--mono); }
+</style>
+
+<div class="wrap">
+  <div class="eyebrow">Design spec · Workspace overview page</div>
+  <h1>Overview — Page Spec</h1>
+  <p class="lede">Admin-facing workspace health dashboard. Read-first, scannable. Answers "is anything off?" at a glance, then lets the manager drill into any domain.</p>
+
+  <div class="meta">
+    <div><div class="m-k">Purpose</div><div class="m-v">Workspace-wide health dashboard for managers.</div></div>
+    <div><div class="m-k">Audience</div><div class="m-v">Manager / admin only.</div></div>
+    <div><div class="m-k">Route</div><div class="m-v"><code style="font-family:var(--mono);font-size:13px">/overview</code></div></div>
+    <div><div class="m-k">Sidebar location</div><div class="m-v">"Common" group, directly under Home.</div></div>
+    <div><div class="m-k">Access</div><div class="m-v">Hidden from sidebar and route-blocked for non-managers.</div></div>
+    <div><div class="m-k">Reading pattern</div><div class="m-v">KPI row → drill into a card. Card click deep-links into the underlying page.</div></div>
+  </div>
+
+  <!-- 1. WIREFRAME -->
+  <section id="wireframe">
+    <div class="sec-head"><span class="sec-num">01</span><h2>Wireframe</h2></div>
+    <p class="sec-sub">Low-fidelity layout. Sidebar shown for context only; the design is the content area.</p>
+
+    <div class="frame">
+      <div class="frame-bar"><span class="dots"><i></i><i></i><i></i></span><span class="url">hplix.app / overview</span></div>
+      <div class="frame-body">
+        <aside class="railmini" aria-hidden="true">
+          <div class="logo">HPLIX</div>
+          <div class="ri">🏠 Home</div>
+          <div class="ri on">▦ Overview</div>
+          <div class="grp-l">HR &amp; Workforce</div>
+          <div class="ri">Members</div><div class="ri">Leave</div>
+          <div class="grp-l">System</div>
+          <div class="ri">Risk</div><div class="ri">Settings</div>
+        </aside>
+        <div class="stage">
+          <div class="ph">
+            <div class="ph-l"><div class="ph-title">Workspace overview</div><div class="ph-sub">Acme Studio</div></div>
+            <div class="period">Jul 2026 ▾</div>
+            <div class="chips">
+              <div class="kpi"><div class="n">128</div><div class="k">Members</div></div>
+              <div class="kpi"><div class="n">17</div><div class="k">Projects</div></div>
+              <div class="kpi"><div class="n">240</div><div class="k">Open issues</div></div>
+              <div class="kpi alert"><div class="n">9</div><div class="k">Approvals</div></div>
+              <div class="kpi alert"><div class="n">$46k</div><div class="k">Outstanding</div></div>
+            </div>
+          </div>
+
+          <div class="cards">
+            <div class="card">
+              <div class="card-h"><span class="ct">Headcount &amp; org</span></div>
+              <div class="donut-wrap">
+                <div class="donut dept"></div>
+                <div class="d-legend">
+                  <div class="dl"><span class="sw" style="background:#5b8def"></span>Engineering · 58</div>
+                  <div class="dl"><span class="sw" style="background:#8054c7"></span>Sales · 30</div>
+                  <div class="dl"><span class="sw" style="background:#0f8f86"></span>Design · 22</div>
+                  <div class="dl"><span class="sw" style="background:#b8791b"></span>Operations · 18</div>
+                </div>
+              </div>
+              <div style="margin-top:10px"><div class="kv-row"><span>Active / inactive</span><span class="v">124 / 4</span></div><div class="kv-row"><span>New joiners this month</span><span class="v good">+4</span></div></div>
+            </div>
+
+            <div class="card">
+              <div class="card-h"><span class="ct">Projects &amp; delivery</span></div>
+              <div class="barchart">
+                <div class="bar-col"><span class="bv">90</span><i style="height:75%"></i><span class="bl">To do</span></div>
+                <div class="bar-col mut"><span class="bv">72</span><i style="height:60%"></i><span class="bl">Prog</span></div>
+                <div class="bar-col"><span class="bv">34</span><i style="height:28%"></i><span class="bl">Review</span></div>
+                <div class="bar-col"><span class="bv">44</span><i style="height:37%"></i><span class="bl">Done</span></div>
+              </div>
+              <div class="kv-row" style="margin-top:8px"><span>Releases due this month</span><span class="v">2</span></div>
+            </div>
+
+            <div class="card">
+              <div class="card-h"><span class="ct">Time &amp; attendance</span></div>
+              <div class="kv-row"><span>Timesheet compliance</span><span class="v bad">86%</span></div>
+              <div class="kv-row"><span>Leave taken this month</span><span class="v">42 days</span></div>
+              <div class="kv-row"><span>Overtime logged</span><span class="v">128 h</span></div>
+            </div>
+
+            <div class="card">
+              <div class="card-h"><span class="ct">Finance</span><span class="gate">perm-gated</span></div>
+              <div class="donut-wrap"><div><div class="stat-big" style="color:var(--danger)">$46k</div><div class="stat-cap">outstanding</div></div><div style="flex:1"><div class="kv-row"><span>Paid this month</span><span class="v good">$112k</span></div><div class="kv-row"><span>Overdue invoices</span><span class="v bad">8</span></div></div></div>
+            </div>
+
+            <div class="card">
+              <div class="card-h"><span class="ct">Recruitment</span></div>
+              <div class="funnel">
+                <div class="fn"><span class="fbar" style="width:100%"></span><span class="flab">Applied 240</span></div>
+                <div class="fn"><span class="fbar" style="width:52%"></span><span class="flab">Screening 68</span></div>
+                <div class="fn"><span class="fbar" style="width:26%"></span><span class="flab">Interview 24</span></div>
+                <div class="fn"><span class="fbar" style="width:10%"></span><span class="flab">Offer 6</span></div>
+              </div>
+              <div class="kv-row" style="margin-top:8px"><span>Open campaigns</span><span class="v">3</span></div>
+            </div>
+
+            <div class="card">
+              <div class="card-h"><span class="ct">Risk &amp; compliance</span></div>
+              <div class="risk-chips">
+                <div class="rc high"><span class="rn">2</span> High</div>
+                <div class="rc med"><span class="rn">5</span> Medium</div>
+                <div class="rc low"><span class="rn">9</span> Low</div>
+              </div>
+              <div class="kv-row" style="margin-top:10px"><span>Access reviews pending</span><span class="v bad">3</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. ANATOMY -->
+  <section id="anatomy">
+    <div class="sec-head"><span class="sec-num">02</span><h2>Anatomy</h2></div>
+    <p class="sec-sub">Three zones, top to bottom.</p>
+    <div class="stack">
+      <div class="spec">
+        <div class="spec-h"><span class="sname">A · Page header</span><span class="stype">Zone</span></div>
+        <div class="spec-b">
+          <div class="rk">Contains</div><div class="rv">Page title ("Workspace overview") · workspace name subtitle · <b>period selector</b> (right-aligned) · <b>KPI row</b> (5 chips).</div>
+          <div class="rk">Behavior</div><div class="rv">Period selector scopes every card and KPI on the page. Selector options: this week · this month · last month · this quarter · custom range.</div>
+        </div>
+      </div>
+      <div class="spec">
+        <div class="spec-h"><span class="sname">B · KPI row</span><span class="stype">Zone</span></div>
+        <div class="spec-b">
+          <div class="rk">Contains</div><div class="rv">5 compact chips: <span class="mono">Members</span> · <span class="mono">Projects</span> · <span class="mono">Open issues</span> · <span class="mono">Approvals</span> · <span class="mono">Outstanding</span>.</div>
+          <div class="rk">Emphasis</div><div class="rv">Any KPI in a "needs attention" state uses <span class="semantic danger">danger</span> for its number only. Everything else is neutral.</div>
+          <div class="rk">Layout</div><div class="rv">Horizontal, wraps on narrow widths. Sits inside the page-header card, right of the title block.</div>
+        </div>
+      </div>
+      <div class="spec">
+        <div class="spec-h"><span class="sname">C · Card grid</span><span class="stype">Zone</span></div>
+        <div class="spec-b">
+          <div class="rk">Contains</div><div class="rv">6 cards: <span class="mono">Headcount</span> · <span class="mono">Projects</span> · <span class="mono">Time &amp; attendance</span> · <span class="mono">Finance</span> · <span class="mono">Recruitment</span> · <span class="mono">Risk</span>.</div>
+          <div class="rk">Layout</div><div class="rv">Responsive grid, min card width ≈ 270 px. Auto-fill columns. Cards keep a consistent min height.</div>
+          <div class="rk">Interaction</div><div class="rv">Whole card is clickable → deep-links to the underlying page (e.g. Finance card → <span class="mono">/invoices/reporting</span>).</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. KPI ROW -->
+  <section id="kpi">
+    <div class="sec-head"><span class="sec-num">03</span><h2>KPI row spec</h2></div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Metric</th><th>Sample value</th><th>Emphasis rule</th></tr></thead>
+        <tbody>
+          <tr><td>Members</td><td class="num">128</td><td>Neutral. Never alerts.</td></tr>
+          <tr><td>Projects</td><td class="num">17</td><td>Neutral.</td></tr>
+          <tr><td>Open issues</td><td class="num">240</td><td>Neutral. (Count of all open items across projects.)</td></tr>
+          <tr><td>Approvals</td><td class="num bad">9</td><td><span class="semantic danger">danger</span> when &gt; 0 — manager has queue.</td></tr>
+          <tr><td>Outstanding</td><td class="num bad">$46k</td><td><span class="semantic danger">danger</span> when any invoice is overdue.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 4. CARDS -->
+  <section id="cards">
+    <div class="sec-head"><span class="sec-num">04</span><h2>Card specs</h2></div>
+    <p class="sec-sub">One block per card. Sample values are internally consistent (workspace of ~128 people, mid-month).</p>
+    <div class="stack">
+
+      <div class="spec">
+        <div class="spec-h"><span class="sname">Headcount &amp; org</span><span class="stype">donut + KV rows</span></div>
+        <div class="spec-b">
+          <div class="rk">Purpose</div><div class="rv">How the workspace is composed and whether it's growing.</div>
+          <div class="rk">Visual</div><div class="rv">Donut chart (4 slices) + 2 KV rows below.</div>
+          <div class="rk">Data shown</div><div class="rv"><ul><li>Donut: headcount by department.</li><li>KV: Active / inactive count.</li><li>KV: New joiners this period (with <span class="semantic good">good</span> "+N" indicator).</li></ul></div>
+          <div class="rk">Sample</div><div class="rv"><ul><li>Engineering 58 · Sales 30 · Design 22 · Operations 18</li><li>Active / inactive: 124 / 4</li><li>New joiners: +4</li></ul></div>
+          <div class="rk">Click</div><div class="rv">Navigates to <span class="mono">/employee-management</span>.</div>
+          <div class="rk">Empty state</div><div class="rv">Never empty (workspace always has ≥1 member).</div>
+        </div>
+      </div>
+
+      <div class="spec">
+        <div class="spec-h"><span class="sname">Projects &amp; delivery</span><span class="stype">bar chart + KV row</span></div>
+        <div class="spec-b">
+          <div class="rk">Purpose</div><div class="rv">Snapshot of work status across all projects.</div>
+          <div class="rk">Visual</div><div class="rv">4-column bar chart (issue status distribution) + 1 KV row.</div>
+          <div class="rk">Data shown</div><div class="rv"><ul><li>Bars: count of issues in each status — To do · In progress · In review · Done.</li><li>KV: releases due this period.</li></ul></div>
+          <div class="rk">Sample</div><div class="rv"><ul><li>To do 90 · In progress 72 · In review 34 · Done 44</li><li>Releases due this month: 2</li></ul></div>
+          <div class="rk">Click</div><div class="rv">Navigates to <span class="mono">/planix</span>.</div>
+          <div class="rk">Empty state</div><div class="rv">"No projects yet — create one to see delivery progress."</div>
+        </div>
+      </div>
+
+      <div class="spec">
+        <div class="spec-h"><span class="sname">Time &amp; attendance</span><span class="stype">3 KV rows</span></div>
+        <div class="spec-b">
+          <div class="rk">Purpose</div><div class="rv">Are people showing up and logging their hours?</div>
+          <div class="rk">Visual</div><div class="rv">3 simple KV rows, no chart. Compliance % uses <span class="semantic warn">warn</span> under 90%, <span class="semantic danger">danger</span> under 75%.</div>
+          <div class="rk">Data shown</div><div class="rv"><ul><li>Timesheet compliance (% of expected timesheets submitted).</li><li>Leave taken this period (days across all members).</li><li>Overtime logged this period (total hours).</li></ul></div>
+          <div class="rk">Sample</div><div class="rv"><ul><li>Timesheet compliance: 86% (warn)</li><li>Leave taken: 42 days</li><li>Overtime: 128 h</li></ul></div>
+          <div class="rk">Click</div><div class="rv">Navigates to <span class="mono">/timesheets/reporting</span>.</div>
+        </div>
+      </div>
+
+      <div class="spec">
+        <div class="spec-h"><span class="sname">Finance</span><span class="stype">big stat + 2 KV rows</span></div>
+        <div class="spec-b">
+          <div class="rk">Purpose</div><div class="rv">Cash coming in and what's stuck.</div>
+          <div class="rk">Visual</div><div class="rv">Large numeric stat (outstanding total) at left, colored <span class="semantic danger">danger</span> when &gt; 0. Two KV rows at right (paid, overdue count).</div>
+          <div class="rk">Data shown</div><div class="rv"><ul><li>Outstanding total (currency).</li><li>Paid this period (currency, <span class="semantic good">good</span>).</li><li>Overdue invoice count (<span class="semantic danger">danger</span> when &gt; 0).</li></ul></div>
+          <div class="rk">Sample</div><div class="rv"><ul><li>Outstanding: $46k</li><li>Paid this month: $112k</li><li>Overdue: 8</li></ul></div>
+          <div class="rk">Perm gate</div><div class="rv">Requires <span class="mono">canViewAllInvoices</span>. If missing, card is hidden entirely (not shown greyed).</div>
+          <div class="rk">Click</div><div class="rv">Navigates to <span class="mono">/invoices/reporting</span>.</div>
+          <div class="rk">Empty state</div><div class="rv">"No invoices yet — get paid faster by creating one."</div>
+        </div>
+      </div>
+
+      <div class="spec">
+        <div class="spec-h"><span class="sname">Recruitment</span><span class="stype">funnel + KV row</span></div>
+        <div class="spec-b">
+          <div class="rk">Purpose</div><div class="rv">Health of the hiring pipeline.</div>
+          <div class="rk">Visual</div><div class="rv">4-stage horizontal funnel (bars scale to first stage) + 1 KV row.</div>
+          <div class="rk">Data shown</div><div class="rv"><ul><li>Funnel: Applied → Screening → Interview → Offer.</li><li>KV: open campaigns count.</li></ul></div>
+          <div class="rk">Sample</div><div class="rv"><ul><li>Applied 240 · Screening 68 · Interview 24 · Offer 6</li><li>Open campaigns: 3</li></ul></div>
+          <div class="rk">Click</div><div class="rv">Navigates to <span class="mono">/hiring-campaigns</span>.</div>
+          <div class="rk">Empty state</div><div class="rv">"No open campaigns — start hiring to see your pipeline here."</div>
+        </div>
+      </div>
+
+      <div class="spec">
+        <div class="spec-h"><span class="sname">Risk &amp; compliance</span><span class="stype">chips + KV row</span></div>
+        <div class="spec-b">
+          <div class="rk">Purpose</div><div class="rv">What's at risk and what compliance work is waiting.</div>
+          <div class="rk">Visual</div><div class="rv">3 severity chips (High/Medium/Low) + 1 KV row. High chip uses <span class="semantic danger">danger</span> for its number; Medium uses <span class="semantic warn">warn</span>.</div>
+          <div class="rk">Data shown</div><div class="rv"><ul><li>Open risks grouped by severity level.</li><li>KV: access reviews pending (<span class="semantic danger">danger</span> when &gt; 0).</li></ul></div>
+          <div class="rk">Sample</div><div class="rv"><ul><li>2 High · 5 Medium · 9 Low</li><li>Access reviews pending: 3</li></ul></div>
+          <div class="rk">Click</div><div class="rv">Navigates to <span class="mono">/risk-management</span>.</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 5. VISUAL SYSTEM -->
+  <section id="visual">
+    <div class="sec-head"><span class="sec-num">05</span><h2>Visual system</h2></div>
+    <div class="stack">
+      <div class="spec">
+        <div class="spec-h"><span class="sname">Semantic colors</span><span class="stype">Tokens (not literal hex)</span></div>
+        <div class="spec-b">
+          <div class="rk"><span class="semantic danger">danger</span></div><div class="rv">Outstanding money, overdue counts, high-severity risks, pending manager actions. Applied to <b>number only</b>, not the whole cell.</div>
+          <div class="rk"><span class="semantic warn">warn</span></div><div class="rv">Compliance below threshold, medium-severity risks, approaching-limit values.</div>
+          <div class="rk"><span class="semantic good">good</span></div><div class="rv">Growth deltas (+N joiners), paid amounts, resolved states.</div>
+          <div class="rk"><span class="semantic neutral">neutral</span></div><div class="rv">All other counts and labels.</div>
+        </div>
+      </div>
+
+      <div class="spec">
+        <div class="spec-h"><span class="sname">Typography</span><span class="stype">Hierarchy</span></div>
+        <div class="spec-b">
+          <div class="rk">Card title</div><div class="rv">15px, semibold. Sits at top-left of every card.</div>
+          <div class="rk">KPI number</div><div class="rv">16px, bold, tabular-nums.</div>
+          <div class="rk">Big stat</div><div class="rv">24–26px, bold, tabular-nums. Used only in Finance card.</div>
+          <div class="rk">KV rows</div><div class="rv">Label 12.5px regular; value 12.5px semibold tabular-nums.</div>
+          <div class="rk">Micro-label</div><div class="rv">10–11px monospace, uppercase, letter-spacing .06em, muted color — used for KPI labels and bar-chart axis.</div>
+        </div>
+      </div>
+
+      <div class="spec">
+        <div class="spec-h"><span class="sname">Charts</span><span class="stype">Style</span></div>
+        <div class="spec-b">
+          <div class="rk">Donut</div><div class="rv">Compact (~60 px), hollow center, 4 slices in distinct hues (categorical). Legend on right as a vertical list with color swatch + label + count.</div>
+          <div class="rk">Bar chart</div><div class="rv">Grouped columns with value on top. Muted primary + one neutral variant for contrast. Fixed height ~85 px.</div>
+          <div class="rk">Funnel</div><div class="rv">Horizontal bars scaled to first stage's 100%. Labels sit to the right of each bar.</div>
+          <div class="rk">No gridlines</div><div class="rv">Compact cards don't use grid lines or axes — value labels replace them.</div>
+        </div>
+      </div>
+
+      <div class="spec">
+        <div class="spec-h"><span class="sname">Spacing &amp; layout</span><span class="stype">Grid</span></div>
+        <div class="spec-b">
+          <div class="rk">Page padding</div><div class="rv">Standard app content padding; page header full-width.</div>
+          <div class="rk">Card gap</div><div class="rv">~12 px between cards, both directions.</div>
+          <div class="rk">Card padding</div><div class="rv">~14 px interior padding.</div>
+          <div class="rk">Card radius</div><div class="rv">~10 px on all corners.</div>
+          <div class="rk">Card min width</div><div class="rv">≈ 270 px. Grid uses auto-fill.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. INTERACTION -->
+  <section id="interaction">
+    <div class="sec-head"><span class="sec-num">06</span><h2>Interaction</h2></div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Element</th><th>Behavior</th></tr></thead>
+        <tbody>
+          <tr><td>Period selector</td><td>Scopes every KPI and card on the page. Default: current month. Selecting a new period re-fetches all cards in place; individual cards show a per-card loading state.</td></tr>
+          <tr><td>KPI chip</td><td>Not clickable. Numbers only — no drill-down from the chip itself.</td></tr>
+          <tr><td>Card (any)</td><td>Entire card is a click target. Navigates to the underlying page (see each card spec). Hover: subtle border/shadow lift.</td></tr>
+          <tr><td>Chart segment</td><td>No individual drill-down. Whole-card click only, to keep interaction predictable.</td></tr>
+          <tr><td>Perm-gated card</td><td>If the user lacks the permission, the card is <b>hidden entirely</b> (not shown greyed with a lock). Grid re-flows.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 7. STATES -->
+  <section id="states">
+    <div class="sec-head"><span class="sec-num">07</span><h2>States</h2></div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>State</th><th>Treatment</th></tr></thead>
+        <tbody>
+          <tr><td>Loading (first paint)</td><td>Each card shows a skeleton: same layout, greyed placeholders where numbers/charts will render. KPI chips skeleton their numbers only.</td></tr>
+          <tr><td>Loading (period change)</td><td>Cards keep their previous values dimmed to ~50% opacity while re-fetching, then swap in. Avoids full-page flash.</td></tr>
+          <tr><td>Empty (per card)</td><td>Card keeps its title; body replaced with a single short line (see each card spec). No illustration needed.</td></tr>
+          <tr><td>Error (per card)</td><td>Card body replaced with muted "Couldn't load. Retry." — one-line, small retry link. Other cards keep working.</td></tr>
+          <tr><td>No-access page</td><td>User without manager permission never sees the sidebar item; direct URL access shows the app's standard 403 page.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 8. COPY -->
+  <section id="copy">
+    <div class="sec-head"><span class="sec-num">08</span><h2>Copy — exact labels</h2></div>
+    <p class="sec-sub">Use these strings verbatim. All strings should live behind i18n keys.</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Where</th><th>Copy</th></tr></thead>
+        <tbody>
+          <tr><td>Page title</td><td>Workspace overview</td></tr>
+          <tr><td>Page subtitle</td><td>{workspace name}</td></tr>
+          <tr><td>Period selector default</td><td>This month</td></tr>
+          <tr><td>KPI labels</td><td>Members · Projects · Open issues · Approvals · Outstanding</td></tr>
+          <tr><td>Card titles</td><td>Headcount &amp; org · Projects &amp; delivery · Time &amp; attendance · Finance · Recruitment · Risk &amp; compliance</td></tr>
+          <tr><td>Empty · Projects</td><td>No projects yet — create one to see delivery progress.</td></tr>
+          <tr><td>Empty · Finance</td><td>No invoices yet — get paid faster by creating one.</td></tr>
+          <tr><td>Empty · Recruitment</td><td>No open campaigns — start hiring to see your pipeline here.</td></tr>
+          <tr><td>Card error</td><td>Couldn't load. Retry.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note"><b>Tone:</b> plain, direct, no jargon or exclamation. Numbers speak; copy stays quiet.</div>
+  </section>
+
+  <footer>Design spec · Hplix Overview page · sample values are internally consistent for a ~128-person workspace, mid-month</footer>
+</div>
